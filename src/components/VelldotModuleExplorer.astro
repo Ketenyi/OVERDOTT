@@ -248,8 +248,7 @@ const defaultEnquiryUrl = buildEnquiryUrl({
                   Add {module.name} to enquiry
                 </button>
                 <a class="text-link velldot-module-enquire-link" href={moduleEnquiryUrl}>
-                  Enquire about {module.name} <span aria-hidden="true">→</span>
-                </a>
+                  Enquire about {module.name}                </a>
               </div>
             </li>
           );
@@ -279,8 +278,7 @@ const defaultEnquiryUrl = buildEnquiryUrl({
         <div class="velldot-module-selection-actions">
           <button class="velldot-module-clear" type="button" data-module-clear hidden>Clear selection</button>
           <a class="button button-small" href={defaultEnquiryUrl} data-module-context-enquiry>
-            <span data-module-enquiry-label>Discuss your module requirements</span> <span aria-hidden="true">↗</span>
-          </a>
+            <span data-module-enquiry-label>Discuss your module requirements</span>          </a>
         </div>
       </aside>
 
@@ -292,8 +290,7 @@ const defaultEnquiryUrl = buildEnquiryUrl({
           target={documentationOpensInNewTab ? '_blank' : undefined}
           rel={documentationOpensInNewTab ? 'noopener noreferrer' : undefined}
         >
-          {documentationLabel} <span aria-hidden="true">↗</span>
-          {documentationOpensInNewTab && <span class="sr-only"> (opens in a new tab)</span>}
+          {documentationLabel}          {documentationOpensInNewTab && <span class="sr-only"> (opens in a new tab)</span>}
         </a>
       </div>
     </div>

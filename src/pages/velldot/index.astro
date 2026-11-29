@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechArtwork from '../../components/TechArtwork.astro';
 import VelldotModuleExplorer from '../../components/VelldotModuleExplorer.astro';
 import { buildEnquiryUrl } from '../../data/enquiries';
 
@@ -128,20 +129,12 @@ const softwareApplicationJsonLd = {
         <p class="eyebrow">Introducing Velldot · By Overdott</p>
         <h1 id="velldot-hero-title">Business software.<br /><span class="editorial-accent">Simplified.</span></h1>
         <p class="velldot-lead">
-          Introducing Velldot — practical business applications for modern organizations. Our software product initiative is focused on simplifying operations, improving visibility and helping organizations manage their resources more effectively.
+          Practical business applications that simplify operations, improve visibility and help organizations manage their resources more effectively.
         </p>
         <div class="velldot-actions">
-          <a class="button" href={earlyAccessUrl}>
-            {earlyAccessCtaLabel}
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="button button-outline" href={deploymentUrl}>
-            {deploymentCtaLabel}
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="text-link velldot-text-link-light" href="#portfolio">
-            Explore the portfolio <span aria-hidden="true">→</span>
-          </a>
+          <a class="button" href={earlyAccessUrl}>{earlyAccessCtaLabel}</a>
+          <a class="button button-outline" href={deploymentUrl}>{deploymentCtaLabel}</a>
+          <a class="text-link velldot-text-link-light" href="#portfolio">Explore the portfolio</a>
         </div>
         <p class="velldot-trial-note">
           <span aria-hidden="true"></span>
@@ -154,90 +147,18 @@ const softwareApplicationJsonLd = {
 
       <figure class="velldot-product-visual">
         <figcaption>
-          <span>Illustrative product view</span>
+          <span>Illustrative product ecosystem</span>
           <span>Not a live screenshot or product demo</span>
         </figcaption>
-        <div class="velldot-product-frame" aria-hidden="true">
-          <div class="velldot-window-bar">
+        <div class="velldot-product-stage" role="img" aria-label="An illustrative Velldot ERP ecosystem connecting finance, projects, people and procurement modules.">
+          <div class="velldot-product-bar" aria-hidden="true">
             <img src="/velldot-mark.svg" alt="" width="24" height="24" />
-            <span>VELLDOT WORKSPACE</span>
-            <span class="velldot-window-status"><i></i> Web application</span>
+            <span>VELLDOT ERP</span>
+            <small>Modular business software</small>
           </div>
-          <div class="velldot-app-shell">
-            <aside class="velldot-app-sidebar">
-              <div class="velldot-sidebar-label">WORKSPACE</div>
-              <div class="velldot-sidebar-item is-active"><i>P</i><span>Projects</span></div>
-              <div class="velldot-sidebar-item"><i>F</i><span>Finance</span></div>
-              <div class="velldot-sidebar-item"><i>Pr</i><span>Procurement</span></div>
-              <div class="velldot-sidebar-item"><i>S</i><span>Sales &amp; CRM</span></div>
-              <div class="velldot-sidebar-item"><i>H</i><span>People</span></div>
-              <div class="velldot-sidebar-item"><i>In</i><span>Inventory</span></div>
-              <div class="velldot-sidebar-footer"><span></span> Organization workspace</div>
-            </aside>
-            <div class="velldot-app-main">
-              <div class="velldot-app-heading">
-                <div>
-                  <small>PROJECTS</small>
-                  <strong>Delivery overview</strong>
-                </div>
-                <span class="velldot-app-badge">Planning &amp; approvals</span>
-              </div>
-              <div class="velldot-workflow-board">
-                <div class="velldot-timeline-panel">
-                  <div class="velldot-panel-heading">
-                    <strong>Project plan</strong>
-                    <span>Tender to handover</span>
-                  </div>
-                  <div class="velldot-timeline">
-                    <div class="velldot-timeline-row">
-                      <span class="velldot-timeline-dot"></span>
-                      <div><strong>Tender &amp; planning</strong><small>Scope and delivery plan</small></div>
-                      <span class="velldot-row-status">Plan</span>
-                    </div>
-                    <div class="velldot-timeline-row">
-                      <span class="velldot-timeline-dot"></span>
-                      <div><strong>Delivery milestones</strong><small>Tasks, teams and time</small></div>
-                      <span class="velldot-row-status">Track</span>
-                    </div>
-                    <div class="velldot-timeline-row">
-                      <span class="velldot-timeline-dot"></span>
-                      <div><strong>UAT approvals</strong><small>Review and sign-off</small></div>
-                      <span class="velldot-row-status">Review</span>
-                    </div>
-                    <div class="velldot-timeline-row">
-                      <span class="velldot-timeline-dot"></span>
-                      <div><strong>SLA &amp; handover</strong><small>Service commitments</small></div>
-                      <span class="velldot-row-status">Prepare</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="velldot-app-side-stack">
-                  <div class="velldot-mini-panel">
-                    <div class="velldot-panel-heading">
-                      <strong>Approval queue</strong>
-                      <span>Project controls</span>
-                    </div>
-                    <div class="velldot-approval-row"><span>Change control</span><b>Review</b></div>
-                    <div class="velldot-approval-row"><span>UAT sign-off</span><b>Approve</b></div>
-                  </div>
-                  <div class="velldot-mini-panel velldot-finance-panel">
-                    <div class="velldot-panel-heading">
-                      <strong>Finance workflow</strong>
-                      <span>Licensed module</span>
-                    </div>
-                    <div class="velldot-finance-flow">
-                      <span>Invoice</span><i>·</i><span>Receivable</span><i>·</i><span>Ledger</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="velldot-app-module-strip">
-                <span>MODULES IN VIEW</span>
-                <div>
-                  <b>Projects</b><b>Finance</b><b>Procurement</b><b>Sales &amp; CRM</b><b>+ more</b>
-                </div>
-              </div>
-            </div>
+          <TechArtwork variant="erp" decorative />
+          <div class="velldot-product-foot" aria-hidden="true">
+            <span>Finance</span><i>·</i><span>Projects</span><i>·</i><span>People</span><i>·</i><span>Procurement</span>
           </div>
         </div>
       </figure>
@@ -398,8 +319,7 @@ const softwareApplicationJsonLd = {
           eTIMS and M-Pesa options are available when configured. Confirm the required setup and service availability with Overdott before rollout.
         </p>
         <a class="text-link" href={appContactUrl} {...externalLinkProps}>
-          {appContactLabel} <span aria-hidden="true">↗</span>
-          {appConfigured && <span class="sr-only"> (opens in a new tab)</span>}
+          {appContactLabel}          {appConfigured && <span class="sr-only"> (opens in a new tab)</span>}
         </a>
       </div>
       <div class="velldot-kenya-cards">
@@ -466,8 +386,7 @@ const softwareApplicationJsonLd = {
           Start with a product conversation, then confirm availability, scope and the right deployment path.
         </p>
         <a class="text-link" href={earlyAccessUrl}>
-          {earlyAccessCtaLabel} <span aria-hidden="true">↗</span>
-        </a>
+          {earlyAccessCtaLabel}        </a>
       </div>
       <ol class="velldot-steps">
         <li>
@@ -515,8 +434,7 @@ const softwareApplicationJsonLd = {
             <li>Confirm whether a trial or deployment is available</li>
           </ul>
           <a class="button" href={earlyAccessUrl}>
-            {earlyAccessCtaLabel} <span aria-hidden="true">↗</span>
-          </a>
+            {earlyAccessCtaLabel}          </a>
         </article>
         <article class="velldot-pricing-card velldot-pricing-purchase">
           <span class="velldot-path-label">Deployment &amp; licensing</span>
@@ -528,8 +446,7 @@ const softwareApplicationJsonLd = {
             <li>Support arrangements defined for your requirements</li>
           </ul>
           <a class="button button-light" href={deploymentUrl}>
-            {deploymentCtaLabel} <span aria-hidden="true">↗</span>
-          </a>
+            {deploymentCtaLabel}          </a>
         </article>
       </div>
       <div class="velldot-pricing-footer">
@@ -546,8 +463,7 @@ const softwareApplicationJsonLd = {
         <h2 id="velldot-faq-title">The practical details, upfront.</h2>
         <p>Understand product status, module administration, payments and deployment boundaries before you begin.</p>
         <a class="text-link" href={appContactUrl} {...externalLinkProps}>
-          {appContactLabel} <span aria-hidden="true">↗</span>
-          {appConfigured && <span class="sr-only"> (opens in a new tab)</span>}
+          {appContactLabel}          {appConfigured && <span class="sr-only"> (opens in a new tab)</span>}
         </a>
       </div>
       <div class="faq-list">
@@ -570,11 +486,9 @@ const softwareApplicationJsonLd = {
       </div>
       <div class="velldot-actions">
         <a class="button button-light" href={earlyAccessUrl}>
-          {earlyAccessCtaLabel} <span aria-hidden="true">↗</span>
-        </a>
+          {earlyAccessCtaLabel}        </a>
         <a class="button button-outline" href={deploymentUrl}>
-          Discuss Deployment <span aria-hidden="true">→</span>
-        </a>
+          Discuss Deployment        </a>
       </div>
     </div>
   </section>
@@ -585,9 +499,25 @@ const softwareApplicationJsonLd = {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: 74px 82px;
+    padding-block: 58px 64px;
     color: #fff;
-    background: var(--navy);
+    background:
+      radial-gradient(circle at 78% 22%, rgba(91, 67, 184, 0.5), transparent 34%),
+      radial-gradient(circle at 92% 84%, rgba(36, 84, 214, 0.4), transparent 32%),
+      linear-gradient(135deg, #101d32, #0a1628);
+  }
+
+  .velldot-hero::before {
+    position: absolute;
+    z-index: -1;
+    top: -210px;
+    right: -120px;
+    width: 580px;
+    height: 580px;
+    border: 1px solid rgba(188, 213, 235, 0.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 70px rgba(188, 213, 235, 0.025), 0 0 0 140px rgba(188, 213, 235, 0.018);
+    content: '';
   }
 
   .velldot-hero-inner {
@@ -606,7 +536,7 @@ const softwareApplicationJsonLd = {
 
   .velldot-wordmark {
     display: inline-flex;
-    margin-bottom: 32px;
+    margin-bottom: 22px;
     border-radius: 4px;
   }
 
@@ -629,12 +559,12 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-hero h1 .editorial-accent {
-    color: #d7e6f7;
-    font-family: var(--serif);
-    font-size: 0.93em;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.04em;
+    color: #a9c9ee;
+    font-family: var(--heading);
+    font-size: 1em;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.055em;
   }
 
   .velldot-lead {
@@ -715,364 +645,73 @@ const softwareApplicationJsonLd = {
     letter-spacing: 0.03em;
   }
 
-  .velldot-product-frame {
+  .velldot-product-stage {
     position: relative;
     z-index: 2;
+    display: flex;
     overflow: hidden;
-    border: 1px solid rgba(173, 202, 240, 0.28);
-    border-radius: 4px;
-    background: #f7f9fc;
-  }
-
-  .velldot-window-bar {
-    display: flex;
-    min-height: 49px;
-    padding: 10px 16px;
-    align-items: center;
-    gap: 10px;
-    color: #afc2d9;
-    background: #0c1e36;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.13em;
-  }
-
-  .velldot-window-bar > img {
-    padding: 3px;
-    border-radius: 4px;
-    background: #fff;
-  }
-
-  .velldot-window-status {
-    display: inline-flex;
-    margin-left: auto;
-    align-items: center;
-    gap: 7px;
-    color: #8fa5bf;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-
-  .velldot-window-status i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #77a9f5;
-  }
-
-  .velldot-app-shell {
-    display: grid;
-    min-height: 392px;
-    grid-template-columns: 128px minmax(0, 1fr);
-  }
-
-  .velldot-app-sidebar {
-    display: flex;
-    padding: 19px 10px 14px;
-    border-right: 1px solid #e4eaf2;
+    border: 1px solid rgba(173, 202, 240, 0.32);
+    border-radius: 24px;
     flex-direction: column;
     background: #fff;
+    box-shadow: 0 30px 64px rgba(3, 12, 27, 0.32);
   }
 
-  .velldot-sidebar-label {
-    margin: 0 8px 12px;
-    color: #52657a;
-    font-size: 7px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-  }
-
-  .velldot-sidebar-item {
+  .velldot-product-bar,
+  .velldot-product-foot {
+    position: relative;
+    z-index: 2;
     display: flex;
-    min-height: 33px;
-    padding: 6px 8px;
-    border-radius: 4px;
     align-items: center;
-    gap: 8px;
-    color: #66768b;
-    font-size: 9px;
-    font-weight: 600;
-  }
-
-  .velldot-sidebar-item i {
-    display: grid;
-    width: 18px;
-    height: 18px;
-    border: 1px solid #e3e9f1;
-    border-radius: 4px;
-    place-items: center;
-    color: #61748e;
-    font-size: 7px;
-    font-style: normal;
-    font-weight: 800;
-  }
-
-  .velldot-sidebar-item.is-active {
-    color: #1f63c5;
-    background: #edf4ff;
-  }
-
-  .velldot-sidebar-item.is-active i {
-    border-color: #c8dcfb;
-    color: #2675e8;
-    background: #fff;
-  }
-
-  .velldot-sidebar-footer {
-    display: flex;
-    margin-top: auto;
-    padding: 13px 7px 0;
-    border-top: 1px solid #edf0f5;
-    align-items: center;
-    gap: 6px;
-    color: #52657a;
-    font-size: 7px;
-    line-height: 1.5;
-  }
-
-  .velldot-sidebar-footer span {
-    width: 5px;
-    height: 5px;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: #82a7d7;
-  }
-
-  .velldot-app-main {
-    min-width: 0;
-    padding: 22px 21px 17px;
-  }
-
-  .velldot-app-heading {
-    display: flex;
-    margin-bottom: 17px;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-  }
-
-  .velldot-app-heading > div {
-    display: grid;
-    gap: 4px;
-  }
-
-  .velldot-app-heading small {
-    color: #52657a;
-    font-size: 7px;
-    font-weight: 800;
-    letter-spacing: 0.13em;
-  }
-
-  .velldot-app-heading strong {
-    color: var(--ink);
-    font-family: var(--heading);
-    font-size: 19px;
-    letter-spacing: -0.04em;
-  }
-
-  .velldot-app-badge {
-    padding: 5px 8px;
-    border: 1px solid #dbe6f4;
-    border-radius: 2px;
-    color: #54708f;
-    background: #fff;
-    font-size: 7px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .velldot-workflow-board {
-    display: grid;
-    grid-template-columns: minmax(0, 1.28fr) minmax(160px, 0.72fr);
     gap: 10px;
   }
 
-  .velldot-timeline-panel,
-  .velldot-mini-panel {
-    min-width: 0;
-    padding: 14px;
-    border: 1px solid #e1e7ef;
-    border-radius: 4px;
-    background: #fff;
-  }
-
-  .velldot-panel-heading {
-    display: flex;
-    margin-bottom: 13px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .velldot-panel-heading strong {
-    color: #20324a;
+  .velldot-product-bar {
+    min-height: 52px;
+    padding: 12px 17px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 84% 20%, rgba(139, 114, 232, 0.52), transparent 42%),
+      #101d32;
     font-size: 9px;
-    font-weight: 800;
-  }
-
-  .velldot-panel-heading > span {
-    color: #52657a;
-    font-size: 7px;
-  }
-
-  .velldot-timeline {
-    position: relative;
-    display: grid;
-    gap: 0;
-  }
-
-  .velldot-timeline::before {
-    position: absolute;
-    top: 10px;
-    bottom: 17px;
-    left: 5px;
-    width: 1px;
-    background: #dbe6f4;
-    content: '';
-  }
-
-  .velldot-timeline-row {
-    position: relative;
-    display: grid;
-    min-height: 49px;
-    padding-left: 18px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .velldot-timeline-dot {
-    position: absolute;
-    top: 50%;
-    left: 1px;
-    width: 9px;
-    height: 9px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: #73a4ee;
-    box-shadow: 0 0 0 1px #bed3f3;
-    transform: translateY(-50%);
-  }
-
-  .velldot-timeline-row:nth-child(2) .velldot-timeline-dot {
-    background: #2675e8;
-  }
-
-  .velldot-timeline-row > div {
-    display: grid;
-    gap: 3px;
-  }
-
-  .velldot-timeline-row strong {
-    color: #34465e;
-    font-size: 8px;
-    font-weight: 700;
-  }
-
-  .velldot-timeline-row small {
-    color: #52657a;
-    font-size: 7px;
-  }
-
-  .velldot-row-status {
-    padding: 3px 6px;
-    border-radius: 4px;
-    color: #486589;
-    background: #f0f5fc;
-    font-size: 6px;
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  .velldot-app-side-stack {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 10px;
-  }
-
-  .velldot-approval-row {
-    display: flex;
-    min-height: 36px;
-    border-top: 1px solid #edf1f6;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    color: #5f7086;
-    font-size: 8px;
-  }
-
-  .velldot-approval-row b {
-    padding: 3px 6px;
-    border-radius: 4px;
-    color: var(--blue-dark);
-    background: #edf4ff;
-    font-size: 6px;
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  .velldot-finance-panel {
-    background: #f8fbff;
-  }
-
-  .velldot-finance-flow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    color: #8aa0ba;
-    font-size: 9px;
-  }
-
-  .velldot-finance-flow span {
-    padding: 6px 5px;
-    border: 1px solid #dbe6f4;
-    border-radius: 4px;
-    color: #4d6686;
-    background: #fff;
-    font-size: 6px;
-    font-weight: 700;
-  }
-
-  .velldot-finance-flow i {
-    font-size: 8px;
-    font-style: normal;
-  }
-
-  .velldot-app-module-strip {
-    display: flex;
-    margin-top: 13px;
-    padding-top: 12px;
-    border-top: 1px solid #e3e9f1;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .velldot-app-module-strip > span {
-    color: #52657a;
-    font-size: 6px;
     font-weight: 800;
     letter-spacing: 0.12em;
-    white-space: nowrap;
   }
 
-  .velldot-app-module-strip > div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 5px;
-  }
-
-  .velldot-app-module-strip b {
-    padding: 4px 6px;
-    border: 1px solid #e0e7f0;
-    border-radius: 4px;
-    color: #60728a;
+  .velldot-product-bar img {
+    padding: 3px;
+    border-radius: 5px;
     background: #fff;
-    font-size: 6px;
-    font-weight: 700;
+  }
+
+  .velldot-product-bar small {
+    margin-left: auto;
+    color: #b9c9db;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .velldot-product-stage :global(.tech-artwork) {
+    margin-block: -24px -34px;
+  }
+
+  .velldot-product-foot {
+    min-height: 46px;
+    padding: 12px 17px;
+    border-top: 1px solid #e1e7f0;
+    justify-content: space-between;
+    color: #426079;
+    background: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .velldot-product-foot i {
+    color: var(--cobalt);
+    font-style: normal;
   }
 
   .velldot-portfolio-grid {
@@ -1871,16 +1510,8 @@ const softwareApplicationJsonLd = {
       font-size: clamp(2.8rem, 5.1vw, 4rem);
     }
 
-    .velldot-app-shell {
-      grid-template-columns: 112px minmax(0, 1fr);
-    }
-
-    .velldot-app-main {
-      padding-inline: 16px;
-    }
-
-    .velldot-workflow-board {
-      grid-template-columns: minmax(0, 1fr) minmax(145px, 0.72fr);
+    .velldot-product-stage :global(.tech-artwork) {
+      margin-block: -18px -26px;
     }
 
     .velldot-value-panel {
@@ -1890,12 +1521,12 @@ const softwareApplicationJsonLd = {
 
   @media (max-width: 940px) {
     .velldot-hero {
-      padding-block: 66px 80px;
+      padding-block: 46px 54px;
     }
 
     .velldot-hero-inner {
       grid-template-columns: 1fr;
-      gap: 52px;
+      gap: 34px;
     }
 
     .velldot-hero-copy {
@@ -1910,14 +1541,6 @@ const softwareApplicationJsonLd = {
     .velldot-product-visual {
       max-width: 690px;
       margin-inline: auto;
-    }
-
-    .velldot-app-shell {
-      grid-template-columns: 140px minmax(0, 1fr);
-    }
-
-    .velldot-app-main {
-      padding: 23px;
     }
 
     .velldot-portfolio-grid {
@@ -2043,19 +1666,34 @@ const softwareApplicationJsonLd = {
 
   @media (max-width: 600px) {
     .velldot-hero {
-      padding-block: 52px 66px;
+      padding-block: 38px 46px;
     }
 
     .velldot-wordmark {
-      margin-bottom: 32px;
+      margin-bottom: 20px;
     }
 
     .velldot-wordmark img {
-      width: 205px;
+      width: 195px;
     }
 
     .velldot-hero h1 {
-      font-size: clamp(2.7rem, 12vw, 3.7rem);
+      margin-bottom: 18px;
+      font-size: clamp(2.35rem, 11.5vw, 3.4rem);
+    }
+
+    .velldot-lead {
+      margin-bottom: 22px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .velldot-actions {
+      gap: 10px;
+    }
+
+    .velldot-trial-note {
+      margin-top: 18px;
     }
 
     .velldot-hero .velldot-actions {
@@ -2078,54 +1716,30 @@ const softwareApplicationJsonLd = {
       gap: 3px;
     }
 
-    .velldot-app-shell {
-      min-height: 0;
-      grid-template-columns: 1fr;
+    .velldot-product-stage {
+      border-radius: 18px;
     }
 
-    .velldot-app-sidebar {
+    .velldot-product-bar {
+      min-height: 48px;
+      padding-inline: 14px;
+    }
+
+    .velldot-product-bar small {
       display: none;
     }
 
-    .velldot-app-main {
-      padding: 18px 15px 15px;
+    .velldot-product-stage :global(.tech-artwork) {
+      margin-block: -12px -20px;
     }
 
-    .velldot-app-badge {
-      display: none;
-    }
-
-    .velldot-workflow-board {
-      grid-template-columns: 1fr;
-    }
-
-    .velldot-app-side-stack {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto;
-    }
-
-    .velldot-mini-panel {
-      padding: 12px;
-    }
-
-    .velldot-panel-heading {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .velldot-finance-flow {
+    .velldot-product-foot {
+      min-height: 42px;
+      padding-inline: 14px;
       flex-wrap: wrap;
       justify-content: flex-start;
-    }
-
-    .velldot-app-module-strip {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .velldot-app-module-strip > div {
-      justify-content: flex-start;
+      gap: 6px 10px;
+      font-size: 7px;
     }
 
     .velldot-proof-strip ul {
@@ -2180,10 +1794,6 @@ const softwareApplicationJsonLd = {
   }
 
   @media (max-width: 390px) {
-    .velldot-app-side-stack {
-      grid-template-columns: 1fr;
-    }
-
     .velldot-proof-strip ul {
       grid-template-columns: 1fr;
     }

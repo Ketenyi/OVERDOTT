@@ -1,5 +1,6 @@
 ---
 import type { PillarVisual as PillarVisualType } from '../data/services';
+import TechArtwork from './TechArtwork.astro';
 
 interface Props {
   type: PillarVisualType;
@@ -7,57 +8,38 @@ interface Props {
 }
 
 const { type, title } = Astro.props;
+const variants: Record<PillarVisualType, 'software' | 'automation' | 'cybersecurity' | 'itsm'> = {
+  software: 'software',
+  workflow: 'automation',
+  security: 'cybersecurity',
+  itsm: 'itsm',
+};
 const labels: Record<PillarVisualType, string> = {
-  software: 'Illustrative application structure',
-  workflow: 'Illustrative workflow structure',
-  security: 'Illustrative security control layers',
-  itsm: 'Illustrative IT service lifecycle',
+  software: 'Illustrative modular software and web application structure',
+  workflow: 'Illustrative connected business workflow',
+  security: 'Illustrative layered cybersecurity controls',
+  itsm: 'Illustrative IT service management lifecycle',
+};
+const details: Record<PillarVisualType, string[]> = {
+  software: ['Experience', 'Applications', 'Integrations'],
+  workflow: ['Capture', 'Route', 'Notify', 'Report'],
+  security: ['Identity', 'Endpoints', 'Data'],
+  itsm: ['Request', 'Triage', 'Resolve', 'Review'],
 };
 ---
 
 <figure class={`pillar-visual pillar-visual-${type}`} aria-label={labels[type]}>
   <figcaption>{labels[type]}</figcaption>
-  {type === 'software' && (
-    <div class="visual-window" aria-hidden="true">
-      <div class="visual-window-bar"><span></span><strong>{title}</strong><small>Connected by design</small></div>
-      <div class="visual-layers">
-        <div><small>01 / EXPERIENCE</small><strong>Clear digital experience</strong><span>Content · journeys · responsive access</span></div>
-        <div><small>02 / APPLICATION</small><strong>Business functionality</strong><span>Workflows · data · permissions</span></div>
-        <div><small>03 / FOUNDATION</small><strong>Reliable technical base</strong><span>Hosting · security · integrations</span></div>
-      </div>
+  <div class="pillar-visual-shell">
+    <div class="pillar-visual-bar" aria-hidden="true">
+      <span>{title}</span>
+      <small>Connected by design</small>
     </div>
-  )}
-  {type === 'workflow' && (
-    <div class="visual-flow" aria-hidden="true">
-      <div class="visual-flow-head"><small>FROM MANUAL STEPS</small><strong>To a connected workflow</strong></div>
-      <ol>
-        <li><span>01</span><strong>Capture</strong><small>Structured information</small></li>
-        <li><span>02</span><strong>Route</strong><small>Rules and ownership</small></li>
-        <li><span>03</span><strong>Notify</strong><small>Updates and escalation</small></li>
-        <li><span>04</span><strong>Report</strong><small>Status and history</small></li>
-      </ol>
+    <TechArtwork variant={variants[type]} decorative />
+    <div class="pillar-visual-foot" aria-hidden="true">
+      {details[type].map((detail) => <span key={detail}>{detail}</span>)}
     </div>
-  )}
-  {type === 'security' && (
-    <div class="visual-security" aria-hidden="true">
-      <div><small>01 / IDENTITY</small><strong>Accounts &amp; access</strong><span>MFA · roles · lifecycle</span></div>
-      <div><small>02 / DEVICES</small><strong>Endpoint protection</strong><span>Coverage · updates · exceptions</span></div>
-      <div><small>03 / INFORMATION</small><strong>Data &amp; recovery</strong><span>Permissions · backup · response</span></div>
-      <p>Layered controls, reviewed against real business risks.</p>
-    </div>
-  )}
-  {type === 'itsm' && (
-    <div class="visual-itsm" aria-hidden="true">
-      <div class="visual-itsm-head"><small>SERVICE LIFECYCLE</small><strong>Clear ownership at every stage</strong></div>
-      <ol>
-        <li><span>01</span><strong>Request</strong></li>
-        <li><span>02</span><strong>Triage</strong></li>
-        <li><span>03</span><strong>Resolve</strong></li>
-        <li><span>04</span><strong>Review</strong></li>
-      </ol>
-      <div class="visual-itsm-foot"><span>Records</span><i>·</i><span>Ownership</span><i>·</i><span>Reporting</span></div>
-    </div>
-  )}
+  </div>
 </figure>
 
 <style>
@@ -80,282 +62,93 @@ const labels: Record<PillarVisualType, string> = {
     color: #b9c9db;
   }
 
-  .visual-window,
-  .visual-flow,
-  .visual-security,
-  .visual-itsm {
+  .pillar-visual-shell {
     overflow: hidden;
-    min-height: 330px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 1px solid rgba(188, 213, 235, 0.28);
+    border-radius: 22px;
     background: #fff;
+    box-shadow: 0 24px 50px rgba(3, 12, 27, 0.24);
   }
 
-  .visual-window-bar {
+  .pillar-visual-bar {
     display: flex;
-    min-height: 48px;
+    min-height: 46px;
     padding: 12px 16px;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 14px;
     color: #fff;
-    background: var(--navy);
+    background:
+      radial-gradient(circle at 85% 20%, rgba(139, 114, 232, 0.5), transparent 40%),
+      #101d32;
     font-size: 10px;
   }
 
-  .visual-window-bar > span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--blue-light);
+  .pillar-visual-bar > span {
+    overflow: hidden;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .visual-window-bar small {
-    margin-left: auto;
-    color: #9fb2c8;
-    font-size: 8px;
-  }
-
-  .visual-layers {
-    display: grid;
-    padding: 18px;
-    gap: 10px;
-  }
-
-  .visual-layers > div {
-    display: grid;
-    min-height: 76px;
-    padding: 14px 16px;
-    border: 1px solid #dce5ee;
-    border-left: 3px solid var(--blue);
-    grid-template-columns: 105px minmax(0, 1fr);
-    align-items: center;
-    gap: 4px 14px;
-    background: var(--mist-blue);
-  }
-
-  .visual-layers small,
-  .visual-flow-head small,
-  .visual-security small,
-  .visual-itsm-head small {
-    color: var(--blue-dark);
-    font-size: 8px;
+  .pillar-visual-bar small {
+    flex: 0 0 auto;
+    color: #b9c9db;
+    font-size: 7px;
     font-weight: 800;
     letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .visual-layers strong,
-  .visual-security strong {
-    color: var(--ink);
-    font-size: 13px;
+  .pillar-visual-shell :global(.tech-artwork) {
+    margin-block: -22px -30px;
   }
 
-  .visual-layers span {
-    grid-column: 2;
-    color: #52657a;
-    font-size: 10px;
-  }
-
-  .visual-flow {
-    padding: 22px;
-    background: var(--paper);
-  }
-
-  .visual-flow-head {
-    display: grid;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-    gap: 4px;
-  }
-
-  .visual-flow-head strong {
-    color: var(--ink);
-    font-size: 17px;
-  }
-
-  .visual-flow ol {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .visual-flow li {
-    display: grid;
-    min-height: 62px;
-    border-bottom: 1px solid var(--line);
-    grid-template-columns: 32px minmax(0, 1fr);
-    align-content: center;
-    gap: 3px 10px;
-  }
-
-  .visual-flow li:last-child {
-    border-bottom: 0;
-  }
-
-  .visual-flow li > span {
-    grid-row: 1 / span 2;
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: 800;
-  }
-
-  .visual-flow li strong {
-    color: var(--ink);
-    font-size: 13px;
-  }
-
-  .visual-flow li small {
-    color: #52657a;
-    font-size: 10px;
-  }
-
-  .visual-security {
-    display: grid;
-    padding: 22px;
-    align-content: center;
-    gap: 10px;
-    color: #fff;
-    border-color: var(--navy);
-    background: var(--navy);
-  }
-
-  .visual-security > div {
-    display: grid;
-    min-height: 72px;
-    padding: 13px 15px;
-    border: 1px solid rgba(169, 201, 238, 0.25);
-    grid-template-columns: 105px minmax(0, 1fr);
-    align-content: center;
-    gap: 4px 12px;
-    background: #142842;
-  }
-
-  .visual-security small {
-    color: var(--blue-light);
-  }
-
-  .visual-security strong {
-    color: #fff;
-  }
-
-  .visual-security span {
-    grid-column: 2;
-    color: #aebfd4;
-    font-size: 10px;
-  }
-
-  .visual-security p {
-    margin: 6px 0 0;
-    color: #93a8c0;
-    font-size: 10px;
-  }
-
-  .visual-itsm {
-    padding: 22px;
-  }
-
-  .visual-itsm-head {
-    display: grid;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-    gap: 4px;
-  }
-
-  .visual-itsm-head strong {
-    color: var(--ink);
-    font-size: 17px;
-  }
-
-  .visual-itsm ol {
-    display: grid;
-    margin: 18px 0;
-    padding: 0;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    list-style: none;
-  }
-
-  .visual-itsm li {
-    display: grid;
-    min-height: 100px;
-    padding: 12px;
-    border: 1px solid #d9e3ec;
-    align-content: space-between;
-    background: var(--mist-blue);
-  }
-
-  .visual-itsm li span {
-    color: var(--blue);
-    font-size: 9px;
-    font-weight: 800;
-  }
-
-  .visual-itsm li strong {
-    overflow-wrap: anywhere;
-    color: var(--ink);
-    font-size: 12px;
-  }
-
-  .visual-itsm-foot {
+  .pillar-visual-foot {
     display: flex;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
+    min-height: 42px;
+    padding: 11px 16px;
+    border-top: 1px solid #e1e7f0;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    color: #52657a;
-    font-size: 10px;
+    color: #426079;
+    background: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  .visual-itsm-foot i {
-    color: var(--blue);
-    font-style: normal;
+  .pillar-visual-foot span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
 
-  @container (max-width: 420px) {
-    .visual-window-bar small,
-    .visual-layers span,
-    .visual-security span {
+  .pillar-visual-foot span::before {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    content: '';
+  }
+
+  @container (max-width: 390px) {
+    .pillar-visual-bar small {
       display: none;
     }
 
-    .visual-layers > div,
-    .visual-security > div {
-      grid-template-columns: 1fr;
-    }
-
-    .visual-itsm ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .visual-itsm li {
-      min-height: 82px;
-    }
-
-    .visual-itsm-foot {
+    .pillar-visual-foot {
       flex-wrap: wrap;
       justify-content: flex-start;
+      gap: 7px 14px;
     }
   }
 
   @media (max-width: 520px) {
-    .visual-window-bar small,
-    .visual-layers span,
-    .visual-security span {
-      display: none;
-    }
-
-    .visual-layers > div,
-    .visual-security > div {
-      grid-template-columns: 1fr;
-    }
-
-    .visual-itsm ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .visual-itsm li {
-      min-height: 82px;
+    .pillar-visual-shell {
+      border-radius: 18px;
     }
   }
 </style>

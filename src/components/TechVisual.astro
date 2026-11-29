@@ -1,247 +1,53 @@
-<div
-  class="tech-visual"
-  role="img"
-  aria-label="An original abstract Overdott composition bringing software, automation, cybersecurity and IT support into one practical business system."
->
-  <div class="art-board">
-    <div class="art-meta">
-      <span>Overdott / Systems study</span>
-      <span>01—04</span>
-    </div>
+---
+import TechArtwork from './TechArtwork.astro';
+---
 
-    <div class="art-disc" aria-hidden="true"></div>
-    <div class="art-frame" aria-hidden="true"></div>
-    <div class="art-orange" aria-hidden="true"><span>Build</span><b>01</b></div>
-
-    <div class="art-slab" aria-hidden="true">
-      <img src="/brand/overdott-mark-white.png" alt="" width="44" height="44" />
-      <div>
-        <strong>Overdott</strong>
-        <small>Systems with purpose</small>
-      </div>
-    </div>
-
-    <div class="art-lime" aria-hidden="true">
-      <strong>Make it<br /><em>work.</em></strong>
-      <span>For the way you do business.</span>
-    </div>
-
-    <div class="art-ring" aria-hidden="true"><span>04</span></div>
-
-    <svg class="art-lines" viewBox="0 0 600 540" fill="none" aria-hidden="true">
-      <path d="M0 92H600M0 454H600M92 0V540M508 0V540" stroke="currentColor" stroke-width="1" />
-      <path d="M92 92H508M92 454H508" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" />
-      <circle cx="508" cy="92" r="5" fill="currentColor" />
-      <circle cx="92" cy="454" r="5" fill="currentColor" />
-    </svg>
-
-    <div class="art-caption" aria-hidden="true">
-      <span>Software</span>
-      <span>Automation</span>
-      <span>Security</span>
-      <span>Support</span>
-    </div>
+<div class="tech-visual">
+  <TechArtwork variant="hero" />
+  <div class="tech-visual-stamp" aria-hidden="true">
+    <span>Connected by design</span>
+    <small>Software · Systems · Security</small>
   </div>
 </div>
 
 <style>
   .tech-visual {
+    position: relative;
     width: 100%;
-    max-width: 560px;
+    max-width: 590px;
     min-width: 0;
     margin-inline: auto;
   }
 
-  .art-board {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 1.08;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: var(--navy);
-    background: var(--sand);
-  }
-
-  .art-meta {
+  .tech-visual-stamp {
     position: absolute;
-    z-index: 5;
-    top: 17px;
-    right: 19px;
-    left: 19px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .art-disc {
-    position: absolute;
-    top: 14%;
-    right: 7%;
-    width: 43%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--cobalt);
-  }
-
-  .art-frame {
-    position: absolute;
-    z-index: 1;
-    top: 24%;
-    left: 9%;
-    width: 32%;
-    height: 43%;
-    border: 1px solid var(--navy);
-    background: var(--sky);
-    transform: rotate(-6deg);
-  }
-
-  .art-orange {
-    position: absolute;
-    z-index: 3;
-    top: 17%;
-    left: 9%;
-    display: flex;
-    width: 15%;
-    height: 45%;
-    padding: 12px 10px;
-    flex-direction: column;
-    justify-content: space-between;
-    color: var(--navy);
-    background: var(--orange);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: rotate(-6deg);
-  }
-
-  .art-orange b {
-    font-family: var(--serif);
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1;
-  }
-
-  .art-slab {
-    position: absolute;
-    z-index: 2;
-    top: 27%;
-    left: 38%;
-    display: flex;
-    width: 39%;
-    height: 44%;
-    padding: 19px;
-    flex-direction: column;
-    justify-content: space-between;
-    color: #fff;
-    background: var(--navy);
-    transform: rotate(4deg);
-  }
-
-  .art-slab img {
-    width: 44px;
-    height: 44px;
-    padding: 7px;
-    background: #fff;
-  }
-
-  .art-slab > div {
+    right: 22px;
+    bottom: 20px;
     display: grid;
+    min-width: 154px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
     gap: 3px;
-  }
-
-  .art-slab strong {
-    font-family: var(--heading);
-    font-size: clamp(1rem, 2vw, 1.4rem);
-    letter-spacing: -0.05em;
-    line-height: 1;
-  }
-
-  .art-slab small {
-    color: var(--sky);
-    font-size: 8px;
-    line-height: 1.4;
-  }
-
-  .art-lime {
-    position: absolute;
-    z-index: 4;
-    bottom: 12%;
-    left: 20%;
-    display: grid;
-    width: 35%;
-    min-height: 22%;
-    padding: 13px 15px;
-    align-content: space-between;
-    gap: 8px;
     color: var(--navy);
-    background: var(--lime);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 12px 30px rgba(33, 48, 82, 0.12);
+    backdrop-filter: blur(10px);
   }
 
-  .art-lime strong {
+  .tech-visual-stamp span {
     font-family: var(--heading);
-    font-size: clamp(1rem, 2.2vw, 1.55rem);
-    letter-spacing: -0.055em;
-    line-height: 0.98;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
   }
 
-  .art-lime em {
-    font-family: var(--serif);
-    font-size: 1.2em;
-    font-weight: 400;
-  }
-
-  .art-lime span {
-    font-size: 8px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .art-ring {
-    position: absolute;
-    z-index: 3;
-    right: 7%;
-    bottom: 9%;
-    display: grid;
-    width: 20%;
-    aspect-ratio: 1;
-    border: 9px solid var(--navy);
-    border-radius: 50%;
-    place-items: center;
-    background: var(--paper);
-  }
-
-  .art-ring span {
-    font-family: var(--serif);
-    font-size: clamp(1.3rem, 3vw, 2rem);
-    line-height: 1;
-  }
-
-  .art-lines {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    color: rgba(16, 29, 50, 0.2);
-  }
-
-  .art-caption {
-    position: absolute;
-    z-index: 5;
-    right: 19px;
-    bottom: 16px;
-    left: 19px;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
+  .tech-visual-stamp small {
+    color: #52657a;
     font-size: 7px;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
@@ -250,55 +56,19 @@
       max-width: 430px;
     }
 
-    .art-board {
-      aspect-ratio: 1.14;
-    }
-
-    .art-meta {
-      top: 13px;
-      right: 14px;
-      left: 14px;
-      font-size: 6.5px;
-    }
-
-    .art-slab {
-      padding: 13px;
-    }
-
-    .art-slab img {
-      width: 34px;
-      height: 34px;
-      padding: 5px;
-    }
-
-    .art-slab small,
-    .art-lime span {
-      font-size: 7px;
-    }
-
-    .art-orange {
-      padding: 9px 8px;
-      font-size: 7px;
-    }
-
-    .art-orange b {
-      font-size: 22px;
-    }
-
-    .art-lime {
-      padding: 10px 11px;
-    }
-
-    .art-ring {
-      border-width: 6px;
-    }
-
-    .art-caption {
-      right: 14px;
+    .tech-visual-stamp {
+      right: 12px;
       bottom: 12px;
-      left: 14px;
+      min-width: 132px;
+      padding: 9px 11px;
+    }
+
+    .tech-visual-stamp span {
+      font-size: 16px;
+    }
+
+    .tech-visual-stamp small {
       font-size: 6px;
-      letter-spacing: 0.06em;
     }
   }
 </style>

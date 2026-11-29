@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TechVisual from '../components/TechVisual.astro';
+import TechArtwork from '../components/TechArtwork.astro';
 import ProblemExplorer from '../components/ProblemExplorer.astro';
 import { servicePillars } from '../data/services';
 import { buildEnquiryUrl } from '../data/enquiries';
@@ -93,7 +94,6 @@ const principles = [
     <div class="pillar-mosaic">
       {servicePillars.map((pillar) => (
         <a class={`pillar-tile pillar-${pillar.id}`} href={pillar.href}>
-          <span class="mosaic-watermark" aria-hidden="true">{pillar.number}</span>
           <div class="pillar-tile-head">
             <span>Service {pillar.number}</span>
             <span>{pillar.id === 'software' ? 'Create' : pillar.id === 'automation' ? 'Connect' : pillar.id === 'cybersecurity' ? 'Protect' : 'Support'}</span>
@@ -105,43 +105,9 @@ const principles = [
               <span class="tile-link">Explore capability</span>
             </div>
 
-            {pillar.id === 'software' && (
-              <div class="software-art" aria-hidden="true">
-                <i></i><i></i><i></i>
-                <b>OD</b>
-                <span>Digital products<br />built with intent.</span>
-              </div>
-            )}
-
-            {pillar.id === 'automation' && (
-              <svg class="automation-art" viewBox="0 0 160 120" fill="none" aria-hidden="true">
-                <path d="M20 60H140M80 20V100M36 32L124 88M124 32L36 88" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="20" cy="60" r="12" fill="currentColor" />
-                <circle cx="140" cy="60" r="12" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="80" cy="20" r="9" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="80" cy="100" r="9" fill="currentColor" />
-                <circle cx="36" cy="32" r="6" fill="currentColor" />
-                <circle cx="124" cy="88" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="124" cy="32" r="6" fill="currentColor" />
-                <circle cx="36" cy="88" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
-              </svg>
-            )}
-
-            {pillar.id === 'cybersecurity' && (
-              <svg class="security-art" viewBox="0 0 160 120" fill="none" aria-hidden="true">
-                <circle cx="80" cy="60" r="48" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="80" cy="60" r="34" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 6" />
-                <path d="M80 27 108 38V59C108 76 97 88 80 95 63 88 52 76 52 59V38L80 27Z" fill="currentColor" />
-                <path d="M68 60 77 69 94 51" stroke="var(--paper)" stroke-width="4" stroke-linecap="square" />
-              </svg>
-            )}
-
-            {pillar.id === 'itsm' && (
-              <div class="itsm-art" aria-hidden="true">
-                <span>Requests</span><span>Incidents</span><span>Assets</span><span>Change</span>
-                <b>IT</b>
-              </div>
-            )}
+            <div class="pillar-artwork">
+              <TechArtwork variant={pillar.id} decorative />
+            </div>
           </div>
         </a>
       ))}
@@ -172,18 +138,10 @@ const principles = [
       </div>
 
       <figure class="web-poster">
-        <div class="web-poster-canvas" role="img" aria-label="An editorial website concept using bold typography and cobalt, orange, lime and navy geometric artwork.">
-          <div class="poster-meta"><span>Digital presence / 01</span><span>Overdott studio</span></div>
-          <strong>Clear story.<br /><em>Strong presence.</em></strong>
-          <svg class="poster-art" viewBox="0 0 520 360" fill="none" aria-hidden="true">
-            <circle cx="392" cy="122" r="105" fill="#2454D6" />
-            <path d="M310 250H520V360H310V250Z" fill="#F07B4F" />
-            <path d="M350 40H390V210H350V40Z" fill="#DCED7A" />
-            <path d="M40 40H290M40 300H290" stroke="#101D32" stroke-width="1" />
-            <circle cx="290" cy="40" r="5" fill="#101D32" />
-            <circle cx="40" cy="300" r="5" fill="#101D32" />
-          </svg>
-          <div class="poster-index"><span>Positioning</span><span>Experience</span><span>Technology</span></div>
+        <div class="web-product-stage" role="img" aria-label="An illustrative professional website shown as a dimensional digital product surface.">
+          <div class="web-stage-meta"><span>Digital experience / 01</span><span>Designed around your business</span></div>
+          <TechArtwork variant="web" decorative />
+          <div class="web-stage-footer"><span>Responsive</span><span>Accessible</span><span>Maintainable</span></div>
         </div>
         <figcaption>Illustrative art direction · not a client website</figcaption>
       </figure>
@@ -209,20 +167,13 @@ const principles = [
       </div>
 
       <figure class="velldot-composition">
-        <div class="velldot-canvas" role="img" aria-label="A modular Velldot product composition with bold wordmark artwork and finance, projects and people modules.">
-          <div class="velldot-meta">
-            <span><img src="/velldot-mark.svg" alt="" width="22" height="22" /> Product initiative</span>
-            <span>V / 01</span>
+        <div class="velldot-product-stage" role="img" aria-label="An illustrative Velldot product ecosystem connecting finance, projects and people modules.">
+          <div class="velldot-stage-meta">
+            <span><img src="/velldot-mark.svg" alt="" width="22" height="22" /> Velldot product initiative</span>
+            <span>Modular by design</span>
           </div>
-          <div class="velldot-orbit" aria-hidden="true"></div>
-          <strong class="velldot-wordmark">velldot<span>.</span></strong>
-          <span class="velldot-tagline">One business.<br />A connected toolkit.</span>
-          <div class="velldot-modules" aria-hidden="true">
-            <div class="velldot-module module-finance"><small>Finance</small><b>F</b></div>
-            <div class="velldot-module module-projects"><small>Projects</small><b>P</b></div>
-            <div class="velldot-module module-people"><small>People</small><b>H</b></div>
-          </div>
-          <div class="velldot-base"><span>Modular business software</span><span>By Overdott</span></div>
+          <TechArtwork variant="erp" decorative />
+          <div class="velldot-stage-footer"><span>Finance</span><i>·</i><span>Projects</span><i>·</i><span>People</span></div>
         </div>
         <figcaption>Illustrative product composition</figcaption>
       </figure>
@@ -309,16 +260,12 @@ const principles = [
 </BaseLayout>
 
 <style>
-  .hero {
-    background: #0c192b;
-  }
-
   .hero-signoff {
     display: flex;
     margin: 20px 0 0;
     align-items: center;
     gap: 9px;
-    color: #9fb0c5;
+    color: #52657a;
     font-size: 11px;
   }
 
@@ -331,20 +278,20 @@ const principles = [
 
   .hero-capabilities {
     display: grid;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(36, 84, 214, 0.14);
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .hero-capability {
     display: grid;
     min-width: 0;
-    min-height: 76px;
+    min-height: 82px;
     padding: 14px 18px;
-    border-right: 1px solid rgba(255, 255, 255, 0.14);
-    grid-template-columns: 30px minmax(0, 1fr);
+    border-right: 1px solid rgba(36, 84, 214, 0.14);
+    grid-template-columns: 32px minmax(0, 1fr);
     align-items: center;
     gap: 11px;
-    color: #fff;
+    color: var(--ink);
     transition: background 180ms ease;
   }
 
@@ -358,16 +305,19 @@ const principles = [
   }
 
   .hero-capability:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.54);
   }
 
   .hero-capability-number {
     display: grid;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     place-items: center;
+    border: 1px solid rgba(36, 84, 214, 0.1);
+    border-radius: 8px;
     color: var(--navy);
     background: var(--sky);
+    box-shadow: 0 5px 12px rgba(36, 84, 214, 0.08);
     font-size: 9px;
     font-weight: 800;
   }
@@ -390,7 +340,7 @@ const principles = [
 
   .hero-capability small {
     overflow: hidden;
-    color: #9fb0c5;
+    color: #52657a;
     font-size: 9px;
     line-height: 1.35;
     text-overflow: ellipsis;
@@ -415,7 +365,7 @@ const principles = [
   .why-copy h2 em,
   .product-spotlight-copy h2 em,
   .home-cta h2 em {
-    font-family: var(--serif);
+    font-family: var(--heading);
     font-weight: 400;
   }
 
@@ -476,7 +426,7 @@ const principles = [
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-auto-flow: dense;
-    gap: 10px;
+    gap: 16px;
   }
 
   .pillar-tile {
@@ -485,77 +435,54 @@ const principles = [
     min-width: 0;
     isolation: isolate;
     overflow: hidden;
-    padding: 21px;
+    padding: 22px;
+    border: 1px solid rgba(117, 139, 176, 0.2);
+    border-radius: 22px;
     flex-direction: column;
     color: var(--ink);
-    background: var(--sand);
-    transition: transform 180ms ease;
+    background: #fff;
+    box-shadow: 0 12px 34px rgba(31, 50, 85, 0.07);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
   }
 
   .pillar-tile:hover {
-    transform: translateY(-2px);
-  }
-
-  .mosaic-watermark {
-    position: absolute;
-    z-index: 0;
-    display: block;
-    top: 32px;
-    right: 18px;
-    color: rgba(16, 29, 50, 0.075);
-    font-family: var(--serif);
-    font-size: clamp(104px, 10vw, 148px);
-    line-height: 0.8;
-    pointer-events: none;
-  }
-
-  .pillar-software .mosaic-watermark {
-    top: 52px;
-    right: auto;
-    left: 10px;
-    color: rgba(16, 29, 50, 0.08);
-    font-size: clamp(170px, 19vw, 260px);
-    -webkit-text-stroke: 1.5px rgba(16, 29, 50, 0.35);
-  }
-
-  .pillar-itsm .mosaic-watermark {
-    top: 26px;
-    right: auto;
-    left: 45%;
-    color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(36, 84, 214, 0.3);
+    box-shadow: 0 20px 44px rgba(31, 50, 85, 0.13);
+    transform: translateY(-4px);
   }
 
   .pillar-tile:focus-visible {
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
 
   .pillar-software {
-    min-height: 366px;
+    min-height: 500px;
     grid-row: span 2;
     grid-column: span 7;
+    background: linear-gradient(145deg, #fff 12%, #edf3fc 100%);
   }
 
   .pillar-automation {
-    min-height: 208px;
+    min-height: 242px;
     grid-column: span 5;
-    background: var(--lime);
+    background: linear-gradient(145deg, #fbfcf4 10%, #eaf3d3 100%);
   }
 
   .pillar-cybersecurity {
-    min-height: 208px;
+    min-height: 242px;
     grid-column: span 5;
-    background: var(--orange);
+    background: linear-gradient(145deg, #fffaf7 10%, #f9e4da 100%);
   }
 
   .pillar-itsm {
-    display: grid;
-    min-height: 206px;
+    min-height: 278px;
     grid-column: span 12;
-    grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
-    align-items: stretch;
-    gap: 30px;
     color: #fff;
-    background: var(--cobalt);
+    border-color: rgba(139, 114, 232, 0.42);
+    background:
+      radial-gradient(circle at 78% 12%, rgba(139, 114, 232, 0.55), transparent 34%),
+      radial-gradient(circle at 96% 90%, rgba(36, 84, 214, 0.5), transparent 32%),
+      linear-gradient(125deg, #101d32, #1c3158);
   }
 
   .pillar-tile-head {
@@ -565,6 +492,7 @@ const principles = [
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    color: #52657a;
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 0.13em;
@@ -572,25 +500,34 @@ const principles = [
   }
 
   .pillar-tile-head > span:last-child {
-    padding: 3px 6px;
+    padding: 4px 8px;
     border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+
+  .pillar-itsm .pillar-tile-head {
+    color: #c6d4e8;
   }
 
   .pillar-tile-body {
     position: relative;
-    display: flex;
+    display: grid;
     min-width: 0;
     flex: 1;
-    flex-direction: column;
-    justify-content: flex-end;
+    padding-top: 18px;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: center;
+    gap: 18px;
   }
 
   .pillar-software .pillar-tile-body {
-    display: grid;
-    padding-top: 24px;
-    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.8fr);
-    align-items: end;
-    gap: 20px;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 22px;
+  }
+
+  .pillar-itsm .pillar-tile-body {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+    gap: 40px;
   }
 
   .pillar-tile-copy {
@@ -603,198 +540,66 @@ const principles = [
     max-width: 390px;
     margin-bottom: 11px;
     color: inherit;
-    font-size: clamp(1.25rem, 2vw, 1.65rem);
-    line-height: 1.15;
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+    line-height: 1.16;
   }
 
   .pillar-tile p {
     max-width: 430px;
     margin-bottom: 0;
     color: inherit;
-    font-size: 11.5px;
-    line-height: 1.65;
+    font-size: 12px;
+    line-height: 1.7;
   }
 
   .pillar-itsm h3,
   .pillar-itsm p {
-    max-width: 680px;
+    max-width: 560px;
   }
 
   .pillar-itsm p {
-    color: #e7efff;
+    color: #d4e0f4;
   }
 
   .tile-link {
-    display: inline-block;
-    margin-top: 16px;
-    padding-bottom: 2px;
-    border-bottom: 1px solid currentColor;
-    font-size: 10px;
+    display: inline-flex;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    margin-top: 18px;
+    align-items: center;
+    font-size: 9px;
     font-weight: 800;
-  }
-
-  .pillar-automation .pillar-tile-body,
-  .pillar-cybersecurity .pillar-tile-body {
-    display: grid;
-    padding-top: 14px;
-    grid-template-columns: minmax(0, 1fr) 126px;
-    align-items: end;
-    gap: 12px;
+    letter-spacing: 0.04em;
   }
 
   .pillar-automation h3,
   .pillar-cybersecurity h3 {
-    font-size: 1.25rem;
+    font-size: 1.28rem;
   }
 
   .pillar-automation p,
   .pillar-cybersecurity p {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
-  .software-art {
-    position: relative;
-    z-index: 1;
+  .pillar-artwork {
     min-width: 0;
-    height: 240px;
-    align-self: stretch;
-  }
-
-  .software-art i {
-    position: absolute;
-    display: block;
-    border: 1px solid var(--navy);
-    background: var(--paper);
-  }
-
-  .software-art i:nth-child(1) {
-    top: 12px;
-    right: 8px;
-    width: 82%;
-    height: 118px;
-    background: var(--sky);
-  }
-
-  .software-art i:nth-child(2) {
-    top: 42px;
-    right: 28px;
-    width: 82%;
-    height: 118px;
-    background: var(--cobalt);
-  }
-
-  .software-art i:nth-child(3) {
-    top: 74px;
-    right: 48px;
-    width: 82%;
-    height: 106px;
-    background: var(--paper);
-  }
-
-  .software-art i:nth-child(3)::before,
-  .software-art i:nth-child(3)::after {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    width: 34%;
-    height: 1px;
-    background: var(--navy);
-    content: '';
-  }
-
-  .software-art i:nth-child(3)::after {
-    top: 21px;
-    width: 24%;
-  }
-
-  .software-art b {
-    position: absolute;
-    z-index: 2;
-    top: 104px;
-    right: 62px;
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    color: #fff;
-    background: var(--navy);
-    font-size: 12px;
-  }
-
-  .software-art > span {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    font-family: var(--serif);
-    font-size: 17px;
-    font-style: italic;
-    line-height: 1.05;
-    text-align: right;
-  }
-
-  .automation-art,
-  .security-art {
-    width: 126px;
-    height: 112px;
-    color: var(--navy);
-  }
-
-  .itsm-art {
-    position: relative;
-    display: grid;
     width: 100%;
-    max-width: 260px;
-    min-height: 150px;
-    margin-left: auto;
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
+    transform: scale(1.04);
+    transition: transform 300ms ease;
   }
 
-  .itsm-art::before,
-  .itsm-art::after {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.3);
-    content: '';
+  .pillar-itsm .pillar-artwork {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 24px;
+    box-shadow: 0 22px 40px rgba(4, 12, 28, 0.25);
   }
 
-  .itsm-art::before {
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 1px;
-  }
-
-  .itsm-art::after {
-    top: 50%;
-    right: 0;
-    left: 0;
-    height: 1px;
-  }
-
-  .itsm-art span {
-    padding: 12px;
-    color: #fff;
-    font-size: 9px;
-    font-weight: 700;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  .itsm-art b {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
-    left: 50%;
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    color: var(--navy);
-    background: var(--lime);
-    font-family: var(--heading);
-    font-size: 13px;
-    transform: translate(-50%, -50%);
+  .pillar-tile:hover .pillar-artwork {
+    transform: scale(1.07) translateY(-2px);
   }
 
   .feature-ledger {
@@ -865,65 +670,63 @@ const principles = [
     text-transform: uppercase;
   }
 
-  .web-poster-canvas {
+  .web-product-stage {
     position: relative;
     display: flex;
     overflow: hidden;
-    min-height: 390px;
-    padding: 23px;
+    min-height: 420px;
+    padding: 22px;
+    border: 1px solid rgba(188, 213, 235, 0.24);
+    border-radius: 24px;
     flex-direction: column;
-    justify-content: space-between;
-    color: var(--navy);
-    background: #f1ede4;
+    color: #fff;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(36, 84, 214, 0.55), transparent 34%),
+      linear-gradient(140deg, #14243d, #0a1628);
+    box-shadow: 0 26px 56px rgba(3, 12, 27, 0.28);
   }
 
-  .poster-meta {
+  .web-stage-meta,
+  .web-stage-footer {
     position: relative;
     z-index: 2;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     font-size: 8px;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .web-poster-canvas > strong {
-    position: relative;
-    z-index: 2;
-    max-width: 340px;
-    font-family: var(--heading);
-    font-size: clamp(2.1rem, 3.8vw, 3.6rem);
-    letter-spacing: -0.065em;
-    line-height: 0.98;
+  .web-stage-meta {
+    color: #b9c9db;
   }
 
-  .web-poster-canvas > strong em {
-    font-family: var(--serif);
-    font-weight: 400;
+  .web-product-stage .tech-artwork {
+    width: 100%;
+    margin-block: auto;
   }
 
-  .poster-art {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 78%;
-    height: auto;
+  .web-stage-footer {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #d8e5f6;
   }
 
-  .poster-index {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    padding-top: 12px;
-    border-top: 1px solid var(--navy);
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .web-stage-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .web-stage-footer span::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--lime);
+    content: '';
   }
 
   .product-spotlight {
@@ -965,19 +768,25 @@ const principles = [
     font-size: 10px;
   }
 
-  .velldot-canvas {
+  .velldot-product-stage {
     position: relative;
     display: flex;
     overflow: hidden;
-    min-height: 410px;
+    min-height: 420px;
     padding: 22px;
+    border: 1px solid rgba(139, 114, 232, 0.35);
+    border-radius: 24px;
     flex-direction: column;
     color: #fff;
-    background: var(--navy);
+    background:
+      radial-gradient(circle at 76% 18%, rgba(139, 114, 232, 0.6), transparent 36%),
+      radial-gradient(circle at 12% 86%, rgba(36, 84, 214, 0.5), transparent 34%),
+      linear-gradient(140deg, #182b4b, #0c192d);
+    box-shadow: 0 26px 56px rgba(31, 50, 85, 0.2);
   }
 
-  .velldot-meta,
-  .velldot-base {
+  .velldot-stage-meta,
+  .velldot-stage-footer {
     position: relative;
     z-index: 2;
     display: flex;
@@ -985,100 +794,40 @@ const principles = [
     justify-content: space-between;
     gap: 12px;
     font-size: 8px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .velldot-meta > span:first-child {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
+  .velldot-stage-meta {
+    color: #c6d4e8;
   }
 
-  .velldot-meta img {
+  .velldot-stage-meta > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .velldot-stage-meta img {
     width: 22px;
     height: 22px;
   }
 
-  .velldot-orbit {
-    position: absolute;
-    top: 54px;
-    right: -35px;
-    width: 245px;
-    height: 245px;
-    border: 54px solid var(--cobalt);
-    border-radius: 50%;
+  .velldot-product-stage .tech-artwork {
+    width: 100%;
+    margin-block: auto;
   }
 
-  .velldot-wordmark {
-    position: relative;
-    z-index: 2;
-    margin-top: 52px;
-    font-family: var(--heading);
-    font-size: clamp(3.7rem, 7vw, 6.2rem);
-    font-weight: 700;
-    letter-spacing: -0.085em;
-    line-height: 0.9;
+  .velldot-stage-footer {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #d8e5f6;
   }
 
-  .velldot-wordmark > span {
+  .velldot-stage-footer i {
     color: var(--orange);
-  }
-
-  .velldot-tagline {
-    position: relative;
-    z-index: 2;
-    margin-top: 13px;
-    color: var(--sky);
-    font-family: var(--serif);
-    font-size: 21px;
-    font-style: italic;
-    line-height: 1.1;
-  }
-
-  .velldot-modules {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    margin-top: auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .velldot-module {
-    display: flex;
-    min-height: 76px;
-    padding: 12px;
-    flex-direction: column;
-    justify-content: space-between;
-    color: var(--navy);
-  }
-
-  .velldot-module small {
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .velldot-module b {
-    font-family: var(--serif);
-    font-size: 30px;
-    font-weight: 400;
-    line-height: 0.8;
-  }
-
-  .module-finance { background: var(--lime); }
-  .module-projects { background: var(--orange); }
-  .module-people { background: var(--sky); }
-
-  .velldot-base {
-    padding-top: 13px;
-    margin-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-    color: #b9c8da;
-    font-size: 7px;
+    font-style: normal;
   }
 
   .velldot-composition figcaption {
@@ -1117,7 +866,7 @@ const principles = [
     display: block;
     margin-bottom: 15px;
     color: var(--cobalt);
-    font-family: var(--serif);
+    font-family: var(--heading);
     font-size: 2.4rem;
     line-height: 0.9;
   }
@@ -1168,7 +917,7 @@ const principles = [
 
   .why-signoff b {
     margin-left: 5px;
-    font-family: var(--serif);
+    font-family: var(--heading);
     font-size: 17px;
     font-style: italic;
     font-weight: 400;
@@ -1237,7 +986,7 @@ const principles = [
 
   .insight-number {
     color: var(--cobalt);
-    font-family: var(--serif);
+    font-family: var(--heading);
     font-size: 24px;
   }
 
@@ -1349,11 +1098,8 @@ const principles = [
     }
 
     .pillar-software .pillar-tile-body {
-      grid-template-columns: minmax(0, 1fr) 160px;
-    }
-
-    .software-art {
-      height: 180px;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 16px;
     }
 
     .web-showcase-grid,
@@ -1397,7 +1143,7 @@ const principles = [
     }
 
     .pillar-software {
-      min-height: 340px;
+      min-height: 450px;
       grid-row: auto;
       grid-column: span 12;
     }
@@ -1418,8 +1164,8 @@ const principles = [
       margin-inline: auto;
     }
 
-    .web-poster-canvas {
-      min-height: 370px;
+    .web-product-stage {
+      min-height: 390px;
     }
 
     .why-copy {
@@ -1459,7 +1205,7 @@ const principles = [
 
     .hero-capability:nth-child(3),
     .hero-capability:nth-child(4) {
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(36, 84, 214, 0.14);
     }
 
     .hero-capability:nth-child(3) {
@@ -1471,13 +1217,9 @@ const principles = [
       grid-column: span 12;
     }
 
-    .pillar-itsm {
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-
-    .itsm-art {
-      min-height: 135px;
+    .pillar-itsm .pillar-tile-body {
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+      gap: 26px;
     }
 
     .process-grid {
@@ -1533,69 +1275,53 @@ const principles = [
       border-left: 0;
     }
 
-    .pillar-software {
-      min-height: 0;
+    .pillar-tile {
+      padding: 18px;
+      border-radius: 18px;
     }
 
-    .mosaic-watermark {
+    .pillar-tile-body,
+    .pillar-software .pillar-tile-body,
+    .pillar-automation .pillar-tile-body,
+    .pillar-cybersecurity .pillar-tile-body,
+    .pillar-itsm .pillar-tile-body {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .pillar-artwork {
+      grid-row: 1;
+      width: min(100%, 340px);
+      margin-inline: auto;
+      transform: none;
+    }
+
+    .pillar-tile-copy {
+      padding: 0 4px 6px;
+    }
+
+    .pillar-itsm .pillar-artwork {
+      border-radius: 18px;
+    }
+
+    .web-product-stage {
+      min-height: 335px;
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .web-stage-meta span:last-child {
       display: none;
     }
 
-    .pillar-software .pillar-tile-body {
-      grid-template-columns: 1fr;
-      gap: 20px;
+    .velldot-product-stage {
+      min-height: 350px;
+      padding: 16px;
+      border-radius: 18px;
     }
 
-    .software-art {
-      width: min(100%, 300px);
-      height: 180px;
-      margin-left: auto;
-    }
-
-    .pillar-automation .pillar-tile-body,
-    .pillar-cybersecurity .pillar-tile-body {
-      grid-template-columns: minmax(0, 1fr) 110px;
-    }
-
-    .automation-art,
-    .security-art {
-      width: 110px;
-      height: 100px;
-    }
-
-    .web-poster-canvas {
-      min-height: 335px;
-      padding: 18px;
-    }
-
-    .poster-meta {
-      font-size: 7px;
-    }
-
-    .web-poster-canvas > strong {
-      font-size: clamp(2rem, 10vw, 3rem);
-    }
-
-    .velldot-canvas {
-      min-height: 370px;
-      padding: 18px;
-    }
-
-    .velldot-wordmark {
-      margin-top: 45px;
-      font-size: clamp(3.4rem, 18vw, 5.4rem);
-    }
-
-    .velldot-orbit {
-      top: 50px;
-      width: 200px;
-      height: 200px;
-      border-width: 44px;
-    }
-
-    .velldot-module {
-      min-height: 68px;
-      padding: 10px;
+    .velldot-stage-meta > span:last-child {
+      display: none;
     }
 
     .home-cta-side {
@@ -1635,18 +1361,6 @@ const principles = [
       padding: 18px;
     }
 
-    .pillar-automation .pillar-tile-body,
-    .pillar-cybersecurity .pillar-tile-body {
-      grid-template-columns: 1fr;
-    }
-
-    .automation-art,
-    .security-art {
-      width: 120px;
-      height: 95px;
-      margin-left: auto;
-    }
-
     .process-grid {
       grid-template-columns: 1fr;
     }
@@ -1672,17 +1386,16 @@ const principles = [
       display: none;
     }
 
-    .velldot-modules {
-      gap: 5px;
-    }
-
-    .velldot-module small {
+    .web-stage-footer,
+    .velldot-stage-footer {
       font-size: 7px;
+      letter-spacing: 0.06em;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pillar-tile:hover {
+    .pillar-tile:hover,
+    .pillar-tile:hover .pillar-artwork {
       transform: none;
     }
   }
