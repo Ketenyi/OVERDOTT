@@ -3,10 +3,11 @@ interface Props {
   variant: 'hero' | 'software' | 'automation' | 'cybersecurity' | 'itsm' | 'web' | 'erp';
   label?: string;
   decorative?: boolean;
+  priority?: boolean;
   class?: string;
 }
 
-const { variant, label, decorative = false, class: className = '' } = Astro.props;
+const { variant, label, decorative = false, priority = variant === 'hero', class: className = '' } = Astro.props;
 
 const labels = {
   hero: 'A dimensional Overdott technology ecosystem connecting software, automation, cybersecurity and IT support.',
@@ -21,13 +22,13 @@ const labels = {
 
 <img
   class={`tech-artwork tech-artwork-${variant} ${className}`}
-  src={`/images/tech/${variant}.svg`}
+  src={`/images/tech/${variant}-v2.svg`}
   alt={decorative ? '' : label || labels[variant]}
   aria-hidden={decorative ? 'true' : undefined}
   width="720"
   height="600"
-  loading={variant === 'hero' ? 'eager' : 'lazy'}
-  fetchpriority={variant === 'hero' ? 'high' : 'auto'}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
   decoding="async"
 />
 

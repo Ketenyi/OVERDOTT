@@ -30,8 +30,8 @@ const allItems: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
 
 <style>
   .breadcrumbs {
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
+    border-bottom: 1px solid rgba(158, 197, 255, 0.12);
+    background: #08162a;
   }
 
   .breadcrumbs ol {
@@ -42,7 +42,7 @@ const allItems: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
     align-items: center;
     flex-wrap: wrap;
     gap: 7px;
-    color: #52657a;
+    color: #9fb3ca;
     font-size: 11px;
     line-height: 1.4;
     list-style: none;
@@ -60,13 +60,13 @@ const allItems: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
   }
 
   .breadcrumbs a:hover {
-    color: var(--blue-dark);
+    color: #dceaff;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .breadcrumbs [aria-current='page'] {
-    color: var(--ink);
+    color: #eef4fc;
     font-weight: 700;
   }
 </style>

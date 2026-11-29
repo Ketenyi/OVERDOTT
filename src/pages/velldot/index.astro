@@ -156,7 +156,7 @@ const softwareApplicationJsonLd = {
             <span>VELLDOT ERP</span>
             <small>Modular business software</small>
           </div>
-          <TechArtwork variant="erp" decorative />
+          <TechArtwork variant="erp" decorative priority />
           <div class="velldot-product-foot" aria-hidden="true">
             <span>Finance</span><i>·</i><span>Projects</span><i>·</i><span>People</span><i>·</i><span>Procurement</span>
           </div>
@@ -502,21 +502,33 @@ const softwareApplicationJsonLd = {
     padding-block: 58px 64px;
     color: #fff;
     background:
-      radial-gradient(circle at 78% 22%, rgba(91, 67, 184, 0.5), transparent 34%),
-      radial-gradient(circle at 92% 84%, rgba(36, 84, 214, 0.4), transparent 32%),
-      linear-gradient(135deg, #101d32, #0a1628);
+      radial-gradient(ellipse at 78% 24%, rgba(91, 67, 184, 0.34), transparent 36%),
+      radial-gradient(ellipse at 92% 84%, rgba(36, 84, 214, 0.3), transparent 34%),
+      linear-gradient(135deg, #071426, #101b34);
   }
 
   .velldot-hero::before {
     position: absolute;
     z-index: -1;
-    top: -210px;
-    right: -120px;
-    width: 580px;
-    height: 580px;
-    border: 1px solid rgba(188, 213, 235, 0.15);
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127, 167, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127, 167, 255, 0.04) 1px, transparent 1px);
+    background-size: 46px 46px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent 5%, #000 85%);
+  }
+
+  .velldot-hero::after {
+    position: absolute;
+    z-index: -1;
+    top: -250px;
+    right: -100px;
+    width: 660px;
+    height: 660px;
+    border: 1px solid rgba(188, 213, 235, 0.14);
     border-radius: 50%;
-    box-shadow: 0 0 0 70px rgba(188, 213, 235, 0.025), 0 0 0 140px rgba(188, 213, 235, 0.018);
+    box-shadow: 0 0 0 80px rgba(188, 213, 235, 0.022), 0 0 0 160px rgba(188, 213, 235, 0.016);
     content: '';
   }
 
@@ -560,11 +572,15 @@ const softwareApplicationJsonLd = {
 
   .velldot-hero h1 .editorial-accent {
     color: #a9c9ee;
+    background: linear-gradient(100deg, #dceaff 4%, #8fb2ff 52%, #c5b8ff 100%);
+    background-clip: text;
     font-family: var(--heading);
     font-size: 1em;
     font-style: normal;
-    font-weight: 600;
-    letter-spacing: -0.055em;
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .velldot-lead {
@@ -605,7 +621,9 @@ const softwareApplicationJsonLd = {
   .velldot-trial-note > span {
     width: 6px;
     height: 6px;
-    background: var(--blue-light);
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px rgba(220, 237, 122, 0.48);
   }
 
   .velldot-pricing-note {
@@ -650,11 +668,26 @@ const softwareApplicationJsonLd = {
     z-index: 2;
     display: flex;
     overflow: hidden;
-    border: 1px solid rgba(173, 202, 240, 0.32);
-    border-radius: 24px;
+    border: 1px solid rgba(158, 197, 255, 0.24);
+    border-radius: 16px;
     flex-direction: column;
-    background: #fff;
-    box-shadow: 0 30px 64px rgba(3, 12, 27, 0.32);
+    background:
+      radial-gradient(circle at 76% 18%, rgba(139, 114, 232, 0.26), transparent 38%),
+      radial-gradient(circle at 12% 86%, rgba(36, 84, 214, 0.28), transparent 36%),
+      linear-gradient(140deg, #142440, #08162a);
+    box-shadow: 0 30px 64px rgba(3, 12, 27, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .velldot-product-stage::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127, 167, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127, 167, 255, 0.035) 1px, transparent 1px);
+    background-size: 38px 38px;
+    content: '';
+    pointer-events: none;
   }
 
   .velldot-product-bar,
@@ -693,16 +726,18 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-product-stage :global(.tech-artwork) {
+    position: relative;
+    z-index: 1;
     margin-block: -24px -34px;
   }
 
   .velldot-product-foot {
     min-height: 46px;
     padding: 12px 17px;
-    border-top: 1px solid #e1e7f0;
+    border-top: 1px solid rgba(158, 197, 255, 0.16);
     justify-content: space-between;
-    color: #426079;
-    background: #fff;
+    color: #b8c8dc;
+    background: rgba(8, 22, 42, 0.86);
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -710,7 +745,7 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-product-foot i {
-    color: var(--cobalt);
+    color: #9cc2ff;
     font-style: normal;
   }
 
@@ -725,15 +760,19 @@ const softwareApplicationJsonLd = {
     min-width: 0;
     min-height: 330px;
     padding: 26px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
     flex-direction: column;
     background: #fff;
+    box-shadow: var(--shadow-sm);
   }
 
   .velldot-product-card-featured {
-    border-color: var(--navy);
-    background: var(--navy);
+    border-color: rgba(158, 197, 255, 0.22);
+    background:
+      radial-gradient(circle at 90% 5%, rgba(91, 67, 184, 0.32), transparent 36%),
+      linear-gradient(145deg, #10213c, #08162a);
+    box-shadow: 0 22px 44px rgba(7, 23, 44, 0.16);
   }
 
   .velldot-product-status {
@@ -916,9 +955,11 @@ const softwareApplicationJsonLd = {
     min-width: 0;
     min-height: 500px;
     padding: 27px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
     flex-direction: column;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
   }
 
   .velldot-value-panel-label {
@@ -1012,9 +1053,11 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-value-security {
-    border-color: var(--navy);
+    border-color: rgba(158, 197, 255, 0.2);
     color: #fff;
-    background: var(--navy);
+    background:
+      radial-gradient(circle at 82% 12%, rgba(91, 67, 184, 0.26), transparent 38%),
+      linear-gradient(145deg, #10213c, #08162a);
   }
 
   .velldot-value-security .velldot-value-panel-label {
@@ -1173,10 +1216,11 @@ const softwareApplicationJsonLd = {
     display: flex;
     min-height: 345px;
     padding: 27px 25px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
     flex-direction: column;
     background: #fff;
+    box-shadow: var(--shadow-sm);
   }
 
   .velldot-kenya-index {
@@ -1221,9 +1265,12 @@ const softwareApplicationJsonLd = {
 
   .velldot-knowledge-panel {
     padding: 48px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--paper);
+    border: 1px solid #dce3eb;
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 96% 4%, rgba(169, 201, 238, 0.18), transparent 26%),
+      var(--paper);
+    box-shadow: var(--shadow-sm);
   }
 
   .velldot-knowledge-panel .section-heading {
@@ -1368,9 +1415,10 @@ const softwareApplicationJsonLd = {
     min-height: 440px;
     padding: 34px;
     border: 1px solid #d9e5f5;
-    border-radius: 4px;
+    border-radius: 16px;
     flex-direction: column;
     background: #fff;
+    box-shadow: var(--shadow-sm);
   }
 
   .velldot-path-label {
@@ -1410,9 +1458,12 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-pricing-purchase {
-    border-color: var(--navy);
+    border-color: rgba(158, 197, 255, 0.22);
     color: #fff;
-    background: var(--navy);
+    background:
+      radial-gradient(circle at 88% 8%, rgba(91, 67, 184, 0.3), transparent 36%),
+      linear-gradient(145deg, #10213c, #08162a);
+    box-shadow: 0 22px 44px rgba(7, 23, 44, 0.16);
   }
 
   .velldot-pricing-purchase .velldot-path-label {
@@ -1470,7 +1521,21 @@ const softwareApplicationJsonLd = {
     overflow: hidden;
     padding-block: 68px;
     color: #fff;
-    background: var(--blue-dark);
+    background:
+      radial-gradient(ellipse at 84% 16%, rgba(139, 114, 232, 0.4), transparent 38%),
+      linear-gradient(120deg, #173da8, #2454d6 58%, #352574);
+  }
+
+  .velldot-final-cta::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 42px 42px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent, #000);
   }
 
   .velldot-final-inner {

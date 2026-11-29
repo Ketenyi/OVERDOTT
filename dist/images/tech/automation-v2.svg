@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" fill="none" role="img" aria-label="Illustrative Overdott technology ecosystem" focusable="false">
+
+  <defs>
+    <radialGradient id="tech-automation-v2-aura" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#2454d6" stop-opacity=".34"/>
+      <stop offset=".48" stop-color="#8b72e8" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-automation-v2-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#020713" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#020713" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#020713" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tech-automation-v2-cobalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9dbdff"/>
+      <stop offset=".38" stop-color="#2454d6"/>
+      <stop offset="1" stop-color="#132b70"/>
+    </linearGradient>
+    <linearGradient id="tech-automation-v2-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ded4ff"/>
+      <stop offset=".42" stop-color="#8b72e8"/>
+      <stop offset="1" stop-color="#39216f"/>
+    </linearGradient>
+    <linearGradient id="tech-automation-v2-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0ad"/>
+      <stop offset=".45" stop-color="#f07b4f"/>
+      <stop offset="1" stop-color="#8f3524"/>
+    </linearGradient>
+    <linearGradient id="tech-automation-v2-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6ffd0"/>
+      <stop offset=".48" stop-color="#dced7a"/>
+      <stop offset="1" stop-color="#75851f"/>
+    </linearGradient>
+    <linearGradient id="tech-automation-v2-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#233b61" stop-opacity=".92"/>
+      <stop offset=".52" stop-color="#12233f" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0a162a" stop-opacity=".96"/>
+    </linearGradient>
+    <linearGradient id="tech-automation-v2-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e8ff" stop-opacity=".8"/>
+      <stop offset=".5" stop-color="#5c8dff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#8b72e8" stop-opacity=".7"/>
+    </linearGradient>
+    <pattern id="tech-automation-v2-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#7fa7ff" stroke-opacity=".1" stroke-width=".8"/>
+      <circle cx="1" cy="1" r="1" fill="#a9c9ee" fill-opacity=".18"/>
+    </pattern>
+    <symbol id="tech-automation-v2-cube" viewBox="0 0 120 132">
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="var(--cube-top, url(#tech-automation-v2-cobalt))"/>
+      <path d="M8 37 60 69V127L8 95V37Z" fill="var(--cube-side, #1b3f9f)"/>
+      <path d="M60 69 112 37V95L60 127V69Z" fill="var(--cube-dark, #10275f)"/>
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="#fff" fill-opacity=".08"/>
+      <path d="M18 42 59 69V116M61 70 102 43V93" fill="none" stroke="#dbeafe" stroke-opacity=".24" stroke-width="1.4"/>
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="none" stroke="url(#tech-automation-v2-edge)" stroke-width="1.4"/>
+    </symbol>
+  </defs>
+  <ellipse cx="360" cy="292" rx="344" ry="286" fill="url(#tech-automation-v2-aura)"/>
+  <rect x="36" y="24" width="648" height="548" rx="28" fill="url(#tech-automation-v2-grid)" opacity=".58"/>
+  <g opacity=".62">
+    <ellipse cx="360" cy="296" rx="294" ry="204" stroke="url(#tech-automation-v2-edge)" stroke-width="1"/>
+    <ellipse cx="360" cy="296" rx="236" ry="158" stroke="#7fa7ff" stroke-opacity=".2" stroke-dasharray="3 9"/>
+    <path d="M82 214C154 68 496 48 634 190M104 398C202 526 514 532 628 382" stroke="#8b72e8" stroke-opacity=".24"/>
+  </g>
+
+  <g stroke="url(#tech-automation-v2-edge)" stroke-width="1.8">
+    <path d="M360 278 194 170M360 278 526 170M360 278 190 414M360 278 530 414M360 278 360 98M360 278 360 472"/>
+    <path d="M194 170 360 98 526 170M190 414 360 472 530 414" stroke-opacity=".42"/>
+  </g>
+
+  <g>
+    <circle cx="360" cy="98" r="12.8" fill="#f07b4f" opacity=".07"/>
+    <circle cx="360" cy="98" r="8" fill="#f07b4f" opacity=".14"/>
+    <circle cx="360" cy="98" r="4" fill="#f07b4f"/>
+    <circle cx="360" cy="98" r="7" fill="none" stroke="#f07b4f" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="194" cy="170" r="12.8" fill="#5c8dff" opacity=".07"/>
+    <circle cx="194" cy="170" r="8" fill="#5c8dff" opacity=".14"/>
+    <circle cx="194" cy="170" r="4" fill="#5c8dff"/>
+    <circle cx="194" cy="170" r="7" fill="none" stroke="#5c8dff" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="526" cy="170" r="12.8" fill="#dced7a" opacity=".07"/>
+    <circle cx="526" cy="170" r="8" fill="#dced7a" opacity=".14"/>
+    <circle cx="526" cy="170" r="4" fill="#dced7a"/>
+    <circle cx="526" cy="170" r="7" fill="none" stroke="#dced7a" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="190" cy="414" r="12.8" fill="#8b72e8" opacity=".07"/>
+    <circle cx="190" cy="414" r="8" fill="#8b72e8" opacity=".14"/>
+    <circle cx="190" cy="414" r="4" fill="#8b72e8"/>
+    <circle cx="190" cy="414" r="7" fill="none" stroke="#8b72e8" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="530" cy="414" r="12.8" fill="#f07b4f" opacity=".07"/>
+    <circle cx="530" cy="414" r="8" fill="#f07b4f" opacity=".14"/>
+    <circle cx="530" cy="414" r="4" fill="#f07b4f"/>
+    <circle cx="530" cy="414" r="7" fill="none" stroke="#f07b4f" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="360" cy="472" r="12.8" fill="#5c8dff" opacity=".07"/>
+    <circle cx="360" cy="472" r="8" fill="#5c8dff" opacity=".14"/>
+    <circle cx="360" cy="472" r="4" fill="#5c8dff"/>
+    <circle cx="360" cy="472" r="7" fill="none" stroke="#5c8dff" stroke-opacity=".38"/>
+  </g>
+  <circle cx="360" cy="278" r="116" fill="#0b1931" fill-opacity=".78" stroke="url(#tech-automation-v2-edge)" stroke-width="1.4"/>
+  <circle cx="360" cy="278" r="92" fill="none" stroke="#7fa7ff" stroke-opacity=".18" stroke-dasharray="4 8"/>
+  <circle cx="360" cy="278" r="55" fill="url(#tech-automation-v2-cobalt)" fill-opacity=".32" stroke="#5c8dff" stroke-opacity=".54"/>
+  <path d="M334 278H386M360 252V304" stroke="#dbeafe" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="360" cy="278" r="8" fill="#dced7a"/>
+
+  <text x="325" y="326" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="9" font-weight="800" letter-spacing="1.6">WORKFLOW</text>
+
+  <g>
+    <rect x="92" y="102" width="142" height="76" rx="12" fill="url(#tech-automation-v2-glass)" stroke="url(#tech-automation-v2-edge)" stroke-width="1.2"/>
+    <path d="M106 136H220" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="109" cy="119" r="3" fill="#5c8dff"/>
+    <circle cx="119" cy="119" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="129" cy="119" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="144" y="123" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">CAPTURE</text>
+  </g>
+
+  <g>
+    <rect x="486" y="102" width="142" height="76" rx="12" fill="url(#tech-automation-v2-glass)" stroke="url(#tech-automation-v2-edge)" stroke-width="1.2"/>
+    <path d="M500 136H614" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="503" cy="119" r="3" fill="#dced7a"/>
+    <circle cx="513" cy="119" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="523" cy="119" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="538" y="123" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">ROUTE</text>
+  </g>
+
+  <g>
+    <rect x="86" y="424" width="150" height="76" rx="12" fill="url(#tech-automation-v2-glass)" stroke="url(#tech-automation-v2-edge)" stroke-width="1.2"/>
+    <path d="M100 458H222" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="103" cy="441" r="3" fill="#8b72e8"/>
+    <circle cx="113" cy="441" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="123" cy="441" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="138" y="445" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">APPROVE</text>
+  </g>
+
+  <g>
+    <rect x="484" y="424" width="150" height="76" rx="12" fill="url(#tech-automation-v2-glass)" stroke="url(#tech-automation-v2-edge)" stroke-width="1.2"/>
+    <path d="M498 458H620" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="501" cy="441" r="3" fill="#f07b4f"/>
+    <circle cx="511" cy="441" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="521" cy="441" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="536" y="445" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">REPORT</text>
+  </g>
+
+  <text x="60" y="548" fill="#a9c9ee" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">CONNECTED PROCESS · CLEAR HAND-OFFS</text>
+
+</svg>

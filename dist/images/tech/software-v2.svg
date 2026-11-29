@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" fill="none" role="img" aria-label="Illustrative Overdott technology ecosystem" focusable="false">
+
+  <defs>
+    <radialGradient id="tech-software-v2-aura" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#2454d6" stop-opacity=".34"/>
+      <stop offset=".48" stop-color="#8b72e8" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-software-v2-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#020713" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#020713" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#020713" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tech-software-v2-cobalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9dbdff"/>
+      <stop offset=".38" stop-color="#2454d6"/>
+      <stop offset="1" stop-color="#132b70"/>
+    </linearGradient>
+    <linearGradient id="tech-software-v2-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ded4ff"/>
+      <stop offset=".42" stop-color="#8b72e8"/>
+      <stop offset="1" stop-color="#39216f"/>
+    </linearGradient>
+    <linearGradient id="tech-software-v2-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0ad"/>
+      <stop offset=".45" stop-color="#f07b4f"/>
+      <stop offset="1" stop-color="#8f3524"/>
+    </linearGradient>
+    <linearGradient id="tech-software-v2-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6ffd0"/>
+      <stop offset=".48" stop-color="#dced7a"/>
+      <stop offset="1" stop-color="#75851f"/>
+    </linearGradient>
+    <linearGradient id="tech-software-v2-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#233b61" stop-opacity=".92"/>
+      <stop offset=".52" stop-color="#12233f" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0a162a" stop-opacity=".96"/>
+    </linearGradient>
+    <linearGradient id="tech-software-v2-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e8ff" stop-opacity=".8"/>
+      <stop offset=".5" stop-color="#5c8dff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#8b72e8" stop-opacity=".7"/>
+    </linearGradient>
+    <pattern id="tech-software-v2-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#7fa7ff" stroke-opacity=".1" stroke-width=".8"/>
+      <circle cx="1" cy="1" r="1" fill="#a9c9ee" fill-opacity=".18"/>
+    </pattern>
+    <symbol id="tech-software-v2-cube" viewBox="0 0 120 132">
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="var(--cube-top, url(#tech-software-v2-cobalt))"/>
+      <path d="M8 37 60 69V127L8 95V37Z" fill="var(--cube-side, #1b3f9f)"/>
+      <path d="M60 69 112 37V95L60 127V69Z" fill="var(--cube-dark, #10275f)"/>
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="#fff" fill-opacity=".08"/>
+      <path d="M18 42 59 69V116M61 70 102 43V93" fill="none" stroke="#dbeafe" stroke-opacity=".24" stroke-width="1.4"/>
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="none" stroke="url(#tech-software-v2-edge)" stroke-width="1.4"/>
+    </symbol>
+  </defs>
+  <ellipse cx="360" cy="292" rx="344" ry="286" fill="url(#tech-software-v2-aura)"/>
+  <rect x="36" y="24" width="648" height="548" rx="28" fill="url(#tech-software-v2-grid)" opacity=".58"/>
+  <g opacity=".62">
+    <ellipse cx="360" cy="296" rx="294" ry="204" stroke="url(#tech-software-v2-edge)" stroke-width="1"/>
+    <ellipse cx="360" cy="296" rx="236" ry="158" stroke="#7fa7ff" stroke-opacity=".2" stroke-dasharray="3 9"/>
+    <path d="M82 214C154 68 496 48 634 190M104 398C202 526 514 532 628 382" stroke="#8b72e8" stroke-opacity=".24"/>
+  </g>
+
+
+  <g>
+    <circle cx="144" cy="154" r="12.8" fill="#f07b4f" opacity=".07"/>
+    <circle cx="144" cy="154" r="8" fill="#f07b4f" opacity=".14"/>
+    <circle cx="144" cy="154" r="4" fill="#f07b4f"/>
+    <circle cx="144" cy="154" r="7" fill="none" stroke="#f07b4f" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="579" cy="161" r="12.8" fill="#dced7a" opacity=".07"/>
+    <circle cx="579" cy="161" r="8" fill="#dced7a" opacity=".14"/>
+    <circle cx="579" cy="161" r="4" fill="#dced7a"/>
+    <circle cx="579" cy="161" r="7" fill="none" stroke="#dced7a" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="132" cy="434" r="12.8" fill="#8b72e8" opacity=".07"/>
+    <circle cx="132" cy="434" r="8" fill="#8b72e8" opacity=".14"/>
+    <circle cx="132" cy="434" r="4" fill="#8b72e8"/>
+    <circle cx="132" cy="434" r="7" fill="none" stroke="#8b72e8" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="589" cy="425" r="12.8" fill="#5c8dff" opacity=".07"/>
+    <circle cx="589" cy="425" r="8" fill="#5c8dff" opacity=".14"/>
+    <circle cx="589" cy="425" r="4" fill="#5c8dff"/>
+    <circle cx="589" cy="425" r="7" fill="none" stroke="#5c8dff" stroke-opacity=".38"/>
+  </g>
+  <path d="M144 154C198 154 214 192 238 213M579 161C529 164 507 190 486 214M132 434C188 425 207 397 231 372M589 425C537 421 513 393 491 370" stroke="url(#tech-software-v2-edge)" stroke-width="1.5"/>
+  <ellipse cx="360" cy="472" rx="192" ry="25" fill="url(#tech-software-v2-shadow)"/>
+  <g>
+    <rect x="164" y="126" width="392" height="292" rx="16" fill="url(#tech-software-v2-glass)" stroke="url(#tech-software-v2-edge)" stroke-width="1.4"/>
+    <path d="M164 170H556" stroke="#a9c9ee" stroke-opacity=".18"/>
+    <circle cx="185" cy="148" r="4" fill="#f07b4f"/><circle cx="199" cy="148" r="4" fill="#dced7a"/><circle cx="213" cy="148" r="4" fill="#5c8dff"/>
+
+  <text x="238" y="152" fill="#a9c9ee" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">APPLICATION WORKSPACE</text>
+    <rect x="182" y="190" width="92" height="207" rx="8" fill="#0a1629" stroke="#7fa7ff" stroke-opacity=".16"/>
+    <rect x="198" y="210" width="58" height="7" rx="3.5" fill="#5c8dff"/>
+    <rect x="198" y="232" width="46" height="5" rx="2.5" fill="#7fa7ff" opacity=".3"/>
+    <rect x="198" y="250" width="54" height="5" rx="2.5" fill="#7fa7ff" opacity=".2"/>
+    <rect x="198" y="268" width="40" height="5" rx="2.5" fill="#7fa7ff" opacity=".2"/>
+    <rect x="294" y="190" width="244" height="42" rx="8" fill="#18315c" stroke="#7fa7ff" stroke-opacity=".18"/>
+    <rect x="310" y="204" width="92" height="8" rx="4" fill="#dbeafe" opacity=".78"/>
+    <rect x="310" y="218" width="148" height="4" rx="2" fill="#7fa7ff" opacity=".28"/>
+    <g fill="#102342" stroke="#7fa7ff" stroke-opacity=".2"><rect x="294" y="248" width="114" height="70" rx="8"/><rect x="424" y="248" width="114" height="70" rx="8"/><rect x="294" y="334" width="244" height="63" rx="8"/></g>
+    <path d="M312 299 336 281 359 289 384 267M444 302 467 280 491 291 519 269" stroke="#dced7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="310" y="351" width="74" height="7" rx="3.5" fill="#5c8dff"/>
+    <rect x="310" y="369" width="174" height="5" rx="2.5" fill="#7fa7ff" opacity=".25"/>
+  </g>
+  <g>
+  <g>
+    <rect x="60" y="82" width="126" height="70" rx="12" fill="url(#tech-software-v2-glass)" stroke="url(#tech-software-v2-edge)" stroke-width="1.2"/>
+    <path d="M74 116H172" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="77" cy="99" r="3" fill="#5c8dff"/>
+    <circle cx="87" cy="99" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="97" cy="99" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="112" y="103" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">EXPERIENCE</text>
+  </g>
+  <g>
+    <rect x="536" y="82" width="126" height="70" rx="12" fill="url(#tech-software-v2-glass)" stroke="url(#tech-software-v2-edge)" stroke-width="1.2"/>
+    <path d="M550 116H648" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="553" cy="99" r="3" fill="#dced7a"/>
+    <circle cx="563" cy="99" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="573" cy="99" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="588" y="103" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">INTEGRATE</text>
+  </g></g>
+
+  <text x="60" y="548" fill="#a9c9ee" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">MODULAR SOFTWARE · WEB · INTEGRATIONS</text>
+
+</svg>
