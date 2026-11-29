@@ -513,6 +513,10 @@ p {
   transform: translateX(4px);
 }
 
+.section-dark .text-link {
+  color: var(--blue-light);
+}
+
 .eyebrow {
   display: inline-flex;
   margin-bottom: 18px;

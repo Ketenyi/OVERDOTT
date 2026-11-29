@@ -2,13 +2,21 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { companyName, contactEmail, siteUrl, whatsappDisplay } from '../config';
+
+type BreadcrumbItem = { label: string; href?: string };
+type StructuredData = Record<string, unknown>;
 
 interface Props {
   title: string;
   description: string;
   image?: string;
   noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: StructuredData | StructuredData[];
+  ogType?: 'website' | 'article';
+  articleMeta?: { section?: string; modifiedTime?: string };
 }
 
 const {
@@ -16,15 +24,70 @@ const {
   description,
   image = '/brand/overdott-social.png',
   noindex = false,
+  breadcrumbs = [],
+  structuredData = [],
+  ogType = 'website',
+  articleMeta,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
 const socialImage = image.startsWith('http') ? image : new URL(image, siteUrl).toString();
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isInnerPage = path !== '/' && !path.startsWith('/velldot');
+const organizationId = `${siteUrl}#organization`;
+const websiteId = `${siteUrl}#website`;
+const additionalSchema = (Array.isArray(structuredData) ? structuredData : [structuredData])
+  .map((item) => {
+    const { '@context': _context, ...schema } = item;
+    return schema;
+  });
+const hasBreadcrumbSchema = additionalSchema.some((item) => item['@type'] === 'BreadcrumbList');
+const breadcrumbSchema = breadcrumbs.length > 0 && !hasBreadcrumbSchema
+  ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((item, index, allItems) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.label,
+        ...(item.href || index < allItems.length - 1
+          ? { item: new URL(item.href || Astro.url.pathname, siteUrl).toString() }
+          : {}),
+      })),
+    }]
+  : [];
+const schemaGraph = [
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: companyName,
+    url: siteUrl,
+    logo: new URL('/brand/overdott-logo.png', siteUrl).toString(),
+    description: 'Overdott Technologies Limited provides software and web development, business process automation, cybersecurity and IT service management for businesses in Kenya.',
+    email: contactEmail,
+    telephone: whatsappDisplay,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: whatsappDisplay,
+      email: contactEmail,
+      contactType: 'Business enquiries',
+      areaServed: 'KE',
+    },
+    areaServed: { '@type': 'Country', name: 'Kenya' },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: companyName,
+    url: new URL('/', siteUrl).toString(),
+    publisher: { '@id': organizationId },
+    inLanguage: 'en-KE',
+  },
+  ...breadcrumbSchema,
+  ...additionalSchema,
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-KE">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,7 +104,7 @@ const isInnerPage = path !== '/' && !path.startsWith('/velldot');
     <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={companyName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -49,31 +112,21 @@ const isInnerPage = path !== '/' && !path.startsWith('/velldot');
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_KE" />
+    {articleMeta?.section && <meta property="article:section" content={articleMeta.section} />}
+    {articleMeta?.modifiedTime && <meta property="article:modified_time" content={articleMeta.modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: companyName,
-      url: siteUrl,
-      logo: new URL('/brand/overdott-logo.png', siteUrl).toString(),
-      description: 'Overdott Technologies helps businesses with website development, custom software, business automation and IT infrastructure solutions.',
-      email: contactEmail,
-      telephone: whatsappDisplay,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: whatsappDisplay,
-        email: contactEmail,
-        contactType: 'Business enquiries',
-        areaServed: 'KE',
-      },
-      areaServed: { '@type': 'Country', name: 'Kenya' },
+      '@graph': schemaGraph,
     })} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
+    {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
     <main id="main" class={isInnerPage ? 'inner-main' : undefined}><slot /></main>
     <SiteFooter />
 

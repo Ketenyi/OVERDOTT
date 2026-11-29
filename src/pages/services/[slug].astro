@@ -1,31 +1,72 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { services, findService, findPillar, type Service } from '../../data/services';
-import { whatsappDisplay, whatsappNumber } from '../../config';
+import { services, findService, findPillar, servicePillars, type Service } from '../../data/services';
+import { buildEnquiryUrl, typeForInterest } from '../../data/enquiries';
+import { companyName, siteUrl, whatsappDisplay, whatsappNumber } from '../../config';
 
 export function getStaticPaths() {
-  return services.map((service) => ({
-    params: { slug: service.slug },
-    props: { service },
-  }));
+  return services
+    .filter((service) => !servicePillars.some((pillar) => pillar.href === `/services/${service.slug}/`))
+    .map((service) => ({
+      params: { slug: service.slug },
+      props: { service },
+    }));
 }
 
 const { service } = Astro.props;
-const pillar = findPillar(service.pillar)!;
+const pillar = service.pillar ? findPillar(service.pillar) : undefined;
 const relatedServices = service.related
   .map(findService)
   .filter((item): item is Service => item !== undefined);
+const relatedUseCases = (await getCollection('useCases'))
+  .filter((entry) => service.useCaseSlugs.includes(entry.id));
 const serviceNumber = String(
   services.findIndex((item) => item.slug === service.slug) + 1,
 ).padStart(2, '0');
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-const enquiryUrl = `/contact/?interest=${service.slug}`;
+const pageUrl = new URL(`/services/${service.slug}/`, siteUrl).toString();
+const enquiryUrl = buildEnquiryUrl({
+  interest: service.interest,
+  pillar: service.pillar || undefined,
+  source: 'service-detail',
+  enquiryType: typeForInterest(service.interest),
+});
+const breadcrumbs = [
+  ...(service.parent
+    ? [{ label: service.parent.label, href: service.parent.href }]
+    : [{ label: 'Services', href: '/services/' }]),
+  ...(pillar ? [{ label: pillar.shortTitle, href: pillar.href }] : []),
+  { label: service.title },
+];
+const startingPoints = pillar?.startingPoints || [
+  'Requirements and current environment',
+  'Compatibility and licensing needs',
+  'Implementation dependencies',
+  'Decision owners and desired outcome',
+];
+const structuredData: Record<string, unknown> = {
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: service.title,
+  serviceType: service.category,
+  description: service.summary,
+  url: pageUrl,
+  provider: {
+    '@type': 'Organization',
+    name: companyName,
+    url: siteUrl,
+  },
+  areaServed: { '@type': 'Country', name: 'Kenya' },
+};
 ---
 
 <BaseLayout
   title={`${service.title} | Overdott Technologies`}
   description={service.summary}
   image={service.image}
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
 >
   <section class="page-hero page-hero-split service-hero">
     <div class="page-width page-hero-inner">
@@ -89,22 +130,45 @@ const enquiryUrl = `/contact/?interest=${service.slug}`;
         </article>
         <article class="capability-card capability-card-accent">
           <span class="capability-number">02</span>
-          <h3>{pillar.startingPointsLabel}</h3>
+          <h3>{pillar?.startingPointsLabel || 'Useful context to share'}</h3>
           <ul class="check-list">
-            {pillar.startingPoints.map((item) => <li>{item}</li>)}
+            {startingPoints.map((item) => <li>{item}</li>)}
           </ul>
           <p class="capability-card-note">Final scope, assumptions, technologies and deliverables are agreed before implementation.</p>
         </article>
       </div>
-      {(service.technologies || pillar.technologies) && (
+      {(service.technologies || pillar?.technologies) && (
         <div class="technology-note service-technology-note">
           <strong>Relevant technologies may include</strong>
-          <span>{(service.technologies || pillar.technologies)!.join(' · ')}</span>
+          <span>{(service.technologies || pillar?.technologies)!.join(' · ')}</span>
           <small>Delivery depends on the agreed scope, required expertise and confirmed implementation plan.</small>
         </div>
       )}
     </div>
   </section>
+
+  {relatedUseCases.length > 0 && (
+    <section class="section page-width">
+      <div class="section-topline">
+        <div class="section-heading">
+          <p class="eyebrow">Related scenarios</p>
+          <h2>See this capability in a business context.</h2>
+          <p>Illustrative workflows help clarify the problem and possible engagement path before a solution is chosen.</p>
+        </div>
+        <a class="text-link" href="/solutions/">Browse all use cases <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="service-use-case-grid">
+        {relatedUseCases.map((useCase) => (
+          <article>
+            <p class="service-use-case-label">Problem-led scenario</p>
+            <h3><a href={`/solutions/${useCase.id}/`}>{useCase.data.title}</a></h3>
+            <p>{useCase.data.description}</p>
+            <a class="text-link" href={`/solutions/${useCase.id}/`}>Compare the workflow <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section section-compact page-width">
     <div class="section-heading">
@@ -173,3 +237,49 @@ const enquiryUrl = `/contact/?interest=${service.slug}`;
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .service-use-case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .service-use-case-grid article {
+    display: flex;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--line);
+    flex-direction: column;
+    background: var(--paper);
+  }
+
+  .service-use-case-label {
+    margin-bottom: 22px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .service-use-case-grid h3 {
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  .service-use-case-grid p:not(.service-use-case-label) {
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+
+  .service-use-case-grid .text-link {
+    margin-top: auto;
+  }
+
+  @media (max-width: 620px) {
+    .service-use-case-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

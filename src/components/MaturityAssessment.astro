@@ -1,0 +1,492 @@
+---
+import { buildEnquiryUrl } from '../data/enquiries';
+
+interface Props {
+  mode: 'security' | 'itsm';
+}
+
+const { mode } = Astro.props;
+
+const answerOptions = [
+  { value: 'yes', label: 'Yes' },
+  { value: 'no', label: 'No' },
+  { value: 'not-sure', label: 'Not sure' },
+] as const;
+
+const checklists = {
+  security: {
+    id: 'security-readiness',
+    label: 'Security readiness discussion',
+    title: 'Which security practices should we discuss?',
+    introduction: 'These eight prompts reflect Overdott’s identity, endpoint, recovery and incident-reporting services. Choose the answer that best describes your current practice.',
+    interest: 'cybersecurity-assessment',
+    pillar: 'cybersecurity',
+    tool: 'security-readiness',
+    enquiryLabel: 'Discuss your security readiness',
+    disclaimer: 'This is an educational discussion aid, not a certification, formal audit or guarantee. It does not produce a security score; a professional assessment requires authorisation and a defined scope.',
+    questions: [
+      { id: 'mfa', area: 'Multi-factor authentication', statement: 'Multi-factor authentication (MFA) is enabled for business email and important cloud accounts.' },
+      { id: 'admin-accounts', area: 'Separate admin accounts', statement: 'Administrators use separate accounts from their everyday work accounts.' },
+      { id: 'leavers', area: 'Leaver process', statement: 'A documented leaver process removes access when someone leaves or changes role.' },
+      { id: 'endpoint-visibility', area: 'Managed endpoint visibility', statement: 'We can see managed devices, their protection status and any that are offline.' },
+      { id: 'patch-exceptions', area: 'Patch exceptions', statement: 'Patch or update exceptions are recorded, approved and reviewed.' },
+      { id: 'recovery-checks', area: 'Backup recovery checks', statement: 'Backup recovery checks are performed and the results are recorded.' },
+      { id: 'incident-reporting', area: 'Incident reporting', statement: 'Staff know how to report a suspected security incident.' },
+      { id: 'review-ownership', area: 'Review ownership', statement: 'A named owner reviews security priorities and follow-up actions.' },
+    ],
+  },
+  itsm: {
+    id: 'itsm-maturity',
+    label: 'IT service management maturity discussion',
+    title: 'How is your IT service delivery structured?',
+    introduction: 'These eight prompts reflect Overdott’s service desk, incident, request, change, asset and reporting services. Choose the answer that best describes your current practice.',
+    interest: 'itsm-consultation',
+    pillar: 'itsm',
+    tool: 'itsm-maturity',
+    enquiryLabel: 'Discuss your IT service management',
+    disclaimer: 'This is an educational discussion aid, not a certification or formal audit. It does not guarantee service performance; process and platform decisions require discovery.',
+    questions: [
+      { id: 'intake', area: 'Central intake', statement: 'IT requests arrive through a central intake channel.' },
+      { id: 'ownership', area: 'Ownership', statement: 'Each request or incident has a clear owner.' },
+      { id: 'priorities', area: 'Priorities and escalation', statement: 'Priorities and escalation routes are defined for IT requests and incidents.' },
+      { id: 'incident-records', area: 'Incident records', statement: 'Incidents have records covering impact, actions, updates and resolution.' },
+      { id: 'request-catalogue', area: 'Request catalogue', statement: 'Recurring requests are listed in a request catalogue with fulfilment steps.' },
+      { id: 'change-records', area: 'Change records', statement: 'IT changes are recorded with review, approval and scheduling information.' },
+      { id: 'asset-visibility', area: 'Asset visibility', statement: 'We maintain visibility of IT assets, ownership and lifecycle status.' },
+      { id: 'reporting-review', area: 'Reporting and review', statement: 'Service reporting is reviewed to identify trends and improvement actions.' },
+    ],
+  },
+} as const;
+
+const checklist = checklists[mode];
+const rootId = checklist.id;
+const initialSummary = `${checklist.label}: no answers selected yet. ${checklist.disclaimer}`;
+const initialEnquiryHref = buildEnquiryUrl({
+  interest: checklist.interest,
+  pillar: checklist.pillar,
+  tool: checklist.tool,
+  source: checklist.tool,
+  summary: initialSummary,
+});
+---
+
+<section class={`tool-panel maturity-assessment maturity-${mode}`} id={rootId} data-maturity-assessment={mode} aria-labelledby={`${rootId}-title`}>
+  <div class="maturity-intro">
+    <p class="eyebrow">{mode === 'security' ? 'Security readiness' : 'ITSM maturity'}</p>
+    <h2 id={`${rootId}-title`}>{checklist.title}</h2>
+    <p>{checklist.introduction}</p>
+    <p class="maturity-educational-note">There is no score or pass mark. “Not sure” is a useful answer and can help shape a focused conversation.</p>
+  </div>
+
+  <form class="maturity-form" data-maturity-form>
+    <p class="maturity-instructions" id={`${rootId}-instructions`}>Select one answer for each statement. You can reset the checklist at any time.</p>
+
+    <div class="maturity-questions" aria-describedby={`${rootId}-instructions`}>
+      {checklist.questions.map((question, index) => (
+        <fieldset class="maturity-question" data-maturity-question data-assessment-area={question.area}>
+          <legend class="maturity-legend">
+            <span class="maturity-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span>{question.statement}</span>
+          </legend>
+          <div class="maturity-options">
+            {answerOptions.map((answer) => (
+              <label class="maturity-option">
+                <input type="radio" name={`${rootId}-${question.id}`} value={answer.value} />
+                <span>{answer.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+
+    <div class="maturity-actions">
+      <button class="text-button" type="reset" data-maturity-reset>Reset</button>
+    </div>
+    <p class="maturity-status" data-maturity-status role="status" aria-live="polite" aria-atomic="true"></p>
+  </form>
+
+  <div class="maturity-result" data-maturity-result hidden>
+    <p class="eyebrow">Discussion summary</p>
+    <h3 data-maturity-result-title>Topics to explore together</h3>
+    <p class="maturity-count"><strong data-answered-count>0 of 8 answered</strong></p>
+    <p class="maturity-summary" data-maturity-summary></p>
+    <ul class="maturity-areas" data-maturity-areas></ul>
+    <a class="button button-small" data-maturity-enquiry href={initialEnquiryHref}>{checklist.enquiryLabel} <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <p class="maturity-disclaimer maturity-standing-disclaimer">{checklist.disclaimer}</p>
+
+  <noscript>
+    <p class="maturity-noscript">JavaScript is off. Use these statements as discussion prompts, then <a href={initialEnquiryHref}>{mode === 'security' ? 'start a cybersecurity enquiry' : 'start an ITSM enquiry'}</a>.</p>
+  </noscript>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-maturity-assessment]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-maturity-form]');
+    const questions = Array.from(root.querySelectorAll<HTMLFieldSetElement>('[data-maturity-question]'));
+    const result = root.querySelector<HTMLElement>('[data-maturity-result]');
+    const answeredCount = root.querySelector<HTMLElement>('[data-answered-count]');
+    const summary = root.querySelector<HTMLElement>('[data-maturity-summary]');
+    const areas = root.querySelector<HTMLUListElement>('[data-maturity-areas]');
+    const enquiry = root.querySelector<HTMLAnchorElement>('[data-maturity-enquiry]');
+    const status = root.querySelector<HTMLElement>('[data-maturity-status]');
+
+    if (!form || !result || !answeredCount || !summary || !areas || !enquiry || !status) return;
+
+    const initialEnquiryHref = enquiry.href;
+    const answerLabels: Record<string, string> = { yes: 'Yes', no: 'No', 'not-sure': 'Not sure' };
+    const mode = root.dataset.maturityAssessment;
+    const label = mode === 'security' ? 'Security readiness discussion' : 'IT service management maturity discussion';
+    const disclaimer = mode === 'security'
+      ? 'This is an educational discussion aid, not a certification, formal audit or guarantee. It does not produce a security score; a professional assessment requires authorisation and a defined scope.'
+      : 'This is an educational discussion aid, not a certification or formal audit. It does not guarantee service performance; process and platform decisions require discovery.';
+
+    const readAnswers = () => questions.map((question) => {
+      const selected = question.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+      return {
+        area: question.dataset.assessmentArea || 'Discussion area',
+        value: selected?.value || '',
+      };
+    });
+
+    const updateEnquiry = (summaryText: string) => {
+      const url = new URL(enquiry.href, window.location.href);
+      url.searchParams.set('summary', summaryText.slice(0, 1200));
+      enquiry.href = `${url.pathname}${url.search}${url.hash}`;
+    };
+
+    const refreshAssessment = () => {
+      const answers = readAnswers();
+      const answered = answers.filter((answer) => answer.value);
+      const discussionAreas = answered.filter((answer) => answer.value === 'no' || answer.value === 'not-sure');
+      const countText = `${answered.length} of ${questions.length} statements answered`;
+
+      answeredCount.textContent = countText;
+      status.textContent = `${countText}. Discussion summary updated.`;
+      result.hidden = false;
+      areas.replaceChildren();
+
+      if (discussionAreas.length) {
+        summary.textContent = `You selected No or Not sure for ${discussionAreas.length} ${discussionAreas.length === 1 ? 'area' : 'areas'}. These are useful topics to clarify, not ratings.`;
+      } else if (answered.length === questions.length) {
+        summary.textContent = 'You selected Yes for every statement. You may still want to confirm how these practices operate in your environment.';
+      } else {
+        summary.textContent = 'No areas are currently marked No or Not sure. Answer any remaining prompts when you are ready, or use the checklist to guide a conversation.';
+      }
+
+      discussionAreas.forEach((answer) => {
+        const item = document.createElement('li');
+        const area = document.createElement('strong');
+        area.textContent = answer.area;
+        item.append(area, document.createTextNode(` — ${answerLabels[answer.value]}`));
+        areas.append(item);
+      });
+
+      if (answered.length < questions.length) {
+        const remaining = document.createElement('li');
+        remaining.className = 'maturity-unanswered';
+        remaining.textContent = `${questions.length - answered.length} ${questions.length - answered.length === 1 ? 'statement remains' : 'statements remain'} unanswered.`;
+        areas.append(remaining);
+      }
+
+      const answerSummary = `${answers.map((answer) => `${answer.area}: ${answer.value ? answerLabels[answer.value] : 'Unanswered'}`).join('; ')}.`;
+      const enquirySummary = [
+        `${label}: ${answered.length} of ${questions.length} answered.`,
+        answerSummary,
+        discussionAreas.length ? `Areas marked No or Not sure: ${discussionAreas.map((answer) => answer.area).join(', ')}.` : 'No areas are marked No or Not sure.',
+        disclaimer,
+      ].join(' ');
+      updateEnquiry(enquirySummary);
+    };
+
+    form.addEventListener('change', refreshAssessment);
+
+    form.addEventListener('reset', () => {
+      queueMicrotask(() => {
+        result.hidden = true;
+        answeredCount.textContent = `0 of ${questions.length} answered`;
+        summary.textContent = '';
+        areas.replaceChildren();
+        enquiry.href = initialEnquiryHref;
+        status.textContent = `Checklist reset. 0 of ${questions.length} statements answered.`;
+      });
+    });
+  });
+</script>
+
+<style>
+  .maturity-assessment {
+    min-width: 0;
+    padding: clamp(20px, 4vw, 40px);
+    border: 1px solid #c9d9e8;
+    border-radius: var(--radius);
+    background: var(--paper);
+    scroll-margin-top: 96px;
+  }
+
+  .maturity-intro {
+    max-width: 800px;
+    margin-bottom: 26px;
+  }
+
+  .maturity-intro h2 {
+    margin-bottom: 14px;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+  }
+
+  .maturity-intro > p:not(.eyebrow) {
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .maturity-intro > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .maturity-educational-note,
+  .maturity-instructions,
+  .maturity-status,
+  .maturity-summary,
+  .maturity-disclaimer,
+  .maturity-noscript {
+    color: #5f6f82;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .maturity-instructions {
+    margin-bottom: 18px;
+  }
+
+  .maturity-questions {
+    display: grid;
+    gap: 12px;
+  }
+
+  .maturity-question {
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .maturity-legend {
+    display: flex;
+    width: 100%;
+    padding: 0 6px;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .maturity-number {
+    flex: 0 0 auto;
+    padding-top: 2px;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .maturity-options {
+    display: grid;
+    margin-top: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .maturity-option {
+    display: flex;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d5e0ea;
+    border-radius: 4px;
+    align-items: center;
+    gap: 8px;
+    color: var(--body);
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .maturity-option input {
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .maturity-option:hover {
+    border-color: #9fb4d2;
+  }
+
+  .maturity-option:has(input:checked) {
+    border-color: #b8cce1;
+    color: var(--ink);
+    background: var(--mist-blue);
+  }
+
+  .maturity-option:has(input:focus-visible) {
+    outline: 3px solid #75aaff;
+    outline-offset: 2px;
+  }
+
+  .maturity-option input:focus-visible {
+    outline: 2px solid var(--blue-dark);
+    outline-offset: 2px;
+  }
+
+  .maturity-actions {
+    display: flex;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .text-button {
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    color: var(--blue-dark);
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .maturity-status {
+    min-height: 1.6em;
+    margin: 10px 0 0;
+  }
+
+  .maturity-status:empty {
+    min-height: 0;
+    margin: 0;
+  }
+
+  .maturity-result {
+    min-width: 0;
+    margin-top: 26px;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid #bdcfdf;
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .maturity-result[hidden] {
+    display: none;
+  }
+
+  .maturity-result h3 {
+    margin-bottom: 16px;
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  }
+
+  .maturity-count {
+    margin-bottom: 10px;
+  }
+
+  .maturity-count strong {
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+
+  .maturity-summary {
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 14px;
+  }
+
+  .maturity-areas {
+    display: grid;
+    margin: 0 0 18px;
+    padding: 0;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .maturity-areas li {
+    padding: 9px 12px;
+    border-left: 3px solid var(--blue);
+    color: var(--ink);
+    background: var(--mist-blue);
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .maturity-areas .maturity-unanswered {
+    border-left-color: #9fb0c5;
+    color: #5f6f82;
+    background: var(--paper);
+  }
+
+  .maturity-disclaimer {
+    margin-bottom: 20px;
+  }
+
+  .maturity-standing-disclaimer {
+    margin-top: 20px;
+    margin-bottom: 0;
+    padding-top: 18px;
+    border-top: 1px solid #c9d9e8;
+  }
+
+  .maturity-noscript {
+    margin-bottom: 0;
+  }
+
+  .maturity-noscript a {
+    color: var(--blue-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .maturity-assessment button:focus-visible,
+  .maturity-assessment a:focus-visible {
+    outline: 3px solid #75aaff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 480px) {
+    .maturity-question {
+      padding: 14px;
+    }
+
+    .maturity-options {
+      grid-template-columns: 1fr;
+    }
+
+    .maturity-result .button {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .maturity-assessment *,
+    .maturity-assessment *::before,
+    .maturity-assessment *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>

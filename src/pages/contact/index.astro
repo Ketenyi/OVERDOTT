@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { contactEmail, whatsappDisplay, whatsappNumber } from '../../config';
+import { categoryForInterest, enquiryCategories, enquiryTypes, typeForInterest } from '../../data/enquiries';
+import { companyName, contactEmail, siteUrl, whatsappDisplay, whatsappNumber } from '../../config';
 
 const formAction = import.meta.env.PUBLIC_FORM_ACTION?.trim() || '/api/enquiry.php';
 const useNetlify = formAction === '/contact/success/';
@@ -21,15 +22,36 @@ const velldotAppUrl =
 const velldotSignupUrl = velldotAppUrl
   ? new URL('/signup', velldotAppUrl).toString()
   : '';
+const pageUrl = new URL('/contact/', siteUrl).toString();
+const structuredData: Record<string, unknown> = {
+  '@type': 'ContactPage',
+  '@id': pageUrl,
+  name: 'Contact Overdott Technologies',
+  description: 'Discuss software, websites, automation, cybersecurity, IT service management, technology sourcing or Velldot requirements with Overdott.',
+  url: pageUrl,
+  mainEntity: {
+    '@type': 'Organization',
+    name: companyName,
+    url: siteUrl,
+    email: contactEmail,
+    telephone: whatsappDisplay,
+    areaServed: { '@type': 'Country', name: 'Kenya' },
+  },
+};
 ---
 
-<BaseLayout title="Contact Overdott | Discuss Your Technology Project" description="Contact Overdott Technologies about website development, business automation, custom applications, IT infrastructure or Velldot products.">
+<BaseLayout
+  title="Contact Overdott | Discuss Your Technology Requirements"
+  description="Contact Overdott Technologies about software and web development, business process automation, cybersecurity, IT service management, technology sourcing or Velldot ERP."
+  breadcrumbs={[{ label: 'Contact' }]}
+  structuredData={structuredData}
+>
   <section class="page-hero page-hero-split">
     <div class="page-width page-hero-inner">
       <div class="page-hero-copy">
         <p class="eyebrow">Contact Overdott</p>
-        <h1>Let's talk about your next technology project.</h1>
-        <p>Whether you're planning a new website, looking to automate a business process, developing a custom application or improving your IT infrastructure, we'd be happy to understand what you need.</p>
+        <h1>Let’s talk about what your business needs to do better.</h1>
+        <p>Share the challenge, current setup and outcome you want. We can help identify a practical next step across software, automation, cybersecurity, IT services and Velldot.</p>
       </div>
       <aside class="page-hero-aside" aria-label="Direct contact options">
         <div class="hero-panel">
@@ -58,17 +80,37 @@ const velldotSignupUrl = velldotAppUrl
     <div>
       <div class="section-heading">
         <p class="eyebrow">Send an enquiry</p>
-        <h2>Tell us a little about your project.</h2>
-        <p>Share the outcome you want to achieve. Fields marked required help us understand and respond to your request.</p>
+        <h2>Tell us a little about your requirement.</h2>
+        <p>Fields marked required help us understand and respond to your request. Context from a scenario, planning tool or Velldot module is carried into the form where available.</p>
       </div>
+
+      <noscript>
+        <p class="note-box form-noscript">
+          JavaScript is off. You can still send an enquiry using the form. Scenario, tool and module context is not carried automatically, so please include the relevant details in your message.
+        </p>
+      </noscript>
 
       <div class="note-box form-error" id="form-error" role="alert" tabindex="-1" hidden>
         <p><strong>Your enquiry could not be sent.</strong> Please try again, email us directly or contact us on WhatsApp.</p>
       </div>
 
+      <div class="enquiry-context" id="enquiry-context" hidden>
+        <p class="eyebrow">Context carried forward</p>
+        <p data-context-source></p>
+        <p class="enquiry-context-summary" data-context-summary></p>
+        <p class="enquiry-context-modules" data-context-modules></p>
+      </div>
+
       <form class="contact-form" id="enquiry-form" name="consultation" method="POST" action={formAction} data-netlify={useNetlify ? 'true' : undefined} netlify-honeypot={useNetlify ? 'bot-field' : undefined}>
         <input type="hidden" name="form-name" value="consultation" />
         <input type="hidden" name="interest" value="general" />
+        <input type="hidden" name="source" />
+        <input type="hidden" name="pillar" />
+        <input type="hidden" name="problem" />
+        <input type="hidden" name="useCase" />
+        <input type="hidden" name="tool" />
+        <input type="hidden" name="modules" />
+        <input type="hidden" name="summary" />
         <div class="honeypot" aria-hidden="true">
           <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
         </div>
@@ -87,18 +129,31 @@ const velldotSignupUrl = velldotAppUrl
         </div>
         <div class="field">
           <label for="phone">Phone number</label>
-          <input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="60" />
+          <input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="60" aria-describedby="phone-help" />
+          <p class="field-help" id="phone-help">Required if you prefer a phone or WhatsApp response.</p>
+        </div>
+
+        <div class="field">
+          <label for="service">Service area *</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select a service area</option>
+            {enquiryCategories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="enquiry-type">Enquiry type *</label>
+          <select id="enquiry-type" name="type" required>
+            <option value="" disabled selected>Select an enquiry type</option>
+            {enquiryTypes.map((type) => <option value={type}>{type}</option>)}
+          </select>
         </div>
 
         <div class="field field-full">
-          <label for="service">Service of interest *</label>
-          <select id="service" name="service" required>
-            <option value="" disabled selected>Select a service</option>
-            <option>Website &amp; Digital Development</option>
-            <option>Business Systems &amp; Automation</option>
-            <option>IT Infrastructure &amp; Technical Services</option>
-            <option>Velldot Products</option>
-            <option>General Enquiry</option>
+          <label for="contact-method">Preferred contact method *</label>
+          <select id="contact-method" name="contact-method" required>
+            <option value="email">Email</option>
+            <option value="phone">Phone call</option>
+            <option value="whatsapp">WhatsApp</option>
           </select>
         </div>
 
@@ -154,43 +209,114 @@ const velldotSignupUrl = velldotAppUrl
 </BaseLayout>
 
 <script>
-  const serviceByInterest: Record<string, string> = {
-    'digital-development': 'Website & Digital Development',
-    'website-development': 'Website & Digital Development',
-    'digital-marketing': 'Website & Digital Development',
-    'business-automation': 'Business Systems & Automation',
-    'software-development': 'Business Systems & Automation',
-    'it-infrastructure': 'IT Infrastructure & Technical Services',
-    'infrastructure': 'IT Infrastructure & Technical Services',
-    'cybersecurity': 'IT Infrastructure & Technical Services',
-    'cloud-it-management': 'IT Infrastructure & Technical Services',
-    'technology-procurement': 'IT Infrastructure & Technical Services',
-    'velldot': 'Velldot Products',
-    'velldot-early-access': 'Velldot Products',
-    'velldot-deployment': 'Velldot Products',
-    'velldot-documentation': 'Velldot Products',
-    'velldot-contact': 'Velldot Products',
-    'velldot-trial': 'Velldot Products',
-    'velldot-purchase': 'Velldot Products',
-    'velldot-sales': 'Velldot Products',
-    'general': 'General Enquiry',
-  };
+  import { categoryForInterest, enquiryCategories, enquiryTypes, typeForInterest } from '../../data/enquiries';
+
   const params = new URLSearchParams(window.location.search);
-  const interest = params.get('interest');
-  const service = document.querySelector<HTMLSelectElement>('#service');
-  const interestField = document.querySelector<HTMLInputElement>('input[name="interest"]');
-
-  if (interest && serviceByInterest[interest]) {
-    if (service) service.value = serviceByInterest[interest];
-    if (interestField) interestField.value = interest;
-  }
-
   const form = document.querySelector<HTMLFormElement>('#enquiry-form');
+  const service = document.querySelector<HTMLSelectElement>('#service');
+  const enquiryType = document.querySelector<HTMLSelectElement>('#enquiry-type');
+  const contactMethod = document.querySelector<HTMLSelectElement>('#contact-method');
+  const phone = document.querySelector<HTMLInputElement>('#phone');
+  const contextPanel = document.querySelector<HTMLElement>('#enquiry-context');
+  const contextSource = document.querySelector<HTMLElement>('[data-context-source]');
+  const contextSummary = document.querySelector<HTMLElement>('[data-context-summary]');
+  const contextModules = document.querySelector<HTMLElement>('[data-context-modules]');
   const submitButton = document.querySelector<HTMLButtonElement>('[data-submit-button]');
   const submitLabel = document.querySelector<HTMLElement>('[data-submit-label]');
   const formStatus = document.querySelector<HTMLElement>('[data-form-status]');
   const formError = document.querySelector<HTMLElement>('#form-error');
   const useNetlify = form?.dataset.netlify === 'true';
+  const moduleLabels: Record<string, string> = {
+    projects: 'Projects',
+    finance: 'Finance',
+    procurement: 'Procurement',
+    'sales-crm': 'Sales & CRM',
+    'human-resources': 'Human Resources',
+    inventory: 'Inventory',
+    helpdesk: 'Helpdesk',
+    assets: 'Assets',
+    'point-of-sale': 'Point of Sale',
+    signatures: 'Signatures',
+  };
+  const toolLabels: Record<string, string> = {
+    'software-planner': 'software project planner',
+    'automation-estimator': 'automation effort estimator',
+    'security-readiness': 'security readiness checklist',
+    'itsm-maturity': 'ITSM maturity checklist',
+    'velldot-module-explorer': 'Velldot module explorer',
+  };
+
+  const clean = (value: string | null, limit: number) => (value || '').replace(/\s+/g, ' ').trim().slice(0, limit);
+  const setHidden = (name: string, value: string) => {
+    const field = form?.elements.namedItem(name);
+    if (field instanceof HTMLInputElement) field.value = value;
+  };
+
+  const interest = clean(params.get('interest'), 60);
+  const requestedType = clean(params.get('type'), 100);
+  const requestedService = clean(params.get('service'), 140);
+  const requestedContactMethod = clean(params.get('contactMethod'), 20);
+  const source = clean(params.get('source'), 180);
+  const pillar = clean(params.get('pillar'), 60);
+  const problem = clean(params.get('problem'), 100);
+  const useCase = clean(params.get('useCase'), 140);
+  const tool = clean(params.get('tool'), 100);
+  const summary = clean(params.get('summary'), 1200);
+  const modules = Array.from(new Set((params.get('modules') || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter((value) => /^[a-z0-9-]+$/.test(value)))).slice(0, 10);
+
+  setHidden('interest', interest || 'general');
+  setHidden('source', source);
+  setHidden('pillar', pillar);
+  setHidden('problem', problem);
+  setHidden('useCase', useCase);
+  setHidden('tool', tool);
+  setHidden('modules', modules.join(','));
+  setHidden('summary', summary);
+
+  if (interest) {
+    const category = categoryForInterest(interest);
+    const type = typeForInterest(interest);
+    if (service) service.value = category;
+    if (enquiryType) enquiryType.value = type;
+  }
+  if (requestedType && enquiryTypes.includes(requestedType as typeof enquiryTypes[number]) && enquiryType) {
+    enquiryType.value = requestedType;
+  }
+  if (requestedService && enquiryCategories.includes(requestedService as typeof enquiryCategories[number]) && service) {
+    service.value = requestedService;
+  }
+  if (requestedContactMethod && ['email', 'phone', 'whatsapp'].includes(requestedContactMethod) && contactMethod) {
+    contactMethod.value = requestedContactMethod;
+  }
+
+  if (contextPanel && (summary || modules.length || source || useCase || tool)) {
+    contextPanel.hidden = false;
+    if (contextSource) {
+      contextSource.textContent = [
+        useCase ? `Linked scenario: ${useCase.replaceAll('-', ' ')}.` : '',
+        tool ? `Prepared with the ${toolLabels[tool] || tool.replaceAll('-', ' ')}.` : '',
+        source ? `Source: ${source.replaceAll('-', ' ')}.` : '',
+      ].filter(Boolean).join(' ');
+    }
+    if (contextSummary) contextSummary.textContent = summary;
+    if (contextModules) {
+      contextModules.textContent = modules.length
+        ? `Velldot modules of interest: ${modules.map((module) => moduleLabels[module] || module).join(', ')}.`
+        : '';
+    }
+  }
+
+  const syncPhoneRequirement = () => {
+    if (!phone || !contactMethod) return;
+    const needsPhone = contactMethod.value === 'phone' || contactMethod.value === 'whatsapp';
+    phone.setCustomValidity(needsPhone && !phone.value.trim() ? 'Enter a phone number for your preferred contact method.' : '');
+  };
+  contactMethod?.addEventListener('change', syncPhoneRequirement);
+  phone?.addEventListener('input', syncPhoneRequirement);
+  syncPhoneRequirement();
 
   const setSubmitting = (submitting: boolean) => {
     if (submitButton) submitButton.disabled = submitting;
@@ -205,6 +331,7 @@ const velldotSignupUrl = velldotAppUrl
 
   form?.addEventListener('submit', (event) => {
     formError?.setAttribute('hidden', '');
+    syncPhoneRequirement();
     if (!form.reportValidity()) return;
 
     setSubmitting(true);
@@ -233,19 +360,50 @@ const velldotSignupUrl = velldotAppUrl
 </script>
 
 <style>
+  .form-noscript,
   .form-error {
     margin-bottom: 24px;
+  }
+
+  .form-error {
     border-left-color: #b45309;
     background: #fff7ed;
   }
 
-  .form-error[hidden] {
+  .form-error[hidden],
+  .enquiry-context[hidden] {
     display: none;
   }
 
   .form-error p {
     margin-bottom: 0;
     color: #7c4a13;
+  }
+
+  .enquiry-context {
+    margin-bottom: 24px;
+    padding: 20px 22px;
+    border: 1px solid #c9d9e8;
+    border-left: 3px solid var(--blue);
+    background: var(--mist-blue);
+  }
+
+  .enquiry-context .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .enquiry-context p {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .enquiry-context p:last-child {
+    margin-bottom: 0;
+  }
+
+  .enquiry-context-summary {
+    color: var(--ink);
+    line-height: 1.7;
   }
 
   .form-submit-row {

@@ -1,0 +1,244 @@
+<section class="tool-panel automation-estimator" id="automation-estimator" aria-labelledby="automation-estimator-title">
+  <div class="tool-intro">
+    <p class="eyebrow">Lightweight tool</p>
+    <h2 id="automation-estimator-title">Estimate the effort behind a repetitive task.</h2>
+    <p>This estimates current administrative effort. It does not predict savings or guarantee an automation outcome.</p>
+  </div>
+
+  <form class="estimator-form" data-estimator-form>
+    <div class="tool-grid">
+      <div class="field">
+        <label for="estimator-people">People involved</label>
+        <input id="estimator-people" name="people" type="number" min="1" max="500" step="1" value="2" required />
+      </div>
+      <div class="field">
+        <label for="estimator-minutes">Minutes per occurrence, per person</label>
+        <input id="estimator-minutes" name="minutes" type="number" min="1" max="1440" step="1" value="30" required />
+      </div>
+      <div class="field">
+        <label for="estimator-frequency">Occurrences per week</label>
+        <input id="estimator-frequency" name="frequency" type="number" min="1" max="500" step="1" value="10" required />
+      </div>
+      <div class="field">
+        <label for="estimator-weeks">Working weeks per year</label>
+        <input id="estimator-weeks" name="weeks" type="number" min="1" max="52" step="1" value="48" required />
+      </div>
+      <div class="field field-full">
+        <label for="estimator-rate">Estimated hourly labour cost (KES)</label>
+        <input id="estimator-rate" name="rate" type="number" min="0" max="100000" step="1" value="1000" required />
+        <p class="field-help">Use an internal estimate appropriate to your organization.</p>
+      </div>
+    </div>
+    <div class="tool-actions">
+      <button class="button button-small" type="submit" data-estimator-submit hidden>Calculate effort <span aria-hidden="true">→</span></button>
+      <button class="text-button" type="reset" data-estimator-reset>Reset</button>
+    </div>
+  </form>
+
+  <div class="tool-result" data-estimator-result role="region" aria-labelledby="automation-estimator-result-title" hidden>
+    <h3 class="eyebrow" id="automation-estimator-result-title" data-estimator-result-title tabindex="-1">Indicative current effort</h3>
+    <div class="estimator-metrics">
+      <div><strong data-weekly-hours>—</strong><span>hours per week</span></div>
+      <div><strong data-annual-hours>—</strong><span>hours per year</span></div>
+      <div><strong data-annual-cost>—</strong><span>estimated annual labour cost</span></div>
+    </div>
+    <p class="tool-disclaimer">Actual effort varies with volume, exceptions, rework and seasonality. This is not a quote or guaranteed saving.</p>
+    <textarea class="tool-summary" data-estimator-summary readonly rows="4" aria-label="Automation effort summary"></textarea>
+    <div class="tool-actions">
+      <a class="button button-small" data-estimator-enquiry href="/contact/?interest=business-automation#enquiry">Discuss this process <span aria-hidden="true">↗</span></a>
+      <button class="text-button" type="button" data-estimator-copy>Copy summary</button>
+      <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <noscript><p class="tool-noscript">Enable JavaScript to calculate an estimate, or <a href="/contact/?interest=business-automation#enquiry">discuss the process directly</a>.</p></noscript>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-estimator-form]');
+  const result = document.querySelector<HTMLElement>('[data-estimator-result]');
+  const weekly = document.querySelector<HTMLElement>('[data-weekly-hours]');
+  const annual = document.querySelector<HTMLElement>('[data-annual-hours]');
+  const cost = document.querySelector<HTMLElement>('[data-annual-cost]');
+  const summary = document.querySelector<HTMLTextAreaElement>('[data-estimator-summary]');
+  const resultTitle = document.querySelector<HTMLElement>('[data-estimator-result-title]');
+  const enquiry = document.querySelector<HTMLAnchorElement>('[data-estimator-enquiry]');
+  const copy = document.querySelector<HTMLButtonElement>('[data-estimator-copy]');
+  const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
+  const submit = document.querySelector<HTMLButtonElement>('[data-estimator-submit]');
+
+  if (form && result) {
+    if (submit) submit.hidden = false;
+    const number = (name: string) => Number((form.elements.namedItem(name) as HTMLInputElement).value);
+    const formatHours = (value: number) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 1 }).format(value);
+    const formatMoney = (value: number) => new Intl.NumberFormat('en-KE', {
+      style: 'currency',
+      currency: 'KES',
+      maximumFractionDigits: 0,
+    }).format(value);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const weeklyHours = number('people') * number('minutes') * number('frequency') / 60;
+      const annualHours = weeklyHours * number('weeks');
+      const annualCost = annualHours * number('rate');
+      const summaryText = `Automation effort estimate: ${number('people')} people, ${number('minutes')} minutes per occurrence, ${number('frequency')} occurrences per week, ${number('weeks')} working weeks per year, estimated labour cost ${formatMoney(number('rate'))} per hour. Indicative current effort: ${formatHours(weeklyHours)} hours per week, ${formatHours(annualHours)} hours per year, approximately ${formatMoney(annualCost)} annually. This is an estimate, not guaranteed savings.`;
+
+      if (weekly) weekly.textContent = formatHours(weeklyHours);
+      if (annual) annual.textContent = formatHours(annualHours);
+      if (cost) cost.textContent = formatMoney(annualCost);
+      if (summary) summary.value = summaryText;
+      if (enquiry) {
+        const params = new URLSearchParams({
+          interest: 'business-automation',
+          pillar: 'automation',
+          tool: 'automation-estimator',
+          summary: summaryText,
+        });
+        enquiry.href = `/contact/?${params.toString()}#enquiry`;
+      }
+      result.hidden = false;
+      resultTitle?.focus();
+    });
+
+    form.addEventListener('reset', () => {
+      result.hidden = true;
+      if (summary) summary.value = '';
+      if (copyStatus) copyStatus.textContent = '';
+    });
+
+    copy?.addEventListener('click', async () => {
+      if (!summary?.value) return;
+      try {
+        await navigator.clipboard.writeText(summary.value);
+        if (copyStatus) copyStatus.textContent = 'Summary copied.';
+      } catch {
+        summary.focus();
+        summary.select();
+        if (copyStatus) copyStatus.textContent = 'Summary selected. Use your keyboard or device controls to copy it.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .tool-panel {
+    scroll-margin-top: 96px;
+  }
+
+  .automation-estimator {
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid #c9d9e8;
+    border-radius: var(--radius);
+    background: var(--mist-blue);
+  }
+
+  .tool-intro {
+    max-width: 760px;
+    margin-bottom: 26px;
+  }
+
+  .tool-intro h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .tool-actions {
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .text-button {
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    color: var(--blue-dark);
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .automation-estimator [data-estimator-submit][hidden],
+  .tool-result[hidden] {
+    display: none;
+  }
+
+  .tool-result {
+    margin-top: 26px;
+    padding-top: 26px;
+    border-top: 1px solid #bdcfdf;
+  }
+
+  .tool-result h3:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  .estimator-metrics {
+    display: grid;
+    margin: 20px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .estimator-metrics > div {
+    display: grid;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #c6d7e7;
+    gap: 4px;
+    background: #fff;
+  }
+
+  .estimator-metrics strong {
+    overflow-wrap: anywhere;
+    font-size: clamp(1.05rem, 2vw, 1.45rem);
+    letter-spacing: -0.03em;
+  }
+
+  .estimator-metrics span,
+  .tool-disclaimer,
+  .tool-summary,
+  .copy-status,
+  .tool-noscript {
+    color: #5f6f82;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .tool-summary {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 14px 16px;
+    border: 0;
+    border-left: 3px solid var(--blue);
+    border-radius: 0;
+    color: #5f6f82;
+    background: rgba(255, 255, 255, 0.65);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  @media (max-width: 680px) {
+    .tool-grid,
+    .estimator-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

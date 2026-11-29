@@ -1,6 +1,7 @@
 ---
 import BrandLogo from './BrandLogo.astro';
 import { contactEmail, whatsappDisplay, whatsappNumber } from '../config';
+import { servicePillars } from '../data/services';
 ---
 
 <footer class="site-footer">
@@ -22,17 +23,20 @@ import { contactEmail, whatsappDisplay, whatsappNumber } from '../config';
       <div>
         <h2>Services</h2>
         <a href="/services/">All services</a>
-        <a href="/digital-services/">Digital solutions &amp; development</a>
-        <a href="/services/software-development/">Business systems &amp; automation</a>
-        <a href="/services/infrastructure/">IT infrastructure &amp; technical services</a>
+        {servicePillars.map((pillar) => (
+          <a href={pillar.href}>{pillar.title}</a>
+        ))}
+        <a href="/services/infrastructure/">IT infrastructure</a>
+        <a href="/services/technology-procurement/">Technology sourcing</a>
       </div>
       <div>
         <h2>Solutions</h2>
-        <a href="/solutions/#digital-presence">Digital business presence</a>
-        <a href="/solutions/#process-digitization">Business process digitization</a>
-        <a href="/solutions/#inventory-management">Inventory &amp; operations</a>
-        <a href="/solutions/#custom-applications">Custom applications</a>
-        <a href="/solutions/#infrastructure-reliability">Infrastructure reliability</a>
+        <a href="/solutions/">Problem-led solutions</a>
+        <a href="/solutions/website-or-web-application/">Website or web application</a>
+        <a href="/solutions/approval-workflow-automation/">Approval workflow automation</a>
+        <a href="/solutions/microsoft-365-security-review/">Microsoft 365 security review</a>
+        <a href="/solutions/it-service-request-management/">IT service request management</a>
+        <a href="/solutions/customer-enquiry-management/">Customer enquiry workflow</a>
       </div>
       <div>
         <h2>Explore</h2>

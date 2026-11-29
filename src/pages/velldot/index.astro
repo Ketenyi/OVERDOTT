@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import VelldotModuleExplorer from '../../components/VelldotModuleExplorer.astro';
+import { buildEnquiryUrl } from '../../data/enquiries';
 
 const resolveAppUrl = (value: string | undefined) => {
   const trimmed = value?.trim();
@@ -20,12 +22,12 @@ const appConfigured = Boolean(appUrl);
 const appPath = (path: string) => (appUrl ? new URL(path, appUrl).toString() : '');
 const externalLinkProps = appConfigured ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
-const earlyAccessUrl = '/contact/?interest=velldot-early-access#enquiry';
-const deploymentUrl = '/contact/?interest=velldot-deployment#enquiry';
+const earlyAccessUrl = buildEnquiryUrl({ interest: 'velldot-early-access' });
+const deploymentUrl = buildEnquiryUrl({ interest: 'velldot-deployment' });
 const documentationUrl =
-  appPath('/documentation/') || '/contact/?interest=velldot-documentation#enquiry';
+  appPath('/documentation/') || buildEnquiryUrl({ interest: 'velldot-documentation' });
 const appContactUrl =
-  appPath('/contact') || '/contact/?interest=velldot-contact#enquiry';
+  appPath('/contact') || buildEnquiryUrl({ interest: 'velldot-contact' });
 
 const earlyAccessCtaLabel = 'Register Interest for Early Access';
 const deploymentCtaLabel = 'Discuss Deployment & Licensing';
@@ -33,119 +35,6 @@ const documentationLabel = appConfigured
   ? 'Explore app documentation'
   : 'Ask about documentation';
 const appContactLabel = appConfigured ? 'Contact Velldot' : 'Contact Overdott';
-
-const moduleFilters = [
-  { value: 'all', label: 'All' },
-  { value: 'finance-sales', label: 'Finance & sales' },
-  { value: 'operations', label: 'Operations' },
-  { value: 'people-assets', label: 'People & assets' },
-];
-
-const modules = [
-  {
-    name: 'Projects',
-    category: 'operations',
-    description:
-      'Plan and govern delivery from portfolio and tender stages through tasks, approvals, costs and service commitments.',
-    features: [
-      'Portfolios, tenders & Gantt',
-      'Tasks, kanban & teams',
-      'Timesheets, expenses & minutes',
-      'Change control, UAT & SLA',
-      'Analytics & scheduled reports',
-    ],
-  },
-  {
-    name: 'Finance',
-    category: 'finance-sales',
-    description:
-      'Keep core accounting and receivables in a structured finance workspace, from quotations to financial statements.',
-    features: [
-      'Quotations, invoices & receivables',
-      'Chart of accounts, journals & ledger',
-      'Trial balance & financial statements',
-      'Banking',
-    ],
-  },
-  {
-    name: 'Procurement',
-    category: 'finance-sales',
-    description:
-      'Manage purchasing and supplier obligations with a clear path from requests and orders to receipts, bills and payments.',
-    features: [
-      'Purchase orders & RFQs',
-      'Goods receipts',
-      'Supplier bills & payments',
-      'Accounts-payable aging',
-    ],
-  },
-  {
-    name: 'Sales & CRM',
-    category: 'finance-sales',
-    description:
-      'Organize quotations, sales opportunities and business relationships, with reporting and exports for review.',
-    features: ['Quotes & pipeline', 'Clients & vendors', 'Reports & exports'],
-  },
-  {
-    name: 'Human Resources',
-    category: 'people-assets',
-    description:
-      'Support the employee lifecycle with records, time and leave, talent processes, payroll and people analytics.',
-    features: [
-      'Employees, attendance & leave',
-      'Recruitment & performance',
-      'Payroll, payslips & training',
-      'Succession & analytics',
-    ],
-  },
-  {
-    name: 'Inventory',
-    category: 'operations',
-    description:
-      'Track products and stock activity, including movements between locations, adjustments, valuation and low-stock reporting.',
-    features: [
-      'Products & stock movements',
-      'Transfers & adjustments',
-      'Valuation & low-stock reports',
-    ],
-  },
-  {
-    name: 'Helpdesk',
-    category: 'operations',
-    description:
-      'Structure service intake, assignment and follow-up with ticket teams, service targets, feedback and email ingestion.',
-    features: ['Tickets, teams & routing', 'SLA, surveys & contracts', 'Email ingestion'],
-  },
-  {
-    name: 'Assets',
-    category: 'people-assets',
-    description:
-      'Maintain an asset register through custody, maintenance and depreciation, with labels and endpoint-agent inventory.',
-    features: [
-      'Register, labels & maintenance',
-      'Depreciation',
-      'Endpoint-agent enrollment & inventory',
-    ],
-  },
-  {
-    name: 'Point of Sale',
-    category: 'operations',
-    description:
-      'Run till sessions, checkout, receipts, refunds, voids and operator reporting. Finance posting requires Finance to be licensed and mapped.',
-    features: ['Checkout, receipts & reports', 'Refunds, voids & operators', 'Till sessions'],
-  },
-  {
-    name: 'Signatures',
-    category: 'people-assets',
-    description:
-      'Manage consistent email identity and digital contact sharing through templates, deployment queues and mailbox integrations.',
-    features: [
-      'Templates & deployment queues',
-      'Mailbox integrations',
-      'Digital cards, QR/vCard & wallet passes',
-    ],
-  },
-];
 
 const faqs = [
   {
@@ -218,13 +107,13 @@ const softwareApplicationJsonLd = {
   title="Velldot | Business Software by Overdott"
   description="Explore Velldot, Overdott's business software initiative, including verified Velldot ERP capabilities and Velldot HR and Projects in development."
   image="/velldot-social.png"
+  breadcrumbs={[
+    { label: 'Products', href: '/products/' },
+    { label: 'Velldot' },
+  ]}
+  structuredData={softwareApplicationJsonLd}
+  ogType="website"
 >
-  <script
-    type="application/ld+json"
-    is:inline
-    set:html={JSON.stringify(softwareApplicationJsonLd)}
-  />
-
   <section class="velldot-hero" aria-labelledby="velldot-hero-title">
     <div class="page-width velldot-hero-inner">
       <div class="velldot-hero-copy">
@@ -266,7 +155,7 @@ const softwareApplicationJsonLd = {
       <figure class="velldot-product-visual">
         <figcaption>
           <span>Illustrative product view</span>
-          <span>Not a live screenshot</span>
+          <span>Not a live screenshot or product demo</span>
         </figcaption>
         <div class="velldot-product-frame" aria-hidden="true">
           <div class="velldot-window-bar">
@@ -433,70 +322,11 @@ const softwareApplicationJsonLd = {
     </div>
   </section>
 
-  <section class="section section-tint velldot-modules-section" id="modules" aria-labelledby="velldot-modules-title">
-    <div class="page-width">
-      <div class="section-heading">
-        <p class="eyebrow">The module suite</p>
-        <h2 id="velldot-modules-title">Ten modules. One business toolkit.</h2>
-        <p>
-          Explore verified capabilities across finance, operations, people and assets. Your available modules depend on licensing and configuration.
-        </p>
-      </div>
-
-      <div class="velldot-module-toolbar">
-        <div
-          class="velldot-module-filters"
-          role="group"
-          aria-label="Filter modules by business area"
-          data-module-filters
-        >
-          {moduleFilters.map((filter) => (
-            <button
-              type="button"
-              class="velldot-module-filter"
-              data-module-filter={filter.value}
-              data-filter-label={filter.label}
-              aria-pressed={filter.value === 'all'}
-              aria-controls="velldot-module-grid"
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-        <p class="velldot-module-status" role="status" aria-live="polite" data-module-status>
-          Showing all 10 modules.
-        </p>
-      </div>
-
-      <ul class="velldot-module-grid" id="velldot-module-grid" data-module-grid>
-        {modules.map((module, index) => (
-          <li
-            class="velldot-module-card"
-            data-module-card
-            data-categories={module.category}
-            data-module-name={module.name}
-          >
-            <div class="velldot-module-card-top">
-              <span class="velldot-module-number">Module {String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <h3>{module.name}</h3>
-            <p>{module.description}</p>
-            <ul class="velldot-module-features">
-              {module.features.map((feature) => <li>{feature}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ul>
-
-      <div class="velldot-module-footer">
-        <p>Module licence changes are made by platform administrators.</p>
-        <a class="text-link" href={documentationUrl} {...externalLinkProps}>
-          {documentationLabel} <span aria-hidden="true">↗</span>
-          {appConfigured && <span class="sr-only"> (opens in a new tab)</span>}
-        </a>
-      </div>
-    </div>
-  </section>
+  <VelldotModuleExplorer
+    documentationUrl={documentationUrl}
+    documentationLabel={documentationLabel}
+    documentationOpensInNewTab={appConfigured}
+  />
 
   <section class="section page-width velldot-value-section" aria-labelledby="velldot-value-title">
     <div class="section-heading">
@@ -870,18 +700,19 @@ const softwareApplicationJsonLd = {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    color: #a9bad0;
-    font-size: 10px;
+    color: #c4d0df;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
     text-transform: uppercase;
   }
 
   .velldot-product-visual figcaption span:last-child {
-    color: #758ba5;
-    font-size: 9px;
+    color: #b7c6d9;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
   .velldot-product-frame {
@@ -946,7 +777,7 @@ const softwareApplicationJsonLd = {
 
   .velldot-sidebar-label {
     margin: 0 8px 12px;
-    color: #8a98ab;
+    color: #52657a;
     font-size: 7px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -995,7 +826,7 @@ const softwareApplicationJsonLd = {
     border-top: 1px solid #edf0f5;
     align-items: center;
     gap: 6px;
-    color: #8b98a9;
+    color: #52657a;
     font-size: 7px;
     line-height: 1.5;
   }
@@ -1027,7 +858,7 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-app-heading small {
-    color: #8493a7;
+    color: #52657a;
     font-size: 7px;
     font-weight: 800;
     letter-spacing: 0.13em;
@@ -1081,7 +912,7 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-panel-heading > span {
-    color: #8b98a9;
+    color: #52657a;
     font-size: 7px;
   }
 
@@ -1140,7 +971,7 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-timeline-row small {
-    color: #8a98aa;
+    color: #52657a;
     font-size: 7px;
   }
 
@@ -1174,7 +1005,7 @@ const softwareApplicationJsonLd = {
   .velldot-approval-row b {
     padding: 3px 6px;
     border-radius: 4px;
-    color: #2675e8;
+    color: var(--blue-dark);
     background: #edf4ff;
     font-size: 6px;
     font-weight: 800;
@@ -1220,7 +1051,7 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-app-module-strip > span {
-    color: #8b98aa;
+    color: #52657a;
     font-size: 6px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -1372,7 +1203,7 @@ const softwareApplicationJsonLd = {
   }
 
   .velldot-proof-strip span {
-    color: #738196;
+    color: #52657a;
     font-size: 11px;
     line-height: 1.5;
   }
@@ -1431,147 +1262,6 @@ const softwareApplicationJsonLd = {
     line-height: 1.75;
   }
 
-  .velldot-modules-section .section-heading {
-    max-width: 790px;
-  }
-
-  .velldot-module-toolbar {
-    display: flex;
-    margin-bottom: 25px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .velldot-module-filters {
-    display: flex;
-    padding: 0;
-    border: 0;
-    border-bottom: 1px solid #dce4ee;
-    flex-wrap: wrap;
-    gap: 20px;
-    background: transparent;
-  }
-
-  .velldot-module-filter {
-    min-height: 42px;
-    padding: 0;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    color: #5c6b80;
-    background: transparent;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 700;
-    transition: color 180ms ease, border-color 180ms ease;
-  }
-
-  .velldot-module-filter:hover {
-    color: var(--ink);
-  }
-
-  .velldot-module-filter[aria-pressed='true'] {
-    border-bottom-color: var(--blue);
-    color: var(--blue-dark);
-  }
-
-  .velldot-module-filter:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 3px;
-  }
-
-  .velldot-module-status {
-    margin: 0;
-    color: #6c7a8f;
-    font-size: 11px;
-    white-space: nowrap;
-  }
-
-  .velldot-module-grid {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 34px;
-    list-style: none;
-  }
-
-  .velldot-module-grid [hidden] {
-    display: none !important;
-  }
-
-  .velldot-module-card {
-    position: relative;
-    padding: 23px 0 27px;
-    border: 0;
-    border-top: 1px solid var(--line);
-    background: transparent;
-    transition: border-color 180ms ease;
-  }
-
-  .velldot-module-card-top {
-    margin-bottom: 17px;
-  }
-
-  .velldot-module-number {
-    color: var(--blue);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .velldot-module-card h3 {
-    margin-bottom: 10px;
-    font-size: 1.23rem;
-  }
-
-  .velldot-module-card > p {
-    min-height: 48px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .velldot-module-features {
-    display: flex;
-    margin: 0;
-    padding: 16px 0 0;
-    border-top: 1px solid #edf0f5;
-    flex-wrap: wrap;
-    gap: 7px;
-    list-style: none;
-  }
-
-  .velldot-module-features li {
-    padding: 0;
-    color: #5d6e85;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  .velldot-module-features li:not(:last-child)::after {
-    margin-left: 7px;
-    color: #9aa7b7;
-    content: '·';
-  }
-
-  .velldot-module-footer {
-    display: flex;
-    margin-top: 24px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .velldot-module-footer p {
-    margin: 0;
-    color: #728095;
-    font-size: 12px;
-  }
-
   .velldot-value-section .section-heading {
     max-width: 800px;
   }
@@ -1594,7 +1284,7 @@ const softwareApplicationJsonLd = {
 
   .velldot-value-panel-label {
     margin-bottom: 25px;
-    color: #61738d;
+    color: #52657a;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.13em;
@@ -1676,7 +1366,7 @@ const softwareApplicationJsonLd = {
 
   .velldot-diagram-note {
     margin-top: 19px;
-    color: #7388a2;
+    color: #52657a;
     font-size: 8px;
     font-weight: 600;
     text-align: center;
@@ -1814,7 +1504,7 @@ const softwareApplicationJsonLd = {
   .velldot-configuration-note {
     margin-top: auto;
     padding-top: 18px;
-    color: #718096;
+    color: #52657a;
     font-size: 10px;
     font-weight: 600;
   }
@@ -1885,7 +1575,7 @@ const softwareApplicationJsonLd = {
     margin-top: auto;
     padding-top: 16px;
     border-top: 1px solid #edf0f5;
-    color: #697a91;
+    color: #52657a;
     font-size: 10px;
     font-weight: 700;
   }
@@ -2114,7 +1804,7 @@ const softwareApplicationJsonLd = {
 
   .velldot-pricing-footer p {
     margin: 0;
-    color: #6b7a8f;
+    color: #52657a;
     font-size: 12px;
   }
 
@@ -2169,12 +1859,6 @@ const softwareApplicationJsonLd = {
 
   .velldot-final-inner .velldot-actions {
     flex: 0 0 auto;
-  }
-
-  @media (hover: hover) {
-    .velldot-module-card:hover {
-      border-color: #9eb4c8;
-    }
   }
 
   @media (max-width: 1080px) {
@@ -2314,26 +1998,6 @@ const softwareApplicationJsonLd = {
 
     .velldot-product-card-featured {
       grid-column: auto;
-    }
-
-    .velldot-module-toolbar {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .velldot-module-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .velldot-module-card > p {
-      min-height: 0;
-    }
-
-    .velldot-module-footer {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 12px;
     }
 
     .velldot-value-panel {
@@ -2486,15 +2150,6 @@ const softwareApplicationJsonLd = {
       gap: 12px;
     }
 
-    .velldot-module-filters {
-      width: 100%;
-    }
-
-    .velldot-module-filter {
-      flex: 1 1 auto;
-      padding-inline: 10px;
-    }
-
     .velldot-pricing-card {
       padding: 28px 24px;
     }
@@ -2550,56 +2205,4 @@ const softwareApplicationJsonLd = {
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .velldot-module-card,
-    .velldot-module-filter {
-      transition: none;
-    }
-
-    .velldot-module-card:hover {
-      transform: none;
-    }
-  }
 </style>
-
-<script>
-  const filterGroup = document.querySelector<HTMLElement>('[data-module-filters]');
-  const moduleGrid = document.querySelector<HTMLElement>('[data-module-grid]');
-  const moduleStatus = document.querySelector<HTMLElement>('[data-module-status]');
-  const filterButtons = Array.from(
-    filterGroup?.querySelectorAll<HTMLButtonElement>('[data-module-filter]') ?? [],
-  );
-  const moduleCards = Array.from(
-    moduleGrid?.querySelectorAll<HTMLElement>('[data-module-card]') ?? [],
-  );
-
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const selectedFilter = button.dataset.moduleFilter ?? 'all';
-      let visibleCount = 0;
-
-      filterButtons.forEach((filterButton) => {
-        filterButton.setAttribute(
-          'aria-pressed',
-          String(filterButton === button),
-        );
-      });
-
-      moduleCards.forEach((card) => {
-        const categories = (card.dataset.categories ?? '').split(/\s+/);
-        const isVisible =
-          selectedFilter === 'all' || categories.includes(selectedFilter);
-        card.hidden = !isVisible;
-        if (isVisible) visibleCount += 1;
-      });
-
-      if (moduleStatus) {
-        const activeLabel = button.dataset.filterLabel ?? 'selected area';
-        moduleStatus.textContent =
-          selectedFilter === 'all'
-            ? `Showing all ${visibleCount} modules.`
-            : `Showing ${visibleCount} ${visibleCount === 1 ? 'module' : 'modules'} in ${activeLabel}.`;
-      }
-    });
-  });
-</script>

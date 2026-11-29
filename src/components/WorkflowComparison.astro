@@ -1,0 +1,119 @@
+---
+interface Props {
+  title?: string;
+  current: string[];
+  proposed: string[];
+  ctaHref: string;
+  ctaLabel: string;
+}
+
+const {
+  title = 'See how the workflow changes.',
+  current,
+  proposed,
+  ctaHref,
+  ctaLabel,
+} = Astro.props;
+---
+
+<section class="workflow-comparison" aria-labelledby="workflow-comparison-title">
+  <div class="section-heading">
+    <p class="eyebrow">Before and after</p>
+    <h2 id="workflow-comparison-title">{title}</h2>
+    <p>An illustrative process comparison. The final workflow depends on your requirements, systems and controls.</p>
+  </div>
+  <div class="workflow-columns">
+    <article class="workflow-column workflow-current">
+      <p class="workflow-label">Current approach</p>
+      <ol>
+        {current.map((step) => <li>{step}</li>)}
+      </ol>
+    </article>
+    <article class="workflow-column workflow-proposed">
+      <p class="workflow-label">Proposed approach</p>
+      <ol>
+        {proposed.map((step) => <li>{step}</li>)}
+      </ol>
+    </article>
+  </div>
+  <a class="button button-small" href={ctaHref}>{ctaLabel} <span aria-hidden="true">→</span></a>
+</section>
+
+<style>
+  .workflow-comparison {
+    padding-block: 48px;
+  }
+
+  .workflow-columns {
+    display: grid;
+    margin: 28px 0 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .workflow-column {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .workflow-proposed {
+    border-color: #b9cde3;
+    background: var(--mist-blue);
+  }
+
+  .workflow-label {
+    margin-bottom: 17px;
+    color: var(--blue-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .workflow-column ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    list-style: none;
+    counter-reset: workflow;
+  }
+
+  .workflow-column li {
+    position: relative;
+    min-height: 48px;
+    padding: 10px 0 10px 34px;
+    border-top: 1px solid var(--line);
+    color: var(--body);
+    font-size: 13px;
+    line-height: 1.55;
+    counter-increment: workflow;
+  }
+
+  .workflow-column li:first-child {
+    border-top: 0;
+  }
+
+  .workflow-column li::before {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    color: var(--blue);
+    content: '0' counter(workflow);
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 700px) {
+    .workflow-comparison {
+      padding-block: 36px;
+    }
+
+    .workflow-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
