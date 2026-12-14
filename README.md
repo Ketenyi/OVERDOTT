@@ -21,7 +21,7 @@ To use Netlify Forms instead, set `PUBLIC_FORM_ACTION=/contact/success/` before 
 
 ## Before launch
 
-- Set `SITE_URL` to the verified HTTPS domain. The current `overdott.example` origin is reserved and must be replaced.
+- The production SEO origin defaults to `https://overdott.com`. Set `SITE_URL` only when intentionally building for a different verified HTTPS domain; keep the live canonical host consistent with the site's redirect configuration.
 - Set `PUBLIC_VELLDOT_URL` to the verified HTTPS URL for the Velldot application when it is ready. Until then, product CTAs use early-access and deployment/licensing enquiries; `PUBLIC_SORA_URL` remains a fallback for existing deployments.
 - Choose the form backend: configure the PHP mail environment for cPanel, or set `PUBLIC_FORM_ACTION=/contact/success/` for Netlify Forms.
 - Set `contactEmail` and `whatsappNumber` in `src/config.ts` to verified contact details. WhatsApp must be country code and digits only.
@@ -33,7 +33,7 @@ To use Netlify Forms instead, set `PUBLIC_FORM_ACTION=/contact/success/` before 
 
 ## Pre-launch checklist
 
-- [ ] Set the production domain, then check canonical URLs, sitemap and robots directives.
+- [ ] Check that canonical URLs, sitemap and robots directives use `https://overdott.com` after deployment.
 - [ ] Test form submission, notifications, validation and success behavior on the production host.
 - [ ] Check every navigation link, service and insight route, CTA, email link and WhatsApp link.
 - [ ] Test mobile, tablet and desktop layouts, keyboard navigation, focus, form labels and contrast.
