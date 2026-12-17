@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  pillarTitle: string;
+  current: string[];
+  proposed: string[];
+}
+
+const { title, pillarTitle, current, proposed } = Astro.props;
+---
+
+<figure class="solution-stage" aria-label={`Illustrative workflow for ${title}`}>
+  <div class="solution-stage-canvas">
+    <div class="solution-stage-header">
+      <div><small>SOLUTION MAP / {pillarTitle}</small><strong>{title}</strong></div>
+      <span>Illustrative workflow</span>
+    </div>
+
+    <div class="solution-stage-flow">
+      <div class="solution-stage-column">
+        <p>Current</p>
+        <div class="solution-stage-nodes">
+          {current.map((step, index) => (
+            <article><span>{String(index + 1).padStart(2, '0')}</span><strong>{step}</strong></article>
+          ))}
+        </div>
+      </div>
+
+      <div class="solution-stage-direction" aria-hidden="true">
+        <span>From</span><i></i><b>To</b>
+      </div>
+
+      <div class="solution-stage-column proposed">
+        <p>Proposed</p>
+        <div class="solution-stage-nodes">
+          {proposed.map((step, index) => (
+            <article><span>{String(index + 1).padStart(2, '0')}</span><strong>{step}</strong></article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-stage-footer">
+      <span>Capture</span><i></i><span>Route</span><i></i><span>Decide</span><i></i><span>Review</span>
+    </div>
+  </div>
+  <figcaption>Illustrative process design · Final workflow confirmed during discovery</figcaption>
+</figure>
+
+<style>
+  .solution-stage { position: relative; min-width: 0; margin: 0; }
+  .solution-stage-canvas { overflow: hidden; border: 1px solid rgba(158,197,255,.22); border-radius: 6px; background: linear-gradient(rgba(143,176,224,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,224,.055) 1px,transparent 1px),linear-gradient(145deg,#10223b,#091629 78%); background-size:28px 28px,28px 28px,auto; box-shadow:0 30px 80px rgba(2,10,22,.34); }
+  .solution-stage-header { display:flex; min-height:70px; padding:14px 18px; border-bottom:1px solid rgba(180,204,231,.13); align-items:center; justify-content:space-between; gap:18px; }
+  .solution-stage-header>div { display:grid; max-width:330px; gap:5px; }.solution-stage-header small{color:#91a5bc;font-size:8px;font-weight:800;letter-spacing:.12em}.solution-stage-header strong{color:#fff;font-family:var(--heading);font-size:13px;line-height:1.25}.solution-stage-header>span{padding:7px 8px;border:1px solid rgba(169,201,238,.32);color:#cfe0f3;font-size:8px;font-weight:800;text-transform:uppercase}
+  .solution-stage-flow { display:grid; min-height:310px; grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr); align-items:center; padding:20px; }
+  .solution-stage-column { min-width:0 }.solution-stage-column>p{margin:0 0 10px;color:#91a5bc;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.solution-stage-column.proposed>p{color:#a9c9ee}
+  .solution-stage-nodes{display:grid;gap:7px}.solution-stage-nodes article{display:grid;min-height:54px;padding:8px 10px;border:1px solid rgba(180,204,231,.13);grid-template-columns:28px 1fr;align-items:center;gap:7px;background:rgba(255,255,255,.035)}.solution-stage-nodes article span{display:grid;width:22px;height:22px;border:1px solid #6d819b;border-radius:50%;place-items:center;color:#9fb3c9;font-size:7px;font-weight:800}.solution-stage-nodes article strong{color:#dce7f4;font-size:9px;line-height:1.35}.solution-stage-column.proposed .solution-stage-nodes article{border-color:rgba(92,141,255,.34);background:rgba(92,141,255,.07)}.solution-stage-column.proposed .solution-stage-nodes article span{border-color:#6c9cf7;color:#dce8f6}
+  .solution-stage-direction{display:grid;height:240px;justify-items:center;align-content:center;gap:7px;color:#91a5bc;font-size:7px;font-weight:800;text-transform:uppercase}.solution-stage-direction i{position:relative;width:1px;height:132px;background:linear-gradient(#6d819b,#5c8dff)}.solution-stage-direction i::after{position:absolute;left:-4px;bottom:-2px;width:9px;height:9px;border-right:1px solid #6c9cf7;border-bottom:1px solid #6c9cf7;content:'';transform:rotate(45deg)}.solution-stage-direction b{color:#a9c9ee;font-size:7px}
+  .solution-stage-footer{display:flex;min-height:48px;padding:10px 18px;border-top:1px solid rgba(180,204,231,.13);align-items:center;justify-content:center;gap:10px;color:#a7b8cb;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.solution-stage-footer i{width:18px;height:1px;background:#5c8dff}
+  .solution-stage figcaption{margin-top:8px;color:#718194;font-size:8px;font-weight:800;letter-spacing:.06em;text-align:right;text-transform:uppercase}
+  @media(max-width:620px){.solution-stage-header{min-height:62px}.solution-stage-header>span{display:none}.solution-stage-flow{min-height:290px;grid-template-columns:1fr 34px 1fr;padding:12px}.solution-stage-nodes article{min-height:50px;padding:6px;grid-template-columns:24px 1fr}.solution-stage-nodes article strong{font-size:8px}.solution-stage-direction{height:220px}.solution-stage-direction i{height:112px}.solution-stage-footer{gap:6px;font-size:7px}.solution-stage-footer i{width:8px}}
+</style>

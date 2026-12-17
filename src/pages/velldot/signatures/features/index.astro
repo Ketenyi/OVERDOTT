@@ -1,0 +1,11 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+import { getVelldotProduct } from '../../../../data/velldot';
+import { buildVelldotSignupUrl } from '../../../../data/velldot';
+const product = getVelldotProduct('signatures')!;
+const demoUrl = buildVelldotSignupUrl('signatures');
+---
+<VelldotProductLayout productSlug="signatures" title="Velldot Signatures Features" description="Explore verified Velldot Signatures capabilities." breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'Signatures', href: '/velldot/signatures/' }, { label: 'Features' }]}>
+  <section class="signatures-features-page"><div class="page-width"><p class="eyebrow">Verified module capabilities</p><h1>Email identity and digital cards, with clear setup boundaries.</h1><div class="signatures-feature-grid">{product.features.map((feature, index) => <article><span>{String(index + 1).padStart(2, '0')}</span><h2>{feature}</h2><p>Availability and setup requirements are confirmed during evaluation.</p></article>)}</div><a class="button" href={demoUrl}>Request a Walkthrough</a></div></section>
+</VelldotProductLayout>
+<style>.signatures-features-page{padding-block:90px;background:#f4f7f8}.signatures-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:45px 0 35px;border-top:1px solid #d7dfe2}.signatures-feature-grid article{min-height:220px;padding:24px;border-right:1px solid #d7dfe2;border-bottom:1px solid #d7dfe2}.signatures-feature-grid article:first-child{border-left:1px solid #d7dfe2}.signatures-feature-grid span{color:#176b87;font-size:10px;font-weight:800}.signatures-feature-grid h2{margin-top:40px;font-size:19px}@media(max-width:760px){.signatures-feature-grid{grid-template-columns:1fr}}</style>

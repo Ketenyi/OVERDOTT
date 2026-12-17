@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProblemExplorer from '../../components/ProblemExplorer.astro';
+import TechArtwork from '../../components/TechArtwork.astro';
 import { getCollection } from 'astro:content';
 import { findPillar, servicePillars } from '../../data/services';
 import { findProblem } from '../../data/journeys';
@@ -82,23 +83,11 @@ const structuredData: Record<string, unknown>[] = [
             <a class="button button-outline" href="/services/">Explore our services <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <aside class="page-hero-aside" aria-label="How to use this library">
-          <div class="hero-panel">
-            <p class="hero-panel-label">A practical way to begin</p>
-            <div class="hero-panel-list">
-              <a class="hero-panel-row" href="#problem-explorer">
-                <strong>01 / Identify the challenge</strong>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="hero-panel-row" href="#scenario-library">
-                <strong>02 / Compare possible approaches</strong>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="hero-panel-row" href="#solutions-approach">
-                <strong>03 / Agree the right scope</strong>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+        <aside class="solutions-library-visual" aria-label="Illustrative connected business technology solutions">
+          <div class="solutions-library-visual-meta"><span>Solutions / Problem-led</span><span>01—04</span></div>
+          <TechArtwork variant="hero" decorative priority />
+          <div class="solutions-library-visual-footer">
+            <span>Understand</span><i></i><span>Design</span><i></i><span>Deliver</span>
           </div>
         </aside>
       </div>
@@ -263,6 +252,68 @@ const structuredData: Record<string, unknown>[] = [
 </script>
 
 <style>
+  .solutions-library-page .page-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solutions-library-page .page-hero::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(143, 176, 224, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143, 176, 224, 0.055) 1px, transparent 1px);
+    background-size: 42px 42px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+  }
+
+  .solutions-library-page .page-hero-inner { position: relative; z-index: 1; }
+
+  .solutions-library-visual {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(158, 197, 255, 0.18);
+    border-radius: 4px;
+    background:
+      radial-gradient(circle at 78% 25%, rgba(92, 141, 255, 0.24), transparent 38%),
+      #09182d;
+  }
+
+  .solutions-library-visual-meta,
+  .solutions-library-visual-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    padding: 11px 14px;
+    align-items: center;
+    justify-content: space-between;
+    color: #b8c8da;
+    background: rgba(7, 20, 38, 0.82);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .solutions-library-visual :global(.tech-artwork) {
+    width: 112%;
+    max-width: none;
+    margin: -32px -6% -42px;
+  }
+
+  .solutions-library-visual-footer {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .solutions-library-visual-footer i {
+    width: 18px;
+    height: 1px;
+    background: #6f91bc;
+  }
+
   .solutions-library-page .page-hero h1 {
     max-width: 850px;
   }

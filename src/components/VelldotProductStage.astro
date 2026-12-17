@@ -1,0 +1,164 @@
+---
+import type { VelldotProduct } from '../data/velldot';
+
+interface Props {
+  product: VelldotProduct;
+}
+
+const { product } = Astro.props;
+const primaryFeature = product.features[0];
+const secondaryFeature = product.features[1] || 'Connected operations';
+const tertiaryFeature = product.features[2] || 'Business reporting';
+---
+
+<figure class="velldot-product-stage" style={`--product-accent:${product.accent}`} aria-label={`${product.name} illustrative workspace composition`}>
+  <div class="velldot-stage-canvas">
+    <div class="velldot-stage-topbar">
+      <div class="velldot-stage-brand">
+        <img src="/velldot-mark.svg" alt="" width="28" height="28" />
+        <strong>{product.shortName}</strong>
+      </div>
+      <div class="velldot-stage-tools" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="velldot-stage-body">
+      <aside class="velldot-stage-sidebar" aria-hidden="true">
+        <span class="active"></span><span></span><span></span><span></span><span></span>
+      </aside>
+
+      <div class="velldot-stage-main">
+        <div class="velldot-stage-heading">
+          <div><small>WORKSPACE / OVERVIEW</small><b>{primaryFeature}</b></div>
+          <span>Live view</span>
+        </div>
+
+        <div class="velldot-stage-metrics">
+          <article><small>01</small><strong>{secondaryFeature}</strong><div class="micro-bars"><i></i><i></i><i></i><i></i></div></article>
+          <article><small>02</small><strong>{tertiaryFeature}</strong><div class="metric-ring"><span>78</span></div></article>
+          <article><small>03</small><strong>Operational visibility</strong><div class="micro-line"><i></i></div></article>
+        </div>
+
+        <div class="velldot-stage-table">
+          <div class="table-head"><b>Current activity</b><span>Status</span></div>
+          <div><i></i><strong>{product.shortName} workflow</strong><em>In progress</em></div>
+          <div><i></i><strong>Team review</strong><em>Scheduled</em></div>
+          <div><i></i><strong>Reporting cycle</strong><em>Ready</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="velldot-stage-glow" aria-hidden="true"></div>
+  </div>
+  <figcaption>Illustrative workspace composition · Not a live interface screenshot</figcaption>
+</figure>
+
+<style>
+  .velldot-product-stage {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .velldot-stage-canvas {
+    position: relative;
+    overflow: hidden;
+    min-height: 470px;
+    border: 1px solid rgba(164, 192, 226, 0.24);
+    border-radius: 6px;
+    background:
+      linear-gradient(rgba(143, 176, 224, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143, 176, 224, 0.055) 1px, transparent 1px),
+      linear-gradient(145deg, #10223b, #091629 78%);
+    background-size: 28px 28px, 28px 28px, auto;
+    box-shadow: 0 30px 80px rgba(2, 10, 22, 0.36);
+  }
+
+  .velldot-stage-canvas::before {
+    position: absolute;
+    z-index: 0;
+    right: -18%;
+    bottom: -38%;
+    width: 70%;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--product-accent) 58%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 80px color-mix(in srgb, var(--product-accent) 22%, transparent);
+    content: '';
+  }
+
+  .velldot-stage-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 58px;
+    padding: 0 14px;
+    border-bottom: 1px solid rgba(180, 204, 231, 0.13);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .velldot-stage-brand { display: flex; align-items: center; gap: 9px; color: #fff; }
+  .velldot-stage-brand img { padding: 4px; background: #fff; }
+  .velldot-stage-brand strong { font-family: var(--heading); font-size: 12px; }
+  .velldot-stage-tools { display: flex; gap: 5px; }
+  .velldot-stage-tools span { width: 7px; height: 7px; border-radius: 50%; background: #7087a4; }
+
+  .velldot-stage-body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    min-height: 412px;
+    grid-template-columns: 58px 1fr;
+  }
+
+  .velldot-stage-sidebar {
+    display: grid;
+    padding: 22px 0;
+    border-right: 1px solid rgba(180, 204, 231, 0.13);
+    align-content: start;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .velldot-stage-sidebar span { width: 18px; height: 18px; border: 1px solid #6d819b; border-radius: 3px; }
+  .velldot-stage-sidebar span.active { border-color: var(--product-accent); background: color-mix(in srgb, var(--product-accent) 58%, #fff); }
+
+  .velldot-stage-main { min-width: 0; padding: 22px; }
+  .velldot-stage-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .velldot-stage-heading div { display: grid; gap: 5px; }
+  .velldot-stage-heading small { color: #91a5bc; font-size: 8px; font-weight: 800; letter-spacing: 0.12em; }
+  .velldot-stage-heading b { color: #fff; font-family: var(--heading); font-size: 16px; }
+  .velldot-stage-heading > span { padding: 6px 8px; border: 1px solid color-mix(in srgb, var(--product-accent) 65%, #fff); color: #dce8f6; font-size: 8px; font-weight: 800; text-transform: uppercase; }
+
+  .velldot-stage-metrics { display: grid; margin-top: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .velldot-stage-metrics article { position: relative; min-width: 0; min-height: 128px; padding: 12px; border: 1px solid rgba(180, 204, 231, 0.14); background: rgba(255, 255, 255, 0.035); }
+  .velldot-stage-metrics small { color: #7891ad; font-size: 8px; font-weight: 800; }
+  .velldot-stage-metrics strong { display: block; max-width: 140px; margin-top: 13px; color: #dce7f4; font-size: 9px; line-height: 1.35; }
+
+  .micro-bars { position: absolute; right: 12px; bottom: 12px; left: 12px; display: flex; height: 32px; align-items: end; gap: 5px; }
+  .micro-bars i { flex: 1; height: 35%; background: color-mix(in srgb, var(--product-accent) 62%, #fff); }
+  .micro-bars i:nth-child(2) { height: 68%; }.micro-bars i:nth-child(3) { height: 48%; }.micro-bars i:nth-child(4) { height: 88%; }
+
+  .metric-ring { position: absolute; right: 11px; bottom: 10px; display: grid; width: 48px; height: 48px; border: 5px solid rgba(255,255,255,.09); border-top-color: var(--product-accent); border-radius: 50%; place-items: center; transform: rotate(-20deg); }
+  .metric-ring span { color: #dce7f4; font-size: 9px; font-weight: 800; transform: rotate(20deg); }
+
+  .micro-line { position:absolute; right:12px; bottom:18px; left:12px; height:34px; border-bottom:1px solid rgba(255,255,255,.12); }
+  .micro-line i { position:absolute; right:0; bottom:5px; left:0; height:18px; border-top:1px solid var(--product-accent); transform:skewY(-8deg); }
+
+  .velldot-stage-table { margin-top: 8px; border: 1px solid rgba(180, 204, 231, 0.14); background: rgba(255,255,255,.025); }
+  .velldot-stage-table > div { display:grid; min-height:42px; padding:0 12px; border-top:1px solid rgba(180,204,231,.1); grid-template-columns:24px 1fr auto; align-items:center; gap:8px; }
+  .velldot-stage-table .table-head { min-height:38px; border-top:0; grid-template-columns:1fr auto; color:#91a5bc;font-size:8px;text-transform:uppercase; }.velldot-stage-table .table-head span{font-weight:800}
+  .velldot-stage-table i { width:12px;height:12px;border:1px solid #7891ad;border-radius:50%; }.velldot-stage-table strong{color:#ccd9e8;font-size:9px}.velldot-stage-table em{color:#9fb3c9;font-size:8px;font-style:normal}
+
+  .velldot-stage-glow { position:absolute; z-index:1; left:-20%; bottom:-35%; width:58%; aspect-ratio:1; border-radius:50%; background:color-mix(in srgb,var(--product-accent) 16%,transparent); filter:blur(40px); }
+  .velldot-product-stage figcaption { margin-top: 8px; color: #718194; font-size: 8px; font-weight: 800; letter-spacing: 0.06em; text-align: right; text-transform: uppercase; }
+
+  @media (max-width: 620px) {
+    .velldot-stage-canvas { min-height: 390px; }
+    .velldot-stage-body { min-height: 332px; grid-template-columns: 42px 1fr; }
+    .velldot-stage-main { padding: 14px; }
+    .velldot-stage-metrics { grid-template-columns: 1fr 1fr; }
+    .velldot-stage-metrics article:nth-child(3) { display:none; }
+    .velldot-stage-table > div { grid-template-columns:18px 1fr auto; }
+  }
+</style>

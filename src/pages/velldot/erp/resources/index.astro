@@ -1,0 +1,20 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+const resolveAppUrl = (value: string | undefined) => { try { const url = new URL(value?.trim() || ''); return ['http:', 'https:'].includes(url.protocol) ? url : null; } catch { return null; } };
+const appUrl = resolveAppUrl(import.meta.env.PUBLIC_VELLDOT_URL) ?? resolveAppUrl(import.meta.env.PUBLIC_SORA_URL);
+const documentationUrl = appUrl ? new URL('/documentation/', appUrl).toString() : '/contact/?interest=velldot-documentation&source=velldot-erp-resources#enquiry';
+---
+
+<VelldotProductLayout
+  productSlug="erp"
+  title="Velldot ERP Resources and Documentation"
+  description="Find Velldot ERP documentation or request product resource information from Overdott Technologies Limited."
+  breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'ERP', href: '/velldot/erp/' }, { label: 'Resources' }]}
+>
+  <section class="erp-resources-page"><div class="page-width">
+    <div class="section-heading"><p class="eyebrow">Resources</p><h1>Documentation and product information.</h1><p>When the application documentation host is configured, it opens outside the marketing site. Otherwise, Overdott handles documentation enquiries through the central form.</p></div>
+    <a class="button" href={documentationUrl} {...(appUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Open ERP documentation</a>
+  </div></section>
+</VelldotProductLayout>
+
+<style>.erp-resources-page{min-height:520px;padding-block:90px;background:#f4f7f8}.erp-resources-page .section-heading{max-width:700px;margin-bottom:28px}</style>

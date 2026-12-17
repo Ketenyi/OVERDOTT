@@ -1,0 +1,38 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+import { buildEnquiryUrl } from '../../../../data/enquiries';
+
+const salesUrl = buildEnquiryUrl({ interest: 'velldot-sales', source: 'velldot-erp-pricing', summary: 'Request Velldot ERP licensing and pricing information.' });
+---
+
+<VelldotProductLayout
+  productSlug="erp"
+  title="Velldot ERP Pricing and Licensing"
+  description="Request approved Velldot ERP pricing and licensing information for your organization and deployment requirements."
+  breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'ERP', href: '/velldot/erp/' }, { label: 'Pricing' }]}
+>
+  <section class="erp-pricing-page">
+    <div class="page-width erp-pricing-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Pricing and licensing</p>
+        <h1>Commercial terms confirmed for your requirements.</h1>
+        <p>Velldot ERP does not publish prices or edition names here. Licensing, trial availability and deployment scope are confirmed with Overdott.</p>
+      </div>
+      <aside>
+        <span>Request pricing</span>
+        <h2>Discuss the right scope.</h2>
+        <p>Include organization size, required modules, deployment expectations and support requirements.</p>
+        <a class="button" href={salesUrl}>Contact Sales</a>
+      </aside>
+    </div>
+  </section>
+</VelldotProductLayout>
+
+<style>
+  .erp-pricing-page { min-height: 520px; display: grid; align-items: center; background: #f4f7f8; }
+  .erp-pricing-inner { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 60px; }
+  .erp-pricing-inner aside { padding: 32px; border: 1px solid #d8e0e5; background: #071426; color: #fff; }
+  .erp-pricing-inner aside span { color: #9fb0c5; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .erp-pricing-inner aside p { color: #b8c5d7; }
+  @media (max-width: 760px) { .erp-pricing-inner { grid-template-columns: 1fr; padding-block: 54px; gap: 28px; } }
+</style>

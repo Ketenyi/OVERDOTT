@@ -445,6 +445,66 @@ p {
   font-size: 11px;
 }
 
+.products-mega-menu {
+  width: min(1120px, calc(100% - 64px));
+}
+
+.products-mega-menu .mega-menu-inner.page-width {
+  padding-block: 14px;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.7fr) minmax(190px, 0.62fr);
+  gap: 18px;
+}
+
+.products-mega-menu .mega-menu-heading h2 {
+  margin-bottom: 7px;
+  font-size: 1.12rem;
+  line-height: 1.22;
+}
+
+.products-mega-menu .mega-menu-heading > p:not(.eyebrow) {
+  margin-bottom: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.products-mega-menu .mega-menu-columns {
+  gap: 10px;
+}
+
+.products-mega-menu .mega-menu-link {
+  padding: 4px 0;
+}
+
+.products-mega-menu .mega-menu-link strong {
+  font-size: 11px;
+}
+
+.products-mega-menu .mega-menu-link span {
+  font-size: 9px;
+  line-height: 1.35;
+  -webkit-line-clamp: 1;
+}
+
+.products-mega-menu .mega-menu-feature {
+  min-height: 210px;
+  padding: 14px;
+}
+
+.products-mega-menu .mega-feature-mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+}
+
+.products-mega-menu .mega-menu-feature strong {
+  font-size: 1.05rem;
+}
+
+.products-mega-menu .mega-menu-feature > span:not(.mega-feature-mark) {
+  margin-bottom: 12px;
+  font-size: 10px;
+}
+
 .menu-toggle {
   display: none;
 }

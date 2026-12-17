@@ -1,0 +1,124 @@
+---
+import type { VelldotProduct } from '../data/velldot';
+
+interface Props {
+  product: VelldotProduct;
+}
+
+const { product } = Astro.props;
+---
+
+<figure class="velldot-ecosystem-art" style={`--product-accent:${product.accent}`} aria-label={`Illustrative ecosystem for ${product.name}`}>
+  <svg viewBox="0 0 860 620" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="ecosystem-sky" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#081326" />
+        <stop offset=".58" stop-color="#10284a" />
+        <stop offset="1" stop-color="#173962" />
+      </linearGradient>
+      <linearGradient id="ecosystem-screen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#b9d1ef" stop-opacity=".42" />
+        <stop offset="1" stop-color="#4e78b2" stop-opacity=".12" />
+      </linearGradient>
+      <linearGradient id="ecosystem-accent" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#dce9fa" />
+        <stop offset="1" stop-color="var(--product-accent)" />
+      </linearGradient>
+      <filter id="ecosystem-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="14" />
+      </filter>
+      <pattern id="ecosystem-grid" width="34" height="34" patternUnits="userSpaceOnUse">
+        <path d="M34 0H0V34" fill="none" stroke="#a9c9ee" stroke-opacity=".08" />
+      </pattern>
+    </defs>
+
+    <rect width="860" height="620" rx="6" fill="url(#ecosystem-sky)" />
+    <rect width="860" height="620" rx="6" fill="url(#ecosystem-grid)" opacity=".9" />
+
+    <circle cx="650" cy="235" r="148" fill="var(--product-accent)" opacity=".13" filter="url(#ecosystem-glow)" />
+    <circle cx="650" cy="235" r="116" fill="none" stroke="#b9d1ef" stroke-opacity=".18" />
+    <circle cx="650" cy="235" r="82" fill="none" stroke="#b9d1ef" stroke-opacity=".14" stroke-dasharray="5 9" />
+
+    <g opacity=".58">
+      <rect x="40" y="378" width="780" height="4" fill="#a9c9ee" opacity=".16" />
+      <g fill="#09182d" stroke="#86a4c7" stroke-opacity=".2">
+        <rect x="72" y="292" width="58" height="86" /><rect x="138" y="246" width="72" height="132" /><rect x="218" y="318" width="52" height="60" />
+        <rect x="278" y="270" width="82" height="108" /><rect x="368" y="302" width="64" height="76" /><rect x="440" y="232" width="74" height="146" />
+        <rect x="522" y="318" width="58" height="60" /><rect x="588" y="264" width="84" height="114" /><rect x="680" y="292" width="64" height="86" />
+      </g>
+      <g fill="#b9d1ef" opacity=".18">
+        <rect x="88" y="310" width="7" height="7" /><rect x="106" y="310" width="7" height="7" /><rect x="156" y="268" width="8" height="8" /><rect x="180" y="268" width="8" height="8" /><rect x="296" y="292" width="8" height="8" /><rect x="320" y="292" width="8" height="8" /><rect x="458" y="256" width="8" height="8" /><rect x="482" y="256" width="8" height="8" /><rect x="610" y="286" width="8" height="8" /><rect x="638" y="286" width="8" height="8" />
+      </g>
+    </g>
+
+    <g>
+      <path d="M0 382H860V620H0Z" fill="#dfe8f1" opacity=".8" />
+      <path d="M0 382H860" stroke="#fff" stroke-opacity=".45" />
+      <path d="M68 620 258 382M268 620 356 382M412 620 414 382M558 620 472 382M744 620 578 382" stroke="#7e93aa" stroke-opacity=".16" />
+      <path d="M0 448H860M0 510H860M0 566H860" stroke="#7e93aa" stroke-opacity=".12" />
+    </g>
+
+    <g transform="translate(85 300)">
+      <path d="M0 82 228 56 430 82 202 112Z" fill="#aab8c6" opacity=".72" />
+      <path d="M228 56 430 82 202 112Z" fill="#7f94a8" opacity=".64" />
+      <path d="M0 82 202 112 202 136 0 106Z" fill="#899aab" />
+      <path d="M202 112 430 82 430 106 202 136Z" fill="#687f95" />
+
+      <g transform="translate(42 0)">
+        <path d="M40 7 184 0 244 28 104 38Z" fill="#c8d6e4" />
+        <path d="M104 38 244 28 244 166 104 176Z" fill="#657b91" />
+        <path d="M40 7 104 38 104 176 40 145Z" fill="#e4edf6" />
+        <path d="M58 22 184 16 222 32 98 40Z" fill="#0b1a2d" />
+        <path d="M113 48 228 40 228 148 113 158Z" fill="#10284a" />
+        <rect x="126" y="62" width="68" height="8" rx="4" fill="#dce9f7" opacity=".82" />
+        <rect x="126" y="80" width="82" height="5" rx="2.5" fill="#86a4c7" opacity=".32" />
+        <rect x="126" y="96" width="52" height="5" rx="2.5" fill="#86a4c7" opacity=".24" />
+        <rect x="126" y="116" width="24" height="24" rx="3" fill="var(--product-accent)" opacity=".8" />
+        <rect x="158" y="116" width="24" height="24" rx="3" fill="#86a4c7" opacity=".28" />
+        <rect x="190" y="116" width="24" height="24" rx="3" fill="#86a4c7" opacity=".18" />
+      </g>
+
+      <g transform="translate(318 42)">
+        <rect x="0" y="0" width="78" height="50" rx="5" fill="#eef4f8" />
+        <rect x="10" y="10" width="58" height="30" rx="3" fill="#10284a" />
+        <rect x="18" y="18" width="26" height="4" rx="2" fill="#dce9f7" />
+        <circle cx="55" cy="25" r="7" fill="var(--product-accent)" />
+      </g>
+
+      <path d="M274 112 320 112 338 126 292 126Z" fill="#e8eef4" />
+      <path d="M292 126 338 126 338 132 292 132Z" fill="#879aab" />
+    </g>
+
+    <g transform="translate(600 196)">
+      <rect x="0" y="0" width="196" height="112" rx="8" fill="#081326" fill-opacity=".82" stroke="#a9c9ee" stroke-opacity=".2" />
+      <rect x="14" y="14" width="168" height="84" rx="5" fill="url(#ecosystem-screen)" />
+      <circle cx="28" cy="28" r="3" fill="var(--product-accent)" /><circle cx="38" cy="28" r="3" fill="#b9d1ef" opacity=".45" /><circle cx="48" cy="28" r="3" fill="#b9d1ef" opacity=".25" />
+      <rect x="28" y="46" width="84" height="6" rx="3" fill="#dce9f7" opacity=".76" />
+      <rect x="28" y="62" width="122" height="4" rx="2" fill="#b9d1ef" opacity=".28" />
+      <rect x="28" y="76" width="66" height="4" rx="2" fill="#b9d1ef" opacity=".22" />
+      <rect x="112" y="62" width="54" height="28" rx="3" fill="var(--product-accent)" opacity=".72" />
+    </g>
+
+    <g fill="none" stroke="#b9d1ef" stroke-opacity=".32">
+      <path d="M565 338C610 305 668 272 718 248" stroke-dasharray="5 8" />
+      <circle cx="565" cy="338" r="6" fill="var(--product-accent)" stroke="none" />
+      <circle cx="718" cy="248" r="5" fill="#dce9f7" stroke="none" />
+    </g>
+
+    <g transform="translate(28 28)">
+      <rect width="186" height="44" rx="4" fill="#071426" fill-opacity=".62" stroke="#a9c9ee" stroke-opacity=".16" />
+      <rect x="12" y="8" width="28" height="28" rx="3" fill="#fff" />
+      <path d="M17 27 26 13 35 27H17Z" fill="var(--product-accent)" />
+      <text x="50" y="18" fill="#a9c9ee" font-size="7" font-weight="800" letter-spacing="1.4">VELLDOT</text>
+      <text x="50" y="32" fill="#fff" font-size="11" font-weight="800">{product.shortName}</text>
+    </g>
+  </svg>
+  <figcaption>Illustrative product ecosystem · No live application data</figcaption>
+</figure>
+
+<style>
+  .velldot-ecosystem-art { position:relative; min-width:0; margin:0; overflow:hidden; border:1px solid rgba(169,201,238,.18); border-radius:6px; background:#081326; box-shadow:0 34px 90px rgba(2,10,22,.34); }
+  .velldot-ecosystem-art svg { display:block; width:100%; height:auto; }
+  .velldot-ecosystem-art figcaption { position:absolute; right:12px; bottom:10px; color:#dce9f7; font-size:7px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+  @media(max-width:620px){.velldot-ecosystem-art figcaption{right:8px;bottom:6px;font-size:6px}}
+</style>

@@ -1,0 +1,75 @@
+---
+import type { VelldotProduct } from '../data/velldot';
+import { buildEnquiryUrl } from '../data/enquiries';
+
+interface Props {
+  product: VelldotProduct;
+}
+
+const { product } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) => {
+  const target = href.replace(/\/+$/, '');
+  return path === target || (target !== `/velldot/${product.slug}` && path.startsWith(`${target}/`));
+};
+const salesUrl = buildEnquiryUrl({
+  interest: product.slug === 'erp' ? 'velldot-deployment' : 'velldot-contact',
+  source: `velldot-${product.slug}-header`,
+  summary: `Enquiry regarding ${product.name}.`,
+});
+---
+
+<header class="velldot-product-header" style={`--product-accent:${product.accent}`}>
+  <div class="velldot-product-header-inner">
+    <a class="velldot-product-brand" href={`/velldot/${product.slug}/`} aria-label={`${product.name} overview`}>
+      <img src="/velldot-mark.svg" alt="" width="34" height="34" />
+      <span>
+        <strong>{product.name}</strong>
+        <small>A Velldot product by Overdott</small>
+      </span>
+    </a>
+
+    <button class="velldot-mobile-toggle" type="button" aria-expanded="false" aria-controls="velldot-product-nav" data-velldot-menu>
+      <span class="sr-only">Toggle product navigation</span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav id="velldot-product-nav" class="velldot-product-nav" aria-label={`${product.name} navigation`} data-velldot-navigation>
+      <div class="velldot-product-links">
+        {product.navigation.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </div>
+      <div class="velldot-product-actions">
+        <a class="velldot-family-link" href="/velldot/">All Velldot products</a>
+        <a class="velldot-sales-link" href={salesUrl}>Contact Sales</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-velldot-menu]');
+  const navigation = document.querySelector<HTMLElement>('[data-velldot-navigation]');
+
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    navigation?.classList.toggle('is-open', open);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      button.setAttribute('aria-expanded', 'false');
+      navigation?.classList.remove('is-open');
+      button.focus();
+    }
+  });
+
+  navigation?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      button?.setAttribute('aria-expanded', 'false');
+      navigation.classList.remove('is-open');
+    });
+  });
+</script>

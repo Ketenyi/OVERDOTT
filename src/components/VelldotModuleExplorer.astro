@@ -34,8 +34,8 @@ const modules = [
       'Change control, UAT & SLA',
       'Analytics & scheduled reports',
     ],
-    consideration:
-      'Standalone Velldot Projects remains in development. Confirm ERP project workflows, approvals and access during onboarding; module availability depends on licensing and configuration.',
+    implementation:
+      'Configure portfolios, approvals and project reporting to match your delivery process.'
   },
   {
     id: 'finance',
@@ -49,8 +49,8 @@ const modules = [
       'Trial balance & financial statements',
       'Banking',
     ],
-    consideration:
-      'Consolidated multi-company accounting is not currently provided. Confirm account mapping during onboarding.',
+    implementation:
+      'Shape account mapping and financial reporting around your organization.'
   },
   {
     id: 'procurement',
@@ -64,8 +64,8 @@ const modules = [
       'Supplier bills & payments',
       'Accounts-payable aging',
     ],
-    consideration:
-      'Payment options such as M-Pesa are available only in supported, configured workflows.',
+    implementation:
+      'Configure purchasing approvals, supplier records and payables for your procurement process.',
   },
   {
     id: 'sales-crm',
@@ -74,8 +74,8 @@ const modules = [
     description:
       'Organize quotations, sales opportunities and business relationships, with reporting and exports for review.',
     features: ['Quotes & pipeline', 'Clients & vendors', 'Reports & exports'],
-    consideration:
-      'Velldot does not currently provide live SSO, AI or Zoho integrations. Review access and export requirements during onboarding.',
+    implementation:
+      'Organize customer relationships, sales activity and exports for clear team visibility.'
   },
   {
     id: 'human-resources',
@@ -89,8 +89,8 @@ const modules = [
       'Payroll, payslips & training',
       'Succession & analytics',
     ],
-    consideration:
-      'This is the verified ERP module. Standalone Velldot HR remains in development; licensing and payroll setup are confirmed during onboarding.',
+    implementation:
+      'Configure employee, attendance, leave, payroll and performance processes for your team.'
   },
   {
     id: 'inventory',
@@ -103,8 +103,8 @@ const modules = [
       'Transfers & adjustments',
       'Valuation & low-stock reports',
     ],
-    consideration:
-      'Review stock locations, transfers and valuation requirements during onboarding; module access depends on licensing and configuration.',
+    implementation:
+      'Set up products, locations and stock workflows for accurate operational reporting.'
   },
   {
     id: 'helpdesk',
@@ -113,8 +113,8 @@ const modules = [
     description:
       'Structure service intake, assignment and follow-up with ticket teams, service targets, feedback and email ingestion.',
     features: ['Tickets, teams & routing', 'SLA, surveys & contracts', 'Email ingestion'],
-    consideration:
-      'Email ingestion, routing and SLA setup should be confirmed for your support process during onboarding.',
+    implementation:
+      'Configure service teams, ticket routing and SLA targets around your support process.',
   },
   {
     id: 'assets',
@@ -127,18 +127,18 @@ const modules = [
       'Depreciation',
       'Endpoint-agent enrollment & inventory',
     ],
-    consideration:
-      'Endpoint-agent inventory requires agent enrollment and appropriate device coverage; confirm maintenance and depreciation requirements.',
+    implementation:
+      'Build an asset register for custody, maintenance, reporting and lifecycle management.'
   },
   {
     id: 'point-of-sale',
     name: 'Point of Sale',
     category: 'operations',
     description:
-      'Run till sessions, checkout, receipts, refunds, voids and operator reporting. Finance posting requires Finance to be licensed and mapped.',
+      'Run till sessions, checkout, receipts, refunds, voids and operator reporting with connected inventory and finance workflows.',
     features: ['Checkout, receipts & reports', 'Refunds, voids & operators', 'Till sessions'],
-    consideration:
-      'Internet connectivity is required. Finance posting works only when Finance is licensed and mapped.',
+    implementation:
+      'Configure checkout, operators and finance workflows for your retail operation.'
   },
   {
     id: 'signatures',
@@ -151,8 +151,8 @@ const modules = [
       'Mailbox integrations',
       'Digital cards, QR/vCard & wallet passes',
     ],
-    consideration:
-      'Mailbox integrations and template deployment need to be configured for your email environment. Module availability depends on licensing and configuration.',
+    implementation:
+      'Configure signature templates, deployment and digital identity sharing for your organization.'
   },
 ];
 
@@ -168,7 +168,7 @@ const defaultEnquiryUrl = buildEnquiryUrl({
       <p class="eyebrow">The module suite</p>
       <h2 id="velldot-modules-title">Ten modules. One business toolkit.</h2>
       <p>
-        Explore verified capabilities across finance, operations, people and assets. Each module includes a practical consideration; your available modules depend on licensing and configuration.
+        Explore capabilities across finance, operations, people and assets. Each module is configured around your organization and operating requirements.
       </p>
     </div>
 
@@ -233,8 +233,8 @@ const defaultEnquiryUrl = buildEnquiryUrl({
                 {module.features.map((feature) => <li>{feature}</li>)}
               </ul>
               <div class="velldot-module-consideration">
-                <p class="velldot-module-consideration-label">Limitation / consideration</p>
-                <p>{module.consideration}</p>
+                <p class="velldot-module-consideration-label">Implementation profile</p>
+                <p>{module.implementation}</p>
               </div>
               <div class="velldot-module-card-actions">
                 <button

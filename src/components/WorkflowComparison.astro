@@ -41,7 +41,7 @@ const {
 
 <style>
   .workflow-comparison {
-    padding-block: 48px;
+    padding-block: 32px;
   }
 
   .workflow-columns {
@@ -54,14 +54,16 @@ const {
   .workflow-column {
     min-width: 0;
     padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 1px solid #ced8df;
+    border-radius: 4px;
     background: #fff;
   }
 
   .workflow-proposed {
-    border-color: #b9cde3;
-    background: var(--mist-blue);
+    border-color: #799bd0;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(92, 141, 255, 0.15), transparent 36%),
+      #edf3f8;
   }
 
   .workflow-label {
@@ -84,8 +86,8 @@ const {
 
   .workflow-column li {
     position: relative;
-    min-height: 48px;
-    padding: 10px 0 10px 34px;
+    min-height: 54px;
+    padding: 10px 0 10px 38px;
     border-top: 1px solid var(--line);
     color: var(--body);
     font-size: 13px;

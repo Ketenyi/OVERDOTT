@@ -1,0 +1,202 @@
+---
+import '../styles/global.css';
+import VelldotProductHeader from '../components/VelldotProductHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getVelldotProduct } from '../data/velldot';
+import { companyName, contactEmail, siteUrl, whatsappDisplay } from '../config';
+
+interface Props {
+  productSlug: string;
+  title: string;
+  description: string;
+  image?: string;
+  breadcrumbs?: Array<{ label: string; href?: string }>;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  productSlug,
+  title,
+  description,
+  image = '/velldot-social.png',
+  breadcrumbs = [],
+  structuredData = [],
+  noindex = false,
+} = Astro.props;
+
+const product = getVelldotProduct(productSlug)!;
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const socialImage = image.startsWith('http') ? image : new URL(image, siteUrl).toString();
+const schemaItems = (Array.isArray(structuredData) ? structuredData : [structuredData]);
+const breadcrumbSchema = breadcrumbs.length
+  ? {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ label: 'Overdott', href: '/' }, { label: 'Velldot', href: '/velldot/' }, ...breadcrumbs].map((item, index, allItems) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.label,
+        item: new URL(item.href || Astro.url.pathname, siteUrl).toString(),
+      })),
+    }
+  : null;
+const graph = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteUrl}#organization`,
+    name: companyName,
+    url: siteUrl,
+    email: contactEmail,
+    telephone: whatsappDisplay,
+  },
+  {
+    '@type': 'SoftwareApplication',
+    name: product.name,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    provider: { '@type': 'Organization', name: companyName },
+  },
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...schemaItems,
+];
+---
+
+<!doctype html>
+<html lang="en-KE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={product.accent} />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${product.name} by Overdott`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content="en_KE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body class="velldot-product-site">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <VelldotProductHeader product={product} />
+    {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    <main id="main"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style is:global>
+  .velldot-product-header {
+    position: sticky;
+    z-index: 50;
+    top: 0;
+    color: #101827;
+    border-bottom: 1px solid #dde2e8;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .velldot-product-header-inner {
+    width: min(1180px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .velldot-product-header-inner {
+    display: flex;
+    min-height: 74px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .velldot-product-brand {
+    display: flex;
+    min-width: 220px;
+    color: #101827;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .velldot-product-brand img { padding: 4px; background: #fff; border: 1px solid #dfe4ea; }
+  .velldot-product-brand span { display: grid; gap: 2px; }
+  .velldot-product-brand strong { font-family: var(--heading); font-size: 17px; }
+  .velldot-product-brand small { color: #637083; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+
+  .velldot-product-nav,
+  .velldot-product-links,
+  .velldot-product-actions { display: flex; align-items: center; }
+  .velldot-product-nav { flex: 1; justify-content: space-between; gap: 18px; }
+  .velldot-product-links { gap: 3px; }
+  .velldot-product-links a {
+    padding: 10px 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .velldot-product-links a[aria-current='page'] { color: var(--product-accent); box-shadow: inset 0 -2px var(--product-accent); }
+  .velldot-product-actions { gap: 10px; }
+  .velldot-family-link { color: #637083; font-size: 12px; font-weight: 700; }
+  .velldot-sales-link {
+    padding: 10px 14px;
+    color: #fff;
+    border-radius: 4px;
+    background: var(--product-accent);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .velldot-mobile-toggle { display: none; }
+
+  @media (max-width: 980px) {
+    .velldot-product-header-inner { min-height: 68px; }
+    .velldot-mobile-toggle {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #d9e0e7;
+      background: #fff;
+      place-items: center;
+    }
+    .velldot-mobile-toggle > span:last-child,
+    .velldot-mobile-toggle > span:last-child::before,
+    .velldot-mobile-toggle > span:last-child::after {
+      width: 18px;
+      height: 2px;
+      background: #1b2738;
+      content: '';
+    }
+    .velldot-mobile-toggle > span:last-child { position: relative; }
+    .velldot-mobile-toggle > span:last-child::before { position: absolute; top: -6px; }
+    .velldot-mobile-toggle > span:last-child::after { position: absolute; top: 6px; }
+    .velldot-product-nav {
+      position: absolute;
+      top: 68px;
+      right: 0;
+      left: 0;
+      display: none;
+      padding: 18px 20px 24px;
+      border-bottom: 1px solid #d9e0e7;
+      background: #fff;
+      align-items: stretch;
+    }
+    .velldot-product-nav.is-open { display: grid; }
+    .velldot-product-links { display: grid; }
+    .velldot-product-links a { padding: 13px 4px; }
+    .velldot-product-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .velldot-family-link, .velldot-sales-link { min-height: 42px; display: grid; place-items: center; text-align: center; }
+  }
+
+  @media (max-width: 620px) {
+    .velldot-product-header-inner { width: min(100% - 28px, 1180px); }
+    .velldot-product-brand { min-width: 0; }
+    .velldot-product-brand strong { font-size: 15px; }
+    .velldot-product-brand small { max-width: 190px; }
+
+  }
+</style>

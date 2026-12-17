@@ -8,13 +8,21 @@ const categories = [
   ['Endpoint and IT management', 'Tools for device management, patching, monitoring and IT asset visibility.'],
   ['Cloud and productivity software', 'Cloud infrastructure, collaboration and productivity licensing enquiries.'],
   ['Backup and disaster recovery', 'Options for data protection, recovery planning and business continuity.'],
-  ['Business software and ERP', 'Business application options alongside the Velldot product initiative, subject to confirmed scope and availability.'],
+  ['Business software and ERP', 'Velldot products designed to support practical business operations, from ERP and finance to service and digital identity.'],
 ];
 
 const velldotProducts = [
-  ['01', 'Velldot ERP', 'Verified build', 'Integrated business management'],
-  ['02', 'Velldot HR', 'In development', 'Employee information and HR processes'],
-  ['03', 'Velldot Projects', 'In development', 'Projects, tasks and responsibilities'],
+  ['01', 'Velldot ERP', 'Verified suite', 'Integrated business management', '/velldot/erp/'],
+  ['02', 'Velldot Projects', 'ERP module', 'Gantt, tasks, approvals and analytics', '/velldot/projects/'],
+  ['03', 'Velldot Finance', 'ERP module', 'Accounting, invoicing and reporting', '/velldot/finance/'],
+  ['04', 'Velldot Procurement', 'ERP module', 'Purchasing, receipts and supplier bills', '/velldot/procurement/'],
+  ['05', 'Velldot HR', 'ERP module', 'Employees, payroll and people operations', '/velldot/hr/'],
+  ['06', 'Velldot Inventory', 'ERP module', 'Stock, movements and valuation', '/velldot/inventory/'],
+  ['07', 'Velldot Sales & CRM', 'ERP module', 'Pipeline, clients and quotations', '/velldot/sales-crm/'],
+  ['08', 'Velldot Helpdesk & SLA', 'ERP module', 'Tickets, SLA and service contracts', '/velldot/helpdesk/'],
+  ['09', 'Velldot Asset Management', 'ERP module', 'Lifecycle, QR custody and repairs', '/velldot/assets/'],
+  ['10', 'Velldot POS', 'ERP module', 'Checkout, payments and receipts', '/velldot/pos/'],
+  ['11', 'Velldot Signatures', 'ERP module', 'Email identity and digital cards', '/velldot/signatures/'],
 ];
 ---
 
@@ -48,7 +56,7 @@ const velldotProducts = [
         <h2>Business software designed around the way businesses work.</h2>
         <p>Velldot ERP brings verified modules for projects, finance, procurement, sales, HR, inventory and service operations into an integrated business management platform. HR and Projects are also being developed as standalone product initiatives.</p>
         <ul class="check-list">
-          <li>Review verified ERP capabilities and limitations</li>
+          <li>Review verified ERP and business capabilities</li>
           <li>Register interest for early access or a product discussion</li>
           <li>Confirm deployment, licensing and support requirements by enquiry</li>
         </ul>
@@ -63,12 +71,12 @@ const velldotProducts = [
           <div><strong>Velldot</strong><span>Product family / By Overdott</span></div>
         </div>
         <div class="directory-product-list">
-          {velldotProducts.map(([number, name, status, detail]) => (
-            <div>
+          {velldotProducts.map(([number, name, status, detail, href]) => (
+            <a href={href}>
               <span>{number}</span>
               <div><strong>{name}</strong><small>{detail}</small></div>
               <em>{status}</em>
-            </div>
+            </a>
           ))}
         </div>
         <div class="directory-foot">
@@ -190,7 +198,7 @@ const velldotProducts = [
     display: grid;
   }
 
-  .directory-product-list > div {
+  .directory-product-list > a {
     display: grid;
     min-height: 91px;
     padding: 17px 0;
@@ -200,13 +208,13 @@ const velldotProducts = [
     gap: 12px;
   }
 
-  .directory-product-list > div > span {
+  .directory-product-list > a > span {
     color: #79a9e8;
     font-size: 9px;
     font-weight: 700;
   }
 
-  .directory-product-list > div > div {
+  .directory-product-list > a > div {
     display: grid;
     gap: 4px;
   }
@@ -276,7 +284,7 @@ const velldotProducts = [
       padding: 23px;
     }
 
-    .directory-product-list > div {
+    .directory-product-list > a {
       grid-template-columns: 24px minmax(0, 1fr);
     }
 

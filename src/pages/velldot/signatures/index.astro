@@ -1,0 +1,60 @@
+---
+import VelldotProductLayout from '../../../layouts/VelldotProductLayout.astro';
+import { buildEnquiryUrl } from '../../../data/enquiries';
+
+const enquiryUrl = buildEnquiryUrl({ interest: 'velldot-contact', source: 'velldot-signatures-overview', summary: 'Request verified information about Velldot Signatures.' });
+---
+
+<VelldotProductLayout
+  productSlug="signatures"
+  title="Velldot Signatures | Product Information"
+  description="Request verified information about Velldot Signatures and its availability from Overdott Technologies Limited."
+  breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'Signatures' }]}
+>
+  <section class="signatures-hero">
+    <div class="page-width signatures-inner">
+      <div>
+        <p class="eyebrow">A Velldot digital identity product</p>
+        <h1>Velldot Signatures.</h1>
+        <p class="signatures-lead">A dedicated Velldot product presence is being prepared. Verified capabilities, workflows, deployment information and availability have not yet been published.</p>
+        <div class="signatures-actions">
+          <a class="button" href={enquiryUrl}>Request Product Information</a>
+          <a class="button button-outline" href="/velldot/">Explore Velldot</a>
+        </div>
+      </div>
+      <aside aria-label="Status of published product information">
+        <span>Status</span>
+        <strong>Built for consistent digital identity</strong>
+        <p>No feature, integration, trial, pricing or deployment claim is published until it is confirmed.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section page-width signatures-status">
+    <div class="section-heading">
+      <p class="eyebrow">What is available now</p>
+      <h2>Product identity and a direct enquiry path.</h2>
+    </div>
+    <div class="status-grid">
+      <article><span>01</span><h3>Verified identity</h3><p>Velldot Signatures is presented as an individual product within the Velldot family by Overdott.</p></article>
+      <article><span>02</span><h3>Product experience</h3><p>Designed for email signatures, digital cards and mobile wallet contact sharing.</p></article>
+      <article><span>03</span><h3>Next step</h3><p>Contact Overdott to register interest or ask a product-specific question.</p></article>
+    </div>
+  </section>
+</VelldotProductLayout>
+
+<style>
+  .signatures-hero { color: #fff; background: linear-gradient(135deg, #082536, #176b87); }
+  .signatures-inner { display: grid; min-height: 460px; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 60px; }
+  .signatures-inner h1 { color: #fff; }
+  .signatures-lead { max-width: 680px; color: #d4e7ed; font-size: 19px; }
+  .signatures-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .signatures-inner aside { padding: 30px; border: 1px solid rgba(255,255,255,.22); }
+  .signatures-inner aside span { display: block; margin-bottom: 12px; color: #a9d5e3; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .signatures-inner aside strong { font-family: var(--heading); font-size: 20px; }
+  .signatures-inner aside p { color: #d4e7ed; }
+  .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #d9dfdf; }
+  .status-grid article { min-height: 230px; padding: 24px; border-right: 1px solid #d9dfdf; border-bottom: 1px solid #d9dfdf; }
+  .status-grid article:first-child { border-left: 1px solid #d9dfdf; }
+  .status-grid article span { color: #176b87; font-size: 11px; font-weight: 800; }
+  @media (max-width: 760px) { .signatures-inner { grid-template-columns: 1fr; min-height: 0; padding-block: 54px; gap: 28px; } .status-grid { grid-template-columns: 1fr; } }
+</style>
