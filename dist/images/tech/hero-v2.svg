@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" fill="none" role="img" aria-label="Illustrative Overdott technology ecosystem" focusable="false">
+
+  <defs>
+    <radialGradient id="tech-hero-v2-aura" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#2454d6" stop-opacity=".34"/>
+      <stop offset=".48" stop-color="#8b72e8" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-hero-v2-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#020713" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#020713" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#020713" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tech-hero-v2-cobalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9dbdff"/>
+      <stop offset=".38" stop-color="#2454d6"/>
+      <stop offset="1" stop-color="#132b70"/>
+    </linearGradient>
+    <linearGradient id="tech-hero-v2-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ded4ff"/>
+      <stop offset=".42" stop-color="#8b72e8"/>
+      <stop offset="1" stop-color="#39216f"/>
+    </linearGradient>
+    <linearGradient id="tech-hero-v2-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0ad"/>
+      <stop offset=".45" stop-color="#f07b4f"/>
+      <stop offset="1" stop-color="#8f3524"/>
+    </linearGradient>
+    <linearGradient id="tech-hero-v2-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6ffd0"/>
+      <stop offset=".48" stop-color="#dced7a"/>
+      <stop offset="1" stop-color="#75851f"/>
+    </linearGradient>
+    <linearGradient id="tech-hero-v2-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#233b61" stop-opacity=".92"/>
+      <stop offset=".52" stop-color="#12233f" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0a162a" stop-opacity=".96"/>
+    </linearGradient>
+    <linearGradient id="tech-hero-v2-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e8ff" stop-opacity=".8"/>
+      <stop offset=".5" stop-color="#5c8dff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#8b72e8" stop-opacity=".7"/>
+    </linearGradient>
+    <pattern id="tech-hero-v2-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#7fa7ff" stroke-opacity=".1" stroke-width=".8"/>
+      <circle cx="1" cy="1" r="1" fill="#a9c9ee" fill-opacity=".18"/>
+    </pattern>
+    <symbol id="tech-hero-v2-cube" viewBox="0 0 120 132">
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="var(--cube-top, url(#tech-hero-v2-cobalt))"/>
+      <path d="M8 37 60 69V127L8 95V37Z" fill="var(--cube-side, #1b3f9f)"/>
+      <path d="M60 69 112 37V95L60 127V69Z" fill="var(--cube-dark, #10275f)"/>
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="#fff" fill-opacity=".08"/>
+      <path d="M18 42 59 69V116M61 70 102 43V93" fill="none" stroke="#dbeafe" stroke-opacity=".24" stroke-width="1.4"/>
+      <path d="M60 5 112 37 60 69 8 37 60 5Z" fill="none" stroke="url(#tech-hero-v2-edge)" stroke-width="1.4"/>
+    </symbol>
+  </defs>
+  <ellipse cx="360" cy="292" rx="344" ry="286" fill="url(#tech-hero-v2-aura)"/>
+  <rect x="36" y="24" width="648" height="548" rx="28" fill="url(#tech-hero-v2-grid)" opacity=".58"/>
+  <g opacity=".62">
+    <ellipse cx="360" cy="296" rx="294" ry="204" stroke="url(#tech-hero-v2-edge)" stroke-width="1"/>
+    <ellipse cx="360" cy="296" rx="236" ry="158" stroke="#7fa7ff" stroke-opacity=".2" stroke-dasharray="3 9"/>
+    <path d="M82 214C154 68 496 48 634 190M104 398C202 526 514 532 628 382" stroke="#8b72e8" stroke-opacity=".24"/>
+  </g>
+
+  <g>
+    <path d="M208 151C270 170 302 205 326 238M518 143C452 167 420 204 397 237M210 423C270 398 303 367 329 337M516 423C451 401 420 367 396 338" stroke="url(#tech-hero-v2-edge)" stroke-width="1.6"/>
+  </g>
+
+  <g>
+    <circle cx="263" cy="183" r="12.8" fill="#f07b4f" opacity=".07"/>
+    <circle cx="263" cy="183" r="8" fill="#f07b4f" opacity=".14"/>
+    <circle cx="263" cy="183" r="4" fill="#f07b4f"/>
+    <circle cx="263" cy="183" r="7" fill="none" stroke="#f07b4f" stroke-opacity=".38"/>
+  </g>
+
+  <g>
+    <circle cx="463" cy="181" r="12.8" fill="#dced7a" opacity=".07"/>
+    <circle cx="463" cy="181" r="8" fill="#dced7a" opacity=".14"/>
+    <circle cx="463" cy="181" r="4" fill="#dced7a"/>
+    <circle cx="463" cy="181" r="7" fill="none" stroke="#dced7a" stroke-opacity=".38"/>
+  </g>
+
+  <g>
+    <circle cx="267" cy="393" r="12.8" fill="#8b72e8" opacity=".07"/>
+    <circle cx="267" cy="393" r="8" fill="#8b72e8" opacity=".14"/>
+    <circle cx="267" cy="393" r="4" fill="#8b72e8"/>
+    <circle cx="267" cy="393" r="7" fill="none" stroke="#8b72e8" stroke-opacity=".38"/>
+  </g>
+
+  <g>
+    <circle cx="461" cy="393" r="12.8" fill="#5c8dff" opacity=".07"/>
+    <circle cx="461" cy="393" r="8" fill="#5c8dff" opacity=".14"/>
+    <circle cx="461" cy="393" r="4" fill="#5c8dff"/>
+    <circle cx="461" cy="393" r="7" fill="none" stroke="#5c8dff" stroke-opacity=".38"/>
+  </g>
+  <ellipse cx="360" cy="474" rx="154" ry="27" fill="url(#tech-hero-v2-shadow)"/>
+  <g>
+    <path d="M274 352 360 307 446 352 360 398 274 352Z" fill="#122b5e" stroke="url(#tech-hero-v2-edge)"/>
+    <path d="M274 352V378L360 424V398L274 352Z" fill="#0d2150"/>
+    <path d="M446 352V378L360 424V398L446 352Z" fill="#091a3d"/>
+    <use href="#tech-hero-v2-cube" x="285" y="178" width="150" height="165" style="--cube-top:#a9c9ee;--cube-side:#2454d6;--cube-dark:#173da8"/>
+    <path d="M310 241H410M310 284H410" stroke="#dbeafe" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="360" cy="215" r="7" fill="#dced7a"/>
+  </g>
+
+  <g>
+    <rect x="58" y="92" width="176" height="104" rx="12" fill="url(#tech-hero-v2-glass)" stroke="url(#tech-hero-v2-edge)" stroke-width="1.2"/>
+    <path d="M72 126H220" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="75" cy="109" r="3" fill="#5c8dff"/>
+    <circle cx="85" cy="109" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="95" cy="109" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="110" y="113" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">SOFTWARE</text>
+  </g>
+  <path d="M80 164H128M147 164H198M80 177H171" stroke="#7fa7ff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  <path d="m178 151-10 13 10 13" fill="none" stroke="#dced7a" stroke-width="2"/>
+
+  <g>
+    <rect x="486" y="86" width="176" height="104" rx="12" fill="url(#tech-hero-v2-glass)" stroke="url(#tech-hero-v2-edge)" stroke-width="1.2"/>
+    <path d="M500 120H648" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="503" cy="103" r="3" fill="#f07b4f"/>
+    <circle cx="513" cy="103" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="523" cy="103" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="538" y="107" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">SECURITY</text>
+  </g>
+  <path d="M576 137 596 145V161C596 174 588 183 576 190 564 183 556 174 556 161V145L576 137Z" fill="#2454d6" fill-opacity=".42" stroke="#a9c9ee"/>
+  <path d="m567 159 7 7 12-14" fill="none" stroke="#dced7a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <g>
+    <rect x="48" y="374" width="188" height="112" rx="12" fill="url(#tech-hero-v2-glass)" stroke="url(#tech-hero-v2-edge)" stroke-width="1.2"/>
+    <path d="M62 408H222" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="65" cy="391" r="3" fill="#dced7a"/>
+    <circle cx="75" cy="391" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="85" cy="391" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="100" y="395" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">AUTOMATION</text>
+  </g>
+  <g stroke="#dced7a" stroke-width="1.8"><path d="M78 438H108L126 418H153L174 438H211"/><path d="M78 454H119L141 433H181"/></g>
+
+  <g>
+    <circle cx="78" cy="438" r="9.600000000000001" fill="#dced7a" opacity=".07"/>
+    <circle cx="78" cy="438" r="6" fill="#dced7a" opacity=".14"/>
+    <circle cx="78" cy="438" r="3" fill="#dced7a"/>
+    <circle cx="78" cy="438" r="6" fill="none" stroke="#dced7a" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="126" cy="418" r="9.600000000000001" fill="#5c8dff" opacity=".07"/>
+    <circle cx="126" cy="418" r="6" fill="#5c8dff" opacity=".14"/>
+    <circle cx="126" cy="418" r="3" fill="#5c8dff"/>
+    <circle cx="126" cy="418" r="6" fill="none" stroke="#5c8dff" stroke-opacity=".38"/>
+  </g>
+  <g>
+    <circle cx="211" cy="438" r="9.600000000000001" fill="#f07b4f" opacity=".07"/>
+    <circle cx="211" cy="438" r="6" fill="#f07b4f" opacity=".14"/>
+    <circle cx="211" cy="438" r="3" fill="#f07b4f"/>
+    <circle cx="211" cy="438" r="6" fill="none" stroke="#f07b4f" stroke-opacity=".38"/>
+  </g>
+
+  <g>
+    <rect x="488" y="370" width="182" height="112" rx="12" fill="url(#tech-hero-v2-glass)" stroke="url(#tech-hero-v2-edge)" stroke-width="1.2"/>
+    <path d="M502 404H656" stroke="#a9c9ee" stroke-opacity=".16"/>
+    <circle cx="505" cy="387" r="3" fill="#8b72e8"/>
+    <circle cx="515" cy="387" r="3" fill="#a9c9ee" opacity=".42"/>
+    <circle cx="525" cy="387" r="3" fill="#a9c9ee" opacity=".2"/>
+
+  <text x="540" y="391" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">IT SERVICES</text>
+  </g>
+  <g fill="#162b50" stroke="#7fa7ff" stroke-opacity=".48"><rect x="514" y="420" width="130" height="15" rx="4"/><rect x="514" y="442" width="130" height="15" rx="4"/><rect x="514" y="464" width="130" height="10" rx="4"/></g>
+  <circle cx="527" cy="427" r="2.5" fill="#dced7a"/><circle cx="527" cy="449" r="2.5" fill="#5c8dff"/>
+
+  <text x="60" y="548" fill="#a9c9ee" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">CONNECTED BY DESIGN</text>
+
+  <text x="548" y="548" fill="#dbeafe" font-family="Manrope, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.6">OVERDOTT</text>
+
+</svg>

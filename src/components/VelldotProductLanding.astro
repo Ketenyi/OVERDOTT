@@ -1,0 +1,332 @@
+---
+import type { VelldotProduct } from '../data/velldot';
+import VelldotProductStage from './VelldotProductStage.astro';
+import VelldotUniqueArtwork from './VelldotUniqueArtwork.astro';
+
+interface Props {
+  product: VelldotProduct;
+  trialUrl: string;
+  salesUrl: string;
+}
+
+const { product, trialUrl, salesUrl } = Astro.props;
+const features = product.features;
+const benefits = product.outcomes?.slice(0, 5) || [
+  'A clearer view of work and ownership',
+  'Consistent records across teams',
+  'Faster operational follow-up',
+  'Useful reporting and exports',
+  'Processes that can grow with the organization',
+];
+const teams = [
+  ['01', 'Leadership teams'],
+  ['02', 'Operations'],
+  ['03', 'Sales and service'],
+  ['04', 'People teams'],
+  ['05', 'Finance teams'],
+  ['06', 'Field teams'],
+  ['07', 'Administration'],
+  ['08', 'Growing organizations'],
+];
+const connected = ['Workflows', 'Reports', 'Users', 'Data', 'Modules', 'Support'];
+---
+
+<div class={`velldot-product-landing ${product.slug === 'sales-crm' ? 'product-landing-sales-crm' : ''}`} style={`--product-accent:${product.accent}`}>
+  <section class="product-service-intro">
+    <div class="page-width product-service-heading">
+      <p>What {product.shortName} helps you do</p>
+      <h2>One product. A clear operating rhythm.</h2>
+    </div>
+
+    <div class="page-width product-service-stage">
+      <aside class="product-service-links" aria-label="Key capability areas">
+        {features.slice(0, 4).map((feature, index) => (
+          <a href={`/velldot/${product.slug}/features/`}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{feature}</strong>
+          </a>
+        ))}
+      </aside>
+
+      <div class="product-service-visual">
+        <VelldotUniqueArtwork product={product} />
+      </div>
+
+      <aside class="product-service-copy">
+        <span>Built for daily operations</span>
+        <h3>Turn activity into coordinated action.</h3>
+        <p>{product.description}</p>
+        <a class="button button-small" href={`/velldot/${product.slug}/features/`}>Explore capabilities</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="product-benefit-mosaic">
+    <div class="page-width">
+      <div class="product-benefit-heading">
+        <p>Why organizations choose {product.shortName}</p>
+        <h2>Practical benefits across the business.</h2>
+      </div>
+
+      <div class="product-benefit-grid">
+        {benefits.slice(0, 5).map((benefit, index) => (
+          <article class={index === 2 ? 'product-benefit-featured' : ''}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{benefit}</h3>
+            <p>{product.features[index] || 'Designed to support a clearer operating workflow.'}</p>
+          </article>
+        ))}
+        <div class="product-benefit-symbol" aria-hidden="true">
+          <span></span><span></span><span></span><b>{product.shortName}</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-technology-band">
+    <div class="page-width product-technology-inner">
+      <div class="product-technology-heading">
+        <p>Connected capabilities</p>
+        <h2>The right technology areas around {product.shortName}.</h2>
+      </div>
+      <div class="product-technology-map" aria-label="Technology areas connected to the product">
+        <div class="technology-orbit orbit-one"></div>
+        <div class="technology-orbit orbit-two"></div>
+        <div class="technology-core"><img src="/velldot-mark.svg" alt="" width="46" height="46" /><strong>{product.shortName}</strong></div>
+        <span class="technology-node technology-node-1">Users</span>
+        <span class="technology-node technology-node-2">Workflows</span>
+        <span class="technology-node technology-node-3">Reporting</span>
+        <span class="technology-node technology-node-4">Integrations</span>
+        <span class="technology-node technology-node-5">Security</span>
+        <span class="technology-node technology-node-6">Support</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-connected">
+    <div class="page-width product-connected-inner">
+      <div class="product-connected-copy">
+        <p>Connected by design</p>
+        <h2>Keep the important work in one operating view.</h2>
+        <p>{product.consideration}</p>
+        <a class="text-link" href={`/velldot/${product.slug}/resources/`}>View product resources <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="product-connected-map" aria-label="Connected Velldot product areas">
+        <div class="connected-core">
+          <img src="/velldot-mark.svg" alt="" width="42" height="42" />
+          <strong>{product.shortName}</strong>
+        </div>
+        {connected.map((item, index) => <span class={`connected-node connected-node-${index + 1}`}>{item}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="product-teams">
+    <div class="page-width">
+      <div class="product-teams-heading">
+        <p>Teams and operating needs</p>
+        <h2>Built to support the work behind your organization.</h2>
+      </div>
+      <div class="product-team-grid">
+        {teams.map(([number, team]) => (
+          <article><span>{number}</span><h3>{team}</h3></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="product-philosophy">
+    <div class="page-width product-philosophy-inner">
+      <div class="product-philosophy-heading">
+        <p>Our product approach</p>
+        <h2>Capability should create clarity, not complexity.</h2>
+      </div>
+      <div class="product-philosophy-grid">
+        <article>
+          <span>01</span>
+          <h3>Purpose before process</h3>
+          <p>Configure {product.shortName} around a clear operating outcome and verified user need.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>One connected view</h3>
+          <p>Bring records, ownership and reporting together so teams can act with confidence.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Designed for rollout</h3>
+          <p>Plan access, onboarding and support as part of the product evaluation from the start.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-final-band">
+    <div class="page-width product-final-inner">
+      <div>
+        <p>A Velldot product by Overdott</p>
+        <h2>See how {product.name} can fit your organization.</h2>
+      </div>
+      <div class="product-final-actions">
+        <a class="button button-light" href={trialUrl}>Request Demo or Trial</a>
+        <a class="text-link" href={salesUrl}>Discuss licensing <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .velldot-product-landing { background:#f7f9f9; }
+  .product-service-intro { padding-block:72px 62px; background:#fff; }
+  .product-service-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:32px; }
+  .product-service-heading p { color:var(--product-accent); font-size:10px; font-weight:800; text-transform:uppercase; }
+  .product-service-heading h2 { max-width:620px; }
+
+  .product-service-stage { display:grid; grid-template-columns:190px minmax(420px,1fr) 220px; align-items:center; gap:18px; }
+  .product-service-links { display:grid; border-top:1px solid #dce4e7; }
+  .product-service-links a { display:grid; min-height:82px; padding:12px 10px; border-right:1px solid #dce4e7; border-bottom:1px solid #dce4e7; grid-template-columns:30px 1fr; align-items:center; color:#1b2738; }
+  .product-service-links a:first-child { border-left:1px solid #dce4e7; }
+  .product-service-links span { color:var(--product-accent); font-size:9px; font-weight:800; }.product-service-links strong{font-size:12px;line-height:1.35}
+  .product-service-visual { min-width:0; }
+  .product-service-copy { min-height:260px; padding:24px; border:1px solid #dce4e7; background:#f2f5f6; }
+  .product-service-copy>span { color:var(--product-accent); font-size:9px; font-weight:800; text-transform:uppercase; }.product-service-copy h3{margin-top:56px;font-size:20px}.product-service-copy p{color:#667581;font-size:12px;line-height:1.65}.product-service-copy .button{margin-top:12px}
+
+  .product-benefit-mosaic { overflow:hidden; padding-block:72px; color:#fff; background:linear-gradient(135deg,#071426,#11294a 72%,color-mix(in srgb,var(--product-accent) 35%,#071426)); }
+  .product-benefit-heading { display:flex; margin-bottom:34px; align-items:end; justify-content:space-between; gap:30px; }.product-benefit-heading p{color:#a9c9ee;font-size:10px;font-weight:800;text-transform:uppercase}.product-benefit-heading h2{max-width:660px;color:#fff}
+  .product-benefit-grid { position:relative; display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:150px; gap:10px; }.product-benefit-grid article{position:relative;padding:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055)}.product-benefit-grid article:nth-child(1){grid-column:span 2}.product-benefit-grid article:nth-child(2){grid-column:span 2}.product-benefit-grid article:nth-child(3){grid-column:span 2}.product-benefit-grid article:nth-child(4){grid-column:2/span 2}.product-benefit-grid article:nth-child(5){grid-column:4/span 2}.product-benefit-grid article>span{color:#a9c9ee;font-size:8px;font-weight:800}.product-benefit-grid h3{max-width:250px;margin-top:30px;color:#fff;font-size:16px}.product-benefit-grid p{max-width:260px;margin-top:8px;color:#b4c5d7;font-size:10px}.product-benefit-featured{background:rgba(255,255,255,.09)!important}.product-benefit-symbol{position:absolute;left:7%;bottom:-90px;width:150px;height:150px;border:1px solid rgba(169,201,238,.22);transform:rotate(45deg)}.product-benefit-symbol span{position:absolute;inset:28px;border:1px solid rgba(169,201,238,.18)}.product-benefit-symbol span:nth-child(2){inset:48px}.product-benefit-symbol span:nth-child(3){inset:68px}.product-benefit-symbol b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);color:#fff;font-size:10px}
+
+  .product-technology-band { overflow:hidden; background:#fff; }
+  .product-technology-inner { display:grid; min-height:410px; grid-template-columns:.72fr 1.28fr; align-items:center; gap:50px; }
+  .product-technology-heading p { color:var(--product-accent); font-size:10px; font-weight:800; text-transform:uppercase; }
+  .product-technology-map { position:relative; min-height:330px; }
+  .technology-orbit { position:absolute; left:50%; top:50%; border:1px solid #d2dde5; border-radius:50%; transform:translate(-50%,-50%); }.orbit-one{width:280px;height:280px}.orbit-two{width:190px;height:190px;border-color:color-mix(in srgb,var(--product-accent) 35%,#d2dde5)}
+  .technology-core { position:absolute; left:50%; top:50%; display:grid; width:118px; height:118px; border:1px solid #cbd8e2; border-radius:50%; place-items:center; background:#fff; box-shadow:0 20px 60px rgba(27,49,67,.12); transform:translate(-50%,-50%) }.technology-core img{margin-bottom:-22px}.technology-core strong{font-size:10px}
+  .technology-node { position:absolute; min-width:92px; padding:9px 10px; border:1px solid #d2dde5; border-radius:3px; color:#40536c; background:#fff; box-shadow:0 10px 30px rgba(27,49,67,.06); font-size:9px; font-weight:800; text-align:center }.technology-node-1{left:4%;top:22%}.technology-node-2{left:50%;top:4%;transform:translateX(-50%)}.technology-node-3{right:4%;top:22%}.technology-node-4{left:4%;bottom:18%}.technology-node-5{left:50%;bottom:3%;transform:translateX(-50%)}.technology-node-6{right:4%;bottom:18%}
+
+  .product-connected { background:#edf2f4; }.product-connected-inner{display:grid;min-height:430px;grid-template-columns:.78fr 1.22fr;align-items:center;gap:70px}.product-connected-copy>p:first-child{color:var(--product-accent);font-size:10px;font-weight:800;text-transform:uppercase}.product-connected-copy>p:not(:first-child){max-width:540px;color:#667581}.product-connected-map{position:relative;min-height:320px;border:1px solid #d2dbe0;background:linear-gradient(rgba(143,176,224,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,224,.07) 1px,transparent 1px);background-size:28px 28px}.connected-core{position:absolute;left:50%;top:50%;display:grid;width:118px;height:118px;border:1px solid #bac8d2;border-radius:50%;place-items:center;transform:translate(-50%, -50%);background:#fff;box-shadow:0 18px 50px rgba(27,49,67,.12)}.connected-core img{margin-bottom:-22px}.connected-core strong{font-size:10px}.connected-node{position:absolute;min-width:84px;padding:8px;border:1px solid #d2dbe0;border-radius:3px;color:#40536c;background:#fff;font-size:9px;font-weight:800;text-align:center}.connected-node-1{left:8%;top:12%}.connected-node-2{left:50%;top:8%;transform:translateX(-50%)}.connected-node-3{right:8%;top:12%}.connected-node-4{left:8%;bottom:12%}.connected-node-5{left:50%;bottom:8%;transform:translateX(-50%)}.connected-node-6{right:8%;bottom:12%}
+
+  .product-teams { color:#fff; background:#071426; }.product-teams>.page-width{padding-block:72px}.product-teams-heading{max-width:680px}.product-teams-heading p{color:#a9c9ee;font-size:10px;font-weight:800;text-transform:uppercase}.product-teams-heading h2{color:#fff}.product-team-grid{display:grid;margin-top:38px;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.12)}.product-team-grid article{min-height:150px;padding:18px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}.product-team-grid article:nth-child(4n+1){border-left:1px solid rgba(255,255,255,.12)}.product-team-grid span{color:#91a5bc;font-size:8px;font-weight:800}.product-team-grid h3{margin-top:42px;color:#fff;font-size:14px}
+
+  .product-philosophy { background:#fff; }.product-philosophy-inner{min-height:430px;display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:70px}.product-philosophy-heading p{color:var(--product-accent);font-size:10px;font-weight:800;text-transform:uppercase}.product-philosophy-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d2dbe0}.product-philosophy-grid article{min-height:250px;padding:20px;border-right:1px solid #d2dbe0;border-bottom:1px solid #d2dbe0}.product-philosophy-grid article:first-child{border-left:1px solid #d2dbe0}.product-philosophy-grid span{color:var(--product-accent);font-size:9px;font-weight:800}.product-philosophy-grid h3{margin-top:70px;font-size:16px}.product-philosophy-grid p{color:#667581;font-size:12px}
+
+  .product-final-band { color:#fff; background:linear-gradient(135deg,#10223b,#071426); }.product-final-inner{min-height:260px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}.product-final-inner>div:first-child>p{color:#a9c9ee;font-size:10px;font-weight:800;text-transform:uppercase}.product-final-inner h2{color:#fff}.product-final-actions{display:grid;justify-items:center;gap:14px}.product-final-actions .text-link{color:#dce7f4}
+
+  .product-landing-sales-crm .product-service-intro {
+    position: relative;
+    overflow: hidden;
+    min-height: 620px;
+    padding-block: 58px;
+    background:
+      radial-gradient(circle at 72% 38%, rgba(192,107,50,.18), transparent 28%),
+      linear-gradient(135deg, #071426 0%, #10223b 58%, #17365c 100%);
+  }
+
+  .product-landing-sales-crm .product-service-intro::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(169,201,238,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169,201,238,.055) 1px, transparent 1px);
+    background-size: 38px 38px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
+  }
+
+  .product-landing-sales-crm .product-service-heading,
+  .product-landing-sales-crm .product-service-stage { position: relative; z-index: 1; }
+  .product-landing-sales-crm .product-service-heading { display: block; margin-bottom: 28px; }
+  .product-landing-sales-crm .product-service-heading p { color: #c9d8e8; }
+  .product-landing-sales-crm .product-service-heading h2 { color: #fff; font-size: clamp(2.1rem, 4vw, 3.5rem); }
+
+  .product-landing-sales-crm .product-service-stage {
+    grid-template-columns: 180px minmax(420px, 1fr) 210px;
+    align-items: stretch;
+  }
+
+  .product-landing-sales-crm .product-service-links { border-color: rgba(255,255,255,.12); }
+  .product-landing-sales-crm .product-service-links a { min-height: 100px; border-color: rgba(255,255,255,.12); color: #fff; background: rgba(255,255,255,.025); }
+  .product-landing-sales-crm .product-service-links a:first-child { border-left-color: rgba(255,255,255,.12); }
+  .product-landing-sales-crm .product-service-links span { color: #d4a17a; }
+
+  .product-landing-sales-crm .product-service-visual { display: grid; min-height: 430px; place-items: stretch; }
+  .product-landing-sales-crm .product-service-visual .unique-product-art,
+  .product-landing-sales-crm .product-service-visual .unique-art-canvas { height: 100%; }
+
+  .product-landing-sales-crm .product-service-copy {
+    min-height: 430px;
+    border-color: rgba(255,255,255,.14);
+    background: rgba(7,20,38,.72);
+  }
+  .product-landing-sales-crm .product-service-copy h3 { color: #fff; }
+  .product-landing-sales-crm .product-service-copy p { color: #b8c8da; }
+  .product-landing-sales-crm .product-service-copy>span { color: #d4a17a; }
+
+  .product-landing-sales-crm .product-benefit-mosaic {
+    min-height: 610px;
+    padding-block: 62px;
+    background:
+      radial-gradient(circle at 50% 58%, rgba(192,107,50,.14), transparent 22%),
+      linear-gradient(135deg, #071426 0%, #102746 62%, #17385c 100%);
+  }
+
+  .product-landing-sales-crm .product-benefit-heading { display: block; margin-bottom: 26px; text-align: center; }
+  .product-landing-sales-crm .product-benefit-heading p { color: #d4a17a; }
+  .product-landing-sales-crm .product-benefit-heading h2 { max-width: 760px; margin-inline: auto; }
+
+  .product-landing-sales-crm .product-benefit-grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 170px;
+  }
+  .product-landing-sales-crm .product-benefit-grid article {
+    border-color: rgba(255,255,255,.14);
+    background: rgba(255,255,255,.045);
+  }
+  .product-landing-sales-crm .product-benefit-grid article:nth-child(1) { grid-column: 1 / span 2; }
+  .product-landing-sales-crm .product-benefit-grid article:nth-child(2) { grid-column: 3 / span 2; }
+  .product-landing-sales-crm .product-benefit-grid article:nth-child(3) { grid-column: 5 / span 2; }
+  .product-landing-sales-crm .product-benefit-grid article:nth-child(4) { grid-column: 2 / span 2; }
+  .product-landing-sales-crm .product-benefit-grid article:nth-child(5) { grid-column: 4 / span 2; }
+  .product-landing-sales-crm .product-benefit-grid h3 { margin-top: 42px; }
+  .product-landing-sales-crm .product-benefit-symbol { left: 50%; bottom: 18px; width: 138px; height: 138px; opacity: .85; transform: translateX(-50%) rotate(45deg); }
+
+  .product-landing-sales-crm .product-technology-band {
+    min-height: 520px;
+  }
+  .product-landing-sales-crm .product-technology-inner { min-height: 520px; }
+
+  .product-landing-sales-crm .product-teams {
+    min-height: 520px;
+  }
+  .product-landing-sales-crm .product-team-grid article { min-height: 118px; }
+  .product-landing-sales-crm .product-team-grid h3 { margin-top: 34px; }
+
+  .product-landing-sales-crm .product-philosophy {
+    background:
+      linear-gradient(rgba(143,176,224,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143,176,224,.025) 1px, transparent 1px),
+      #fff;
+    background-size: 34px 34px;
+  }
+
+  .product-landing-sales-crm .product-final-band {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-landing-sales-crm .product-final-band::before {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: 18%;
+    top: -260px;
+    border: 1px solid rgba(192,107,50,.28);
+    border-radius: 50%;
+    content: '';
+  }
+
+  @media(max-width:980px){.product-service-stage{grid-template-columns:1fr}.product-technology-inner{grid-template-columns:1fr;padding-block:54px}.product-technology-heading{max-width:620px}.product-service-links{grid-template-columns:repeat(2,1fr)}.product-service-copy{min-height:0}.product-service-copy h3{margin-top:24px}.product-benefit-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.product-benefit-grid article:nth-child(n){grid-column:auto}.product-benefit-symbol{display:none}.product-connected-inner,.product-philosophy-inner{grid-template-columns:1fr;padding-block:54px;gap:30px}.product-team-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.product-service-intro{padding-block:54px 42px}.product-service-heading{display:grid}.product-service-links{grid-template-columns:1fr}.product-service-copy{padding:20px}.product-benefit-mosaic{padding-block:54px}.product-benefit-heading{display:grid}.product-benefit-grid{grid-template-columns:1fr;grid-auto-rows:auto}.product-benefit-grid article{min-height:150px}.product-team-grid{grid-template-columns:1fr}.product-team-grid article:nth-child(4n+1){border-left:1px solid rgba(255,255,255,.12)}.product-connected-map{min-height:360px}.connected-node{min-width:76px;font-size:8px}.product-philosophy-grid{grid-template-columns:1fr}.product-philosophy-grid article{min-height:180px}.product-philosophy-grid article:first-child{border-left:1px solid #d2dbe0}.product-final-inner{grid-template-columns:1fr;padding-block:44px}.product-final-actions{justify-items:start}
+  .product-landing-sales-crm .product-service-intro{min-height:0;padding-block:44px}.product-landing-sales-crm .product-service-stage{grid-template-columns:1fr}.product-landing-sales-crm .product-service-links{grid-template-columns:1fr}.product-landing-sales-crm .product-service-visual{min-height:390px}.product-landing-sales-crm .product-service-copy{min-height:0} .product-landing-sales-crm .product-benefit-mosaic{min-height:0}.product-landing-sales-crm .product-benefit-grid article:nth-child(n){grid-column:auto}.product-landing-sales-crm .product-benefit-symbol{display:none} .product-landing-sales-crm .product-teams{min-height:0}}
+  }
+</style>

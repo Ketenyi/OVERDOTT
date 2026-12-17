@@ -1,0 +1,576 @@
+---
+import { buildEnquiryUrl } from '../data/enquiries';
+
+const fallbackSummary = 'Software project planning questions prepared; no summary reviewed yet. Scope, timeline and cost require discovery.';
+const fallbackEnquiryHref = buildEnquiryUrl({
+  interest: 'digital-development',
+  pillar: 'software',
+  tool: 'software-planner',
+  source: 'software-planner',
+  summary: fallbackSummary,
+});
+---
+
+<section class="tool-panel software-planner" id="software-planner" data-software-planner aria-labelledby="software-planner-title">
+  <div class="planner-intro">
+    <p class="eyebrow">Software planning</p>
+    <h2 id="software-planner-title">Plan the project before pricing it.</h2>
+    <p>Capture the basics of your website, application or integration. The result is a starting brief for a discovery conversation, not an automated quote.</p>
+  </div>
+
+  <form class="planner-form" data-software-planner-form>
+    <p class="planner-form-note">Fields marked * are required. Choose “Not sure” where a decision still needs discovery.</p>
+
+    <div class="planner-grid">
+      <div class="planner-field">
+        <label for="software-project-type">Project type <span aria-hidden="true">*</span></label>
+        <select id="software-project-type" name="projectType" data-planner-project-type required aria-describedby="software-project-type-help">
+          <option value="" disabled selected>Select a project type</option>
+          <option value="business-website">Business website</option>
+          <option value="e-commerce">E-commerce</option>
+          <option value="web-application">Web application</option>
+          <option value="customer-portal">Customer portal</option>
+          <option value="integration">Integration</option>
+          <option value="software-modernisation">Software modernisation</option>
+        </select>
+        <p class="planner-help" id="software-project-type-help">Choose the closest fit. The final approach can change after discovery.</p>
+      </div>
+
+      <div class="planner-field">
+        <label for="software-timeframe">Target timeframe <span aria-hidden="true">*</span></label>
+        <select id="software-timeframe" name="timeframe" required>
+          <option value="" disabled selected>Select a timeframe</option>
+          <option value="exploring">Exploring options</option>
+          <option value="1-3-months">Within 1–3 months</option>
+          <option value="3-6-months">Within 3–6 months</option>
+          <option value="6-12-months">Within 6–12 months</option>
+          <option value="no-fixed-date">No fixed date</option>
+        </select>
+        <p class="planner-help">This records a preference, not a delivery commitment.</p>
+      </div>
+
+      <div class="planner-field planner-field-full">
+        <label for="software-primary-goal">Primary goal <span aria-hidden="true">*</span></label>
+        <textarea id="software-primary-goal" name="primaryGoal" rows="3" maxlength="600" required placeholder="e.g. Make it easier for customers to understand our services and send a qualified enquiry."></textarea>
+        <p class="planner-help">One or two sentences about the change you want to see.</p>
+      </div>
+
+      <fieldset class="planner-field planner-field-full planner-functionality">
+        <legend>Must-have functionality</legend>
+        <p class="planner-help" id="software-functionality-help">Select any that apply. Leave these blank if you are still exploring.</p>
+        <div class="planner-checkbox-grid" aria-describedby="software-functionality-help">
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Content management" />
+            <span>Content management</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Online payments and orders" />
+            <span>Online payments and orders</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Customer accounts and portals" />
+            <span>Customer accounts and portals</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Bookings and enquiry forms" />
+            <span>Bookings and enquiry forms</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Search and filtering" />
+            <span>Search and filtering</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Reporting and data exports" />
+            <span>Reporting and data exports</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Notifications" />
+            <span>Notifications</span>
+          </label>
+          <label class="planner-checkbox">
+            <input type="checkbox" name="functionality" value="Language or region support" />
+            <span>Language or region support</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="planner-field">
+        <label for="software-integrations">Integrations needed</label>
+        <input id="software-integrations" name="integrations" type="text" maxlength="300" placeholder="e.g. Payment provider, CRM, ERP or email platform" aria-describedby="software-integrations-help" />
+        <p class="planner-help" id="software-integrations-help">List systems to connect, or write “None” or “Not sure”.</p>
+      </div>
+
+      <div class="planner-field">
+        <label for="software-content-readiness">Content readiness <span aria-hidden="true">*</span></label>
+        <select id="software-content-readiness" name="contentReadiness" required>
+          <option value="" disabled selected>Select content readiness</option>
+          <option value="ready">Content is ready</option>
+          <option value="partly-ready">Some content is ready</option>
+          <option value="needs-creation">Content needs to be created</option>
+          <option value="not-sure">Not sure</option>
+        </select>
+        <p class="planner-help">Consider text, images, product information and who will maintain it.</p>
+      </div>
+
+      <div class="planner-field planner-field-full">
+        <label for="software-notes">Optional notes</label>
+        <textarea id="software-notes" name="notes" rows="3" maxlength="1000" placeholder="Add audiences, constraints, existing systems or questions to explore."></textarea>
+      </div>
+    </div>
+
+    <div class="planner-actions">
+      <button class="button button-small planner-submit" type="button" data-planner-submit hidden>Review planning summary <span aria-hidden="true">→</span></button>
+      <button class="text-button" type="reset" data-planner-reset>Reset</button>
+    </div>
+    <p class="planner-status" data-planner-status role="status" aria-live="polite" aria-atomic="true"></p>
+  </form>
+
+  <div class="planner-result" data-planner-result hidden>
+    <p class="eyebrow">Discovery brief</p>
+    <h3 id="software-planner-result-title" data-planner-result-title tabindex="-1">Your planning summary</h3>
+    <p class="planner-summary" data-planner-summary></p>
+    <p class="planner-disclaimer">This summary organises your answers for a conversation. Scope, timeline and cost require discovery and cannot be confirmed by this questionnaire.</p>
+    <a class="button button-small" data-planner-enquiry href={fallbackEnquiryHref}>Discuss this project <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="planner-next-steps">
+    <h3>What happens next</h3>
+    <ol>
+      <li><strong>Review the brief.</strong> Check that the goals, must-haves and constraints reflect your current understanding.</li>
+      <li><strong>Talk through the unknowns.</strong> Discovery clarifies audiences, user journeys, content, integrations, responsibilities and risks.</li>
+      <li><strong>Agree the delivery basis.</strong> Scope, deliverables and roles are defined before a timeline and commercial proposal are confirmed.</li>
+    </ol>
+  </div>
+
+  <p class="planner-disclaimer">Educational planning tool only. It does not generate a quote or commit Overdott to a scope, price or delivery date.</p>
+
+  <noscript>
+    <p class="planner-noscript">JavaScript is off. Use these questions to prepare your notes, then <a href={fallbackEnquiryHref}>start a software or website enquiry</a>.</p>
+  </noscript>
+</section>
+
+<script>
+  import { buildEnquiryUrl } from '../data/enquiries';
+
+  document.querySelectorAll<HTMLElement>('[data-software-planner]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-software-planner-form]');
+    const projectType = root.querySelector<HTMLSelectElement>('[data-planner-project-type]');
+    const result = root.querySelector<HTMLElement>('[data-planner-result]');
+    const resultTitle = root.querySelector<HTMLElement>('[data-planner-result-title]');
+    const summary = root.querySelector<HTMLElement>('[data-planner-summary]');
+    const enquiry = root.querySelector<HTMLAnchorElement>('[data-planner-enquiry]');
+    const submit = root.querySelector<HTMLButtonElement>('[data-planner-submit]');
+    const status = root.querySelector<HTMLElement>('[data-planner-status]');
+
+    if (!form || !projectType || !result || !summary || !enquiry || !submit || !status) return;
+
+    const fallbackSummary = 'Software project planning questions prepared; no summary reviewed yet. Scope, timeline and cost require discovery.';
+    const websiteProjectTypes = new Set(['business-website', 'e-commerce']);
+
+    const clean = (value: string, limit: number) => value.replace(/\s+/g, ' ').trim().slice(0, limit);
+    const punctuate = (value: string) => /[.!?]$/.test(value) ? value : `${value}.`;
+    const textValue = (name: string) => {
+      const field = form.elements.namedItem(name);
+      return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : '';
+    };
+    const selectLabel = (name: string) => {
+      const field = form.elements.namedItem(name);
+      return field instanceof HTMLSelectElement ? field.selectedOptions[0]?.textContent?.trim() || 'Not selected' : 'Not selected';
+    };
+    const interestForProject = () => websiteProjectTypes.has(projectType.value) ? 'website-development' : 'digital-development';
+
+    const updateEnquiry = (summaryText: string) => {
+      enquiry.href = buildEnquiryUrl({
+        interest: interestForProject(),
+        pillar: 'software',
+        tool: 'software-planner',
+        source: 'software-planner',
+        summary: summaryText,
+      });
+    };
+
+    const refreshSummary = (announce = false) => {
+      const functionality = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="functionality"]:checked'))
+        .map((input) => input.value);
+      const goal = clean(textValue('primaryGoal'), 240) || 'Not provided';
+      const integrations = clean(textValue('integrations'), 180) || 'Not specified';
+      const notes = clean(textValue('notes'), 240);
+      const summaryText = [
+        `Project type: ${selectLabel('projectType')}.`,
+        `Primary goal: ${punctuate(goal)}`,
+        `Must-have functionality: ${functionality.length ? functionality.join(', ') : 'not specified'}.`,
+        `Integrations: ${punctuate(integrations)}`,
+        `Content readiness: ${selectLabel('contentReadiness')}.`,
+        `Target timeframe: ${selectLabel('timeframe')}.`,
+        notes ? `Notes: ${punctuate(notes)}` : '',
+        'Scope, timeline and cost require discovery.',
+      ].filter(Boolean).join(' ');
+
+      summary.textContent = summaryText;
+      updateEnquiry(summaryText);
+      result.hidden = false;
+
+      if (announce) {
+        status.textContent = 'Planning summary updated. Review it below, then continue to an enquiry if you would like to discuss the project.';
+        resultTitle?.focus();
+      }
+    };
+
+    const syncSummary = () => {
+      if (result.hidden) updateEnquiry(fallbackSummary);
+      else refreshSummary();
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      refreshSummary(true);
+    });
+
+    form.addEventListener('input', syncSummary);
+    form.addEventListener('change', syncSummary);
+
+    form.addEventListener('reset', () => {
+      queueMicrotask(() => {
+        summary.textContent = '';
+        result.hidden = true;
+        enquiry.href = buildEnquiryUrl({
+          interest: 'digital-development',
+          pillar: 'software',
+          tool: 'software-planner',
+          source: 'software-planner',
+          summary: fallbackSummary,
+        });
+        status.textContent = 'Planner reset. No planning summary is currently shown.';
+      });
+    });
+
+    submit.type = 'submit';
+    submit.hidden = false;
+  });
+</script>
+
+<style>
+  .software-planner {
+    min-width: 0;
+    padding: clamp(20px, 4vw, 40px);
+    border: 1px solid #c9d9e8;
+    border-radius: var(--radius);
+    background: var(--paper);
+    scroll-margin-top: 96px;
+  }
+
+  .planner-intro {
+    max-width: 780px;
+    margin-bottom: 26px;
+  }
+
+  .planner-intro h2 {
+    margin-bottom: 14px;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+  }
+
+  .planner-intro > p:last-child {
+    margin-bottom: 0;
+    font-size: 15px;
+  }
+
+  .planner-form-note,
+  .planner-help,
+  .planner-status,
+  .planner-summary,
+  .planner-disclaimer,
+  .planner-noscript {
+    color: #5f6f82;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .planner-form-note {
+    margin-bottom: 20px;
+  }
+
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .planner-field {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .planner-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .planner-field > label,
+  .planner-field legend {
+    padding: 0;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .planner-field input,
+  .planner-field select,
+  .planner-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    color: var(--ink);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .planner-field textarea {
+    min-height: 112px;
+    resize: vertical;
+  }
+
+  .planner-field select:focus,
+  .planner-field input:focus,
+  .planner-field textarea:focus {
+    border-color: var(--blue);
+  }
+
+  .planner-field select:focus-visible,
+  .planner-field input:focus-visible,
+  .planner-field textarea:focus-visible {
+    outline: 3px solid #75aaff;
+    outline-offset: 2px;
+  }
+
+  .planner-help {
+    margin: 0;
+  }
+
+  .planner-functionality {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .planner-functionality legend {
+    margin-bottom: 8px;
+  }
+
+  .planner-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .planner-checkbox {
+    display: flex;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 12px;
+    border: 1px solid #d5e0ea;
+    border-radius: 4px;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--body);
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .planner-checkbox input {
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    min-height: 18px;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .planner-checkbox:hover {
+    border-color: #9fb4d2;
+  }
+
+  .planner-checkbox:has(input:checked) {
+    border-color: #b8cce1;
+    color: var(--ink);
+    background: var(--mist-blue);
+  }
+
+  .planner-checkbox:has(input:focus-visible) {
+    outline: 3px solid #75aaff;
+    outline-offset: 2px;
+  }
+
+  .planner-actions {
+    display: flex;
+    margin-top: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .planner-submit[hidden],
+  .planner-result[hidden] {
+    display: none;
+  }
+
+  .text-button {
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    color: var(--blue-dark);
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .planner-status {
+    min-height: 1.6em;
+    margin: 12px 0 0;
+  }
+
+  .planner-status:empty {
+    min-height: 0;
+    margin: 0;
+  }
+
+  .planner-result {
+    min-width: 0;
+    margin-top: 26px;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid #bdcfdf;
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .planner-result h3 {
+    margin-bottom: 14px;
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  }
+
+  .planner-result h3:focus {
+    outline: 3px solid #75aaff;
+    outline-offset: 4px;
+  }
+
+  .planner-summary {
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 14px;
+  }
+
+  .planner-disclaimer {
+    margin: 14px 0 0;
+  }
+
+  .planner-result .planner-disclaimer {
+    margin-bottom: 20px;
+  }
+
+  .planner-next-steps {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #c9d9e8;
+  }
+
+  .planner-next-steps h3 {
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+  }
+
+  .planner-next-steps ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .planner-next-steps li {
+    margin-bottom: 9px;
+    padding-left: 4px;
+    color: var(--body);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .planner-next-steps li:last-child {
+    margin-bottom: 0;
+  }
+
+  .planner-next-steps strong {
+    color: var(--ink);
+  }
+
+  .planner-noscript {
+    margin-bottom: 0;
+  }
+
+  .planner-noscript a {
+    color: var(--blue-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .software-planner button:focus-visible,
+  .software-planner a:focus-visible {
+    outline: 3px solid #75aaff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 680px) {
+    .planner-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .planner-checkbox-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .planner-actions {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .planner-actions .button {
+      width: 100%;
+    }
+
+    .planner-actions .text-button {
+      align-self: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .software-planner *,
+    .software-planner *::before,
+    .software-planner *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>

@@ -1,0 +1,243 @@
+---
+import type { VelldotProduct } from '../data/velldot';
+import { buildVelldotSignupUrl } from '../data/velldot';
+import { buildEnquiryUrl } from '../data/enquiries';
+
+interface Props {
+  product: VelldotProduct;
+}
+
+const { product } = Astro.props;
+const trialUrl = buildVelldotSignupUrl(product.slug);
+const salesUrl = buildEnquiryUrl({
+  interest: 'velldot-sales',
+  source: 'velldot-sales-crm-reference',
+  summary: 'Request pricing and licensing information for Velldot Sales & CRM.',
+});
+
+const benefits = [
+  ['01', 'Pipeline visibility', 'See opportunities, quotations and next actions in a structured sales view.'],
+  ['02', 'Relationship records', 'Keep client and vendor information organized around accountable teams.'],
+  ['03', 'Quotation workflow', 'Move from customer need to prepared quotation with clear follow-up.'],
+  ['04', 'Operational reporting', 'Review sales activity and exports from a consistent workspace.'],
+  ['05', 'Clear ownership', 'Assign activity, relationship and quotation responsibility across the team.'],
+];
+
+const teamAreas = [
+  ['01', 'Sales leadership'],
+  ['02', 'Account managers'],
+  ['03', 'Business development'],
+  ['04', 'Customer service'],
+  ['05', 'Operations'],
+  ['06', 'Finance'],
+  ['07', 'Administration'],
+  ['08', 'Growing organizations'],
+];
+
+const technologyAreas = ['Workflows', 'Quotations', 'Clients', 'Reporting', 'Exports', 'Integrations'];
+---
+
+<div class="reference-sales-crm" style={`--crm-accent:${product.accent}`}>
+  <section class="reference-hero">
+    <div class="reference-hero-grid" aria-hidden="true"></div>
+    <div class="reference-hero-glow" aria-hidden="true"></div>
+    <div class="page-width reference-hero-inner">
+      <div class="reference-hero-copy">
+        <p>{product.statusLabel}</p>
+        <h1>{product.name}</h1>
+        <h2>Turn every customer opportunity into clear action.</h2>
+        <p>{product.description}</p>
+        <div class="reference-hero-actions">
+          <a class="button reference-primary" href={trialUrl}>Request Demo or Trial</a>
+          <a class="reference-text-link" href={`/velldot/${product.slug}/features/`}>Explore capabilities <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="reference-hero-workspace" role="img" aria-label="Illustrative Velldot Sales and CRM pipeline workspace">
+        <div class="reference-workspace-top">
+          <div><img src="/velldot-mark.svg" alt="" width="26" height="26" /><strong>Velldot Sales &amp; CRM</strong></div>
+          <span>Pipeline workspace</span>
+        </div>
+        <div class="reference-workspace-body">
+          <aside><i></i><i></i><i></i><i></i></aside>
+          <div class="reference-workspace-main">
+            <div class="reference-workspace-title"><b>Opportunity pipeline</b><span>Current view</span></div>
+            <div class="reference-stats"><article><small>Qualified</small><strong>Pipeline</strong></article><article><small>Quotation</small><strong>Activity</strong></article><article><small>Conversion</small><strong>Review</strong></article></div>
+            <div class="reference-kanban">
+              <section><header><b>Qualified</b><span>01</span></header><article><i></i><strong>Opportunity</strong><small>Active</small></article><article><i></i><strong>Account</strong><small>Review</small></article></section>
+              <section><header><b>Quotation</b><span>02</span></header><article><i></i><strong>Prepared proposal</strong><small>Follow-up</small></article><article><i></i><strong>Service quote</strong><small>Review</small></article></section>
+              <section><header><b>Decision</b><span>03</span></header><article><i></i><strong>Commercial agreement</strong><small>Current</small></article></section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reference-what">
+    <div class="page-width reference-what-heading">
+      <p>What {product.shortName} helps you do</p>
+      <h2>Bring sales activity, relationships and follow-up into one clear operating view.</h2>
+    </div>
+
+    <div class="page-width reference-what-stage">
+      <aside class="reference-capability-menu">
+        {product.features.map((feature, index) => (
+          <a href={`/velldot/${product.slug}/features/`}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{feature}</strong>
+          </a>
+        ))}
+      </aside>
+
+      <div class="reference-isometric" aria-label="Illustrative connected Sales and CRM system">
+        <div class="isometric-grid" aria-hidden="true"></div>
+        <div class="isometric-platform" aria-hidden="true">
+          <div class="isometric-laptop">
+            <div class="isometric-laptop-screen">
+              <div class="isometric-screen-bar"></div>
+              <div class="isometric-screen-body">
+                <i></i><i></i><i></i>
+                <div><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="isometric-phone"><div></div><span></span><span></span><span></span></div>
+          <div class="isometric-card isometric-card-a"><span>Client</span><b>Relationship</b></div>
+          <div class="isometric-card isometric-card-b"><span>Quote</span><b>Proposal</b></div>
+          <div class="isometric-card isometric-card-c"><span>Sales</span><b>Pipeline</b></div>
+        </div>
+      </div>
+
+      <aside class="reference-feature-copy">
+        <span>Built for daily sales operations</span>
+        <h3>Turn activity into coordinated action.</h3>
+        <p>{product.description}</p>
+        <a class="button button-small" href={`/velldot/${product.slug}/features/`}>Explore capabilities</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="reference-benefits">
+    <div class="page-width reference-benefits-heading">
+      <p>Practical sales outcomes</p>
+      <h2>Five ways {product.shortName} supports a clearer operation.</h2>
+    </div>
+
+    <div class="page-width reference-benefit-mosaic">
+      {benefits.map(([number, title, detail]) => (
+        <article>
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </article>
+      ))}
+      <div class="reference-benefit-mark" aria-hidden="true">
+        <span></span><span></span><span></span><b>CRM</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="reference-technology">
+    <div class="page-width reference-technology-heading">
+      <p>Connected sales capabilities</p>
+      <h2>The right information around every customer.</h2>
+    </div>
+    <div class="page-width reference-technology-map">
+      <div class="reference-technology-orbit orbit-outer"></div>
+      <div class="reference-technology-orbit orbit-inner"></div>
+      <div class="reference-technology-core">
+        <img src="/velldot-mark.svg" alt="" width="46" height="46" />
+        <strong>{product.shortName}</strong>
+      </div>
+      {technologyAreas.map((area, index) => <span class={`reference-tech-node reference-tech-node-${index + 1}`}>{area}</span>)}
+    </div>
+  </section>
+
+  <section class="reference-teams">
+    <div class="page-width">
+      <div class="reference-teams-heading">
+        <p>Teams and operating needs</p>
+        <h2>Built for the work behind customer growth.</h2>
+      </div>
+      <div class="reference-team-grid">
+        {teamAreas.map(([number, team]) => (
+          <article><span>{number}</span><h3>{team}</h3></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="reference-philosophy">
+    <div class="page-width reference-philosophy-inner">
+      <div>
+        <p>Our product approach</p>
+        <h2>Capability should create clarity, not complexity.</h2>
+      </div>
+      <div class="reference-philosophy-grid">
+        <article><span>01</span><h3>Purpose before process</h3><p>Configure the product around a clear operating outcome and verified user need.</p></article>
+        <article><span>02</span><h3>One connected view</h3><p>Bring records, ownership and reporting together so teams can act with confidence.</p></article>
+        <article><span>03</span><h3>Designed for rollout</h3><p>Plan access, onboarding and support as part of product evaluation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reference-final">
+    <div class="reference-final-visual" aria-hidden="true">
+      <div class="reference-final-laptop"></div>
+      <div class="reference-final-phone"></div>
+    </div>
+    <div class="page-width reference-final-inner">
+      <div>
+        <p>A Velldot product by Overdott</p>
+        <h2>See how {product.name} can fit your organization.</h2>
+      </div>
+      <div class="reference-final-actions">
+        <a class="button reference-primary" href={trialUrl}>Request Demo or Trial</a>
+        <a class="reference-text-link" href={salesUrl}>Discuss licensing <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .reference-sales-crm { overflow:hidden; background:#f5f7f8; }
+  .reference-hero { position:relative; min-height:620px; display:grid; align-items:center; overflow:hidden; color:#fff; background:radial-gradient(circle at 72% 42%,rgba(192,107,50,.24),transparent 28%),linear-gradient(135deg,#071426 0%,#10223b 58%,#17365c 100%); }
+  .reference-hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(169,201,238,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(169,201,238,.055) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(90deg,transparent 15%,#000 100%); }
+  .reference-hero-glow { position:absolute; right:-120px; bottom:-260px; width:620px; height:620px; border:1px solid rgba(192,107,50,.24); border-radius:50%; box-shadow:0 0 100px rgba(192,107,50,.12); }
+  .reference-hero-inner { position:relative; z-index:1; display:grid; grid-template-columns:.82fr 1.18fr; align-items:center; gap:44px; }
+  .reference-hero-copy>p:first-child { color:#d4a17a; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+  .reference-hero-copy h1 { margin:.25em 0 .12em; color:#fff; font-size:clamp(48px,5.8vw,82px); line-height:.96; }
+  .reference-hero-copy h2 { max-width:620px; margin:0 0 14px; color:#dce7f4; font-size:clamp(20px,2vw,28px); line-height:1.25; }
+  .reference-hero-copy>p:not(:first-child) { max-width:590px; color:#b8c8da; font-size:16px; }
+  .reference-hero-actions { display:flex; margin-top:26px; align-items:center; gap:20px; }
+  .reference-primary { background:#c06b32!important; border-color:#c06b32!important; }
+  .reference-text-link { color:#dce7f4; border-bottom:1px solid rgba(220,231,244,.42); font-size:12px; font-weight:800; }
+
+  .reference-hero-workspace { min-width:0; overflow:hidden; border:1px solid rgba(169,201,238,.22); border-radius:6px; background:#091629; box-shadow:0 34px 90px rgba(2,10,22,.42); }
+  .reference-workspace-top { height:58px; padding:0 14px; border-bottom:1px solid rgba(180,204,231,.13); display:flex; align-items:center; justify-content:space-between; }.reference-workspace-top>div{display:flex;align-items:center;gap:9px;color:#fff}.reference-workspace-top img{padding:4px;background:#fff}.reference-workspace-top strong{font-family:var(--heading);font-size:12px}.reference-workspace-top>span{color:#91a5bc;font-size:8px;font-weight:800;text-transform:uppercase}
+  .reference-workspace-body { display:grid; min-height:430px; grid-template-columns:48px 1fr; }.reference-workspace-body>aside{display:grid;padding:18px 0;border-right:1px solid rgba(180,204,231,.13);align-content:start;justify-items:center;gap:14px}.reference-workspace-body>aside i{width:18px;height:18px;border:1px solid #6d819b;border-radius:3px}.reference-workspace-body>aside i:first-child{border-color:#c06b32;background:#c06b32}.reference-workspace-main{min-width:0;padding:18px}.reference-workspace-title{display:flex;align-items:center;justify-content:space-between}.reference-workspace-title b{color:#fff;font-size:15px}.reference-workspace-title span{color:#d4a17a;font-size:8px;font-weight:800;text-transform:uppercase}
+  .reference-stats{display:grid;margin-top:14px;grid-template-columns:repeat(3,1fr);gap:7px}.reference-stats article{min-height:74px;padding:10px;border:1px solid rgba(180,204,231,.13);background:rgba(255,255,255,.032)}.reference-stats small{display:block;color:#91a5bc;font-size:7px}.reference-stats strong{display:block;margin-top:12px;color:#fff;font-size:11px}.reference-kanban{display:grid;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:7px}.reference-kanban section{border:1px solid rgba(180,204,231,.11);background:rgba(255,255,255,.018)}.reference-kanban header{height:36px;padding:0 8px;border-bottom:1px solid rgba(180,204,231,.1);display:flex;align-items:center;justify-content:space-between}.reference-kanban header b{color:#dce7f4;font-size:8px}.reference-kanban header span{color:#91a5bc;font-size:7px}.reference-kanban article{min-height:82px;margin:7px;padding:8px;border:1px solid rgba(180,204,231,.12);background:rgba(255,255,255,.04)}.reference-kanban article i{display:block;width:18px;height:18px;border:1px solid #c06b32;border-radius:50%}.reference-kanban article strong{display:block;margin-top:8px;color:#fff;font-size:8px}.reference-kanban article small{display:block;margin-top:8px;color:#91a5bc;font-size:7px}
+
+  .reference-what { padding-block:72px; background:#fff; }
+  .reference-what-heading { max-width:760px; margin-bottom:32px; }.reference-what-heading p{color:#c06b32;font-size:10px;font-weight:800;text-transform:uppercase}.reference-what-heading h2{max-width:760px}
+  .reference-what-stage { display:grid; grid-template-columns:190px minmax(420px,1fr) 220px; align-items:center; gap:18px; }
+  .reference-capability-menu { display:grid; border-top:1px solid #dce4e7; }.reference-capability-menu a{display:grid;min-height:90px;padding:12px 10px;border-right:1px solid #dce4e7;border-bottom:1px solid #dce4e7;grid-template-columns:30px 1fr;align-items:center;color:#1b2738}.reference-capability-menu a:first-child{border-left:1px solid #dce4e7}.reference-capability-menu span{color:#c06b32;font-size:9px;font-weight:800}.reference-capability-menu strong{font-size:12px;line-height:1.35}
+  .reference-isometric { position:relative; min-height:430px; overflow:hidden; border:1px solid #d2dde5; background:linear-gradient(135deg,#edf2f5,#fff 68%,#e5edf3); }.isometric-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,112,148,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(79,112,148,.07) 1px,transparent 1px);background-size:28px 28px}.isometric-platform{position:absolute;left:50%;top:54%;width:520px;height:260px;border:1px solid #b9c8d5;background:rgba(255,255,255,.62);transform:translate(-50%,-50%) skewY(-8deg) rotate(8deg);box-shadow:0 24px 60px rgba(27,49,67,.12)}
+  .isometric-laptop{position:absolute;left:115px;top:62px;width:220px;height:150px;border:1px solid #9fb1c2;background:#dfe8f1}.isometric-laptop-screen{position:absolute;left:18px;top:16px;width:184px;height:116px;border:1px solid #839bb4;background:#10223b}.isometric-screen-bar{height:18px;border-bottom:1px solid rgba(255,255,255,.12)}.isometric-screen-body{display:grid;height:98px;padding:12px;grid-template-columns:42px 1fr}.isometric-screen-body>i{display:block;width:28px;height:28px;margin-bottom:5px;border:1px solid rgba(255,255,255,.12)}.isometric-screen-body>div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.isometric-screen-body>div span{display:block;height:62px;border:1px solid rgba(255,255,255,.12)}
+  .isometric-phone{position:absolute;right:45px;bottom:-34px;width:60px;height:110px;border:1px solid #9fb1c2;border-radius:7px;background:#eef3f7}.isometric-phone div{width:28px;height:4px;margin:8px auto;border-radius:2px;background:#8ca0b5}.isometric-phone span{display:block;width:38px;height:14px;margin:10px auto;border:1px solid #c2ced8}.isometric-card{position:absolute;width:94px;min-height:58px;padding:8px;border:1px solid #bcc9d5;background:#fff;box-shadow:0 14px 28px rgba(27,49,67,.12)}.isometric-card span{display:block;color:#6f8193;font-size:7px}.isometric-card b{display:block;margin-top:12px;color:#40536c;font-size:9px}.isometric-card-a{left:-38px;top:-28px}.isometric-card-b{right:-38px;top:-20px}.isometric-card-c{left:-18px;bottom:-28px}
+  .reference-feature-copy{min-height:430px;padding:24px;border:1px solid #dce4e7;background:#f2f5f6}.reference-feature-copy>span{color:#c06b32;font-size:9px;font-weight:800;text-transform:uppercase}.reference-feature-copy h3{margin-top:105px;font-size:20px}.reference-feature-copy p{color:#667581;font-size:12px;line-height:1.65}.reference-feature-copy .button{margin-top:12px}
+
+  .reference-benefits{min-height:610px;padding-block:62px;color:#fff;background:radial-gradient(circle at 50% 58%,rgba(192,107,50,.12),transparent 22%),linear-gradient(135deg,#071426 0%,#102746 62%,#17385c 100%)}.reference-benefits-heading{text-align:center}.reference-benefits-heading p{color:#d4a17a;font-size:10px;font-weight:800;text-transform:uppercase}.reference-benefits-heading h2{max-width:760px;margin-inline:auto;color:#fff}.reference-benefit-mosaic{position:relative;display:grid;margin-top:28px;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:10px}.reference-benefit-mosaic article{padding:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045)}.reference-benefit-mosaic article:nth-child(1){grid-column:1/span 2}.reference-benefit-mosaic article:nth-child(2){grid-column:3/span 2}.reference-benefit-mosaic article:nth-child(3){grid-column:5/span 2}.reference-benefit-mosaic article:nth-child(4){grid-column:2/span 2}.reference-benefit-mosaic article:nth-child(5){grid-column:4/span 2}.reference-benefit-mosaic article>span{color:#d4a17a;font-size:8px;font-weight:800}.reference-benefit-mosaic h3{margin-top:42px;color:#fff;font-size:16px}.reference-benefit-mosaic p{max-width:260px;color:#b4c5d7;font-size:10px}.reference-benefit-mark{position:absolute;left:50%;bottom:-68px;width:138px;height:138px;border:1px solid rgba(169,201,238,.22);transform:translateX(-50%) rotate(45deg)}.reference-benefit-mark span{position:absolute;inset:28px;border:1px solid rgba(169,201,238,.18)}.reference-benefit-mark span:nth-child(2){inset:48px}.reference-benefit-mark span:nth-child(3){inset:68px}.reference-benefit-mark b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);color:#fff;font-size:10px}
+
+  .reference-technology{min-height:520px;background:#fff}.reference-technology-heading{text-align:center;padding-top:54px}.reference-technology-heading p{color:#c06b32;font-size:10px;font-weight:800;text-transform:uppercase}.reference-technology-heading h2{max-width:760px;margin-inline:auto}.reference-technology-map{position:relative;min-height:330px}.reference-technology-orbit{position:absolute;left:50%;top:50%;border:1px solid #d2dde5;border-radius:50%;transform:translate(-50%,-50%)}.orbit-outer{width:280px;height:280px}.orbit-inner{width:190px;height:190px;border-color:#bfcfda}.reference-technology-core{position:absolute;left:50%;top:50%;display:grid;width:118px;height:118px;border:1px solid #cbd8e2;border-radius:50%;place-items:center;background:#fff;box-shadow:0 20px 60px rgba(27,49,67,.12);transform:translate(-50%,-50%)}.reference-technology-core img{margin-bottom:-22px}.reference-technology-core strong{font-size:10px}.reference-tech-node{position:absolute;min-width:92px;padding:9px 10px;border:1px solid #d2dde5;border-radius:3px;color:#40536c;background:#fff;box-shadow:0 10px 30px rgba(27,49,67,.06);font-size:9px;font-weight:800;text-align:center}.reference-tech-node-1{left:4%;top:22%}.reference-tech-node-2{left:50%;top:4%;transform:translateX(-50%)}.reference-tech-node-3{right:4%;top:22%}.reference-tech-node-4{left:4%;bottom:18%}.reference-tech-node-5{left:50%;bottom:3%;transform:translateX(-50%)}.reference-tech-node-6{right:4%;bottom:18%}
+
+  .reference-teams{min-height:520px;color:#fff;background:#071426}.reference-teams>.page-width{padding-block:72px}.reference-teams-heading p{color:#d4a17a;font-size:10px;font-weight:800;text-transform:uppercase}.reference-teams-heading h2{color:#fff}.reference-team-grid{display:grid;margin-top:38px;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.12)}.reference-team-grid article{min-height:118px;padding:18px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}.reference-team-grid article:nth-child(4n+1){border-left:1px solid rgba(255,255,255,.12)}.reference-team-grid span{color:#91a5bc;font-size:8px;font-weight:800}.reference-team-grid h3{margin-top:34px;color:#fff;font-size:14px}
+
+  .reference-philosophy{background:linear-gradient(rgba(143,176,224,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,224,.025) 1px,transparent 1px),#fff;background-size:34px 34px}.reference-philosophy-inner{min-height:430px;display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:70px}.reference-philosophy-inner>div:first-child>p{color:#c06b32;font-size:10px;font-weight:800;text-transform:uppercase}.reference-philosophy-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d2dbe0}.reference-philosophy-grid article{min-height:250px;padding:20px;border-right:1px solid #d2dbe0;border-bottom:1px solid #d2dbe0}.reference-philosophy-grid article:first-child{border-left:1px solid #d2dbe0}.reference-philosophy-grid span{color:#c06b32;font-size:9px;font-weight:800}.reference-philosophy-grid h3{margin-top:70px;font-size:16px}.reference-philosophy-grid p{color:#667581;font-size:12px}
+
+  .reference-final{position:relative;min-height:260px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#10223b,#071426)}.reference-final-visual{position:absolute;left:0;bottom:-20px;width:38%;height:220px;opacity:.55}.reference-final-laptop{position:absolute;left:50px;bottom:25px;width:280px;height:140px;border:12px solid #dfe8f1;border-bottom-width:24px;transform:skewY(-8deg)}.reference-final-phone{position:absolute;right:20px;bottom:20px;width:80px;height:150px;border:1px solid #dfe8f1;background:#10223b}.reference-final-inner{position:relative;z-index:1;min-height:260px;display:grid;margin-left:38%;grid-template-columns:1fr auto;align-items:center;gap:40px}.reference-final-inner>div:first-child>p{color:#d4a17a;font-size:10px;font-weight:800;text-transform:uppercase}.reference-final-inner h2{max-width:620px;color:#fff}.reference-final-actions{display:grid;justify-items:center;gap:14px}.reference-final-actions .reference-text-link{color:#dce7f4}
+
+  @media(max-width:980px){.reference-hero-inner{grid-template-columns:1fr;padding-block:54px}.reference-hero{min-height:0}.reference-what-stage{grid-template-columns:1fr}.reference-capability-menu{grid-template-columns:repeat(2,1fr)}.reference-feature-copy{min-height:0}.reference-feature-copy h3{margin-top:24px}.reference-benefit-mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.reference-benefit-mosaic article:nth-child(n){grid-column:auto}.reference-benefit-mark{display:none}.reference-teams{min-height:0}.reference-team-grid{grid-template-columns:repeat(2,1fr)}.reference-philosophy-inner{grid-template-columns:1fr;padding-block:54px}.reference-final-inner{margin-left:0;grid-template-columns:1fr}.reference-final-visual{opacity:.18}}
+  @media(max-width:620px){.reference-hero-inner{gap:30px}.reference-hero-actions{align-items:flex-start;flex-direction:column}.reference-workspace-body{grid-template-columns:36px 1fr}.reference-kanban{grid-template-columns:1fr}.reference-kanban section:nth-child(n+2){display:none}.reference-what{padding-block:54px}.reference-capability-menu{grid-template-columns:1fr}.reference-isometric{min-height:330px}.isometric-platform{width:420px;transform:translate(-50%,-50%) scale(.72) skewY(-8deg) rotate(8deg)}.reference-feature-copy{min-height:0}.reference-benefits{min-height:0}.reference-benefit-mosaic{grid-template-columns:1fr}.reference-benefit-mosaic article{min-height:150px}.reference-technology{min-height:500px}.reference-technology-map{min-height:330px}.orbit-outer{width:220px;height:220px}.orbit-inner{width:140px;height:140px}.reference-tech-node{min-width:74px;font-size:8px}.reference-team-grid{grid-template-columns:1fr}.reference-team-grid article:nth-child(4n+1){border-left:1px solid rgba(255,255,255,.12)}.reference-philosophy-grid{grid-template-columns:1fr}.reference-philosophy-grid article{min-height:180px}.reference-philosophy-grid article:first-child{border-left:1px solid #d2dbe0}.reference-final-inner{grid-template-columns:1fr;padding-block:44px}.reference-final-actions{justify-items:start}}
+</style>

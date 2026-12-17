@@ -1,0 +1,9 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+import { buildVelldotSignupUrl } from '../../../../data/velldot';
+const trialUrl = buildVelldotSignupUrl('signatures');
+---
+<VelldotProductLayout productSlug="signatures" title="Velldot Signatures Trial and Demo" description="Request a Velldot Signatures trial or product demonstration." breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'Signatures', href: '/velldot/signatures/' }, { label: 'Trial & Demo' }]}>
+  <section class="signatures-trial-page"><div class="page-width signatures-trial-inner"><div><p class="eyebrow">Trial and demo</p><h1>Evaluate the right digital identity workflow.</h1><p>Trial or demonstration availability, mailbox scope and deployment requirements are confirmed with Overdott.</p></div><aside><ol><li><b>01</b><span>Share the email environment and use case.</span></li><li><b>02</b><span>Select a guided demonstration or approved trial path.</span></li><li><b>03</b><span>Agree setup, access and next steps.</span></li></ol><a class="button" href={trialUrl}>Request Demo or Trial</a></aside></div></section>
+</VelldotProductLayout>
+<style>.signatures-trial-page{min-height:590px;display:grid;align-items:center;background:#f4f7f8}.signatures-trial-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}.signatures-trial-inner aside{padding:32px;border:1px solid #d7dfe2;background:#fff}.signatures-trial-inner ol{display:grid;gap:12px;padding:0;list-style:none}.signatures-trial-inner li{display:grid;grid-template-columns:40px 1fr;padding:12px 0;border-bottom:1px solid #edf0f1}.signatures-trial-inner li b{color:#176b87}@media(max-width:760px){.signatures-trial-inner{grid-template-columns:1fr;padding-block:54px;gap:28px}}</style>

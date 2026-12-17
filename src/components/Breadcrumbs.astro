@@ -1,0 +1,72 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const allItems: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <div class="page-width">
+    <ol>
+      {allItems.map((item, index) => (
+        <li>
+          {item.href && index !== allItems.length - 1 ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span aria-current={index === allItems.length - 1 ? 'page' : undefined}>{item.label}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .breadcrumbs {
+    border-bottom: 1px solid rgba(158, 197, 255, 0.12);
+    background: #08162a;
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    min-height: 42px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #9fb3ca;
+    font-size: 11px;
+    line-height: 1.4;
+    list-style: none;
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .breadcrumbs li:not(:last-child)::after {
+    color: #94a3b8;
+    content: '/';
+  }
+
+  .breadcrumbs a:hover {
+    color: #dceaff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .breadcrumbs [aria-current='page'] {
+    color: #eef4fc;
+    font-weight: 700;
+  }
+</style>

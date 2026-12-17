@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contactEmail, whatsappDisplay, whatsappNumber } from '../../config';
+---
+
+<BaseLayout
+  title="Enquiry Not Sent | Overdott Technologies"
+  description="Your Overdott website enquiry could not be sent. Return to the form or use a direct contact option."
+  noindex={true}
+>
+  <section class="section page-width success-page" id="enquiry-error">
+    <p class="eyebrow">Enquiry not sent</p>
+    <h1>We couldn’t send your enquiry.</h1>
+    <p>Your message has not been submitted. Please return to the form and try again, email us directly or contact us on WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="button" id="error-return" href="/contact/#enquiry">
+        Return to the enquiry form <span aria-hidden="true">→</span>
+      </a>
+      <a class="button button-outline-dark" href={`mailto:${contactEmail}`}>Email Overdott</a>
+    </div>
+    <p class="error-contact">WhatsApp: <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">{whatsappDisplay}</a></p>
+  </section>
+</BaseLayout>
+
+<script>
+  const returnLink = document.querySelector<HTMLAnchorElement>('#error-return');
+  const params = new URLSearchParams(window.location.search);
+  params.delete('status');
+
+  if (returnLink && params.toString()) {
+    returnLink.href = `/contact/?${params.toString()}#enquiry`;
+  }
+</script>
+
+<style>
+  .success-page {
+    max-width: 820px;
+    min-height: 58vh;
+    padding-top: 110px;
+  }
+
+  .success-page h1 {
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+
+  .success-page > p:not(.eyebrow) {
+    max-width: 650px;
+    font-size: 17px;
+  }
+
+  .success-page .hero-actions {
+    margin-top: 30px;
+  }
+
+  .error-contact {
+    margin-top: 24px;
+    font-size: 14px;
+  }
+</style>

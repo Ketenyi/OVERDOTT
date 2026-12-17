@@ -1,0 +1,16 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+import { buildEnquiryUrl } from '../../../../data/enquiries';
+const supportUrl = buildEnquiryUrl({ interest: 'velldot-contact', source: 'velldot-erp-support', summary: 'Velldot ERP support request.' });
+---
+
+<VelldotProductLayout
+  productSlug="erp"
+  title="Velldot ERP Support"
+  description="Contact Overdott about Velldot ERP onboarding, support and technical questions."
+  breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'ERP', href: '/velldot/erp/' }, { label: 'Support' }]}
+>
+  <section class="erp-support-page"><div class="page-width erp-support-inner"><div><p class="eyebrow">Support</p><h1>Get help with deployment and use.</h1><p>Share the organization, module, deployment and issue context so the Overdott team can route the request correctly.</p></div><a class="button" href={supportUrl}>Contact ERP Support</a></div></section>
+</VelldotProductLayout>
+
+<style>.erp-support-page{min-height:520px;display:grid;align-items:center}.erp-support-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}@media(max-width:760px){.erp-support-page{padding-block:54px}.erp-support-inner{grid-template-columns:1fr}}</style>

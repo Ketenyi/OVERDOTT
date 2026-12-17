@@ -1,8 +1,283 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { insights } from '../../data/insights';
+import { servicePillars } from '../../data/services';
+import { whatsappNumber } from '../../config';
+
+const articles = (await getCollection('articles')).sort((a, b) => {
+  const updatedDifference = (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0);
+  return updatedDifference || a.id.localeCompare(b.id);
+});
+const featuredArticle = articles[0];
+const remainingArticles = articles.slice(1);
+const categories = Array.from(new Set(articles.map((article) => article.data.category))).sort();
+const pillarLabels: Record<string, string> = {
+  ...Object.fromEntries(servicePillars.map((pillar) => [pillar.id, pillar.title])),
+  'business-technology': 'Business technology',
+  velldot: 'Velldot ERP',
+};
+const pillars = Array.from(new Set(articles.map((article) => article.data.pillar)))
+  .sort((a, b) => pillarLabels[a].localeCompare(pillarLabels[b]));
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 ---
-<BaseLayout title="Technology Insights for Business | Overdott Technologies" description="Practical articles on IT infrastructure, cybersecurity, cloud, business software and websites for organizations in Kenya.">
-  <section class="page-hero"><div class="page-width page-hero-inner"><p class="eyebrow">Insights</p><h1>Useful context for technology decisions.</h1><p>Plain-language perspectives on infrastructure, security, IT management, software and digital services.</p></div></section>
-  <section class="section section-tint"><div class="page-width"><div class="card-grid">{insights.map((article)=><article class="insight-card"><span class="insight-meta">{article.category} · {article.readTime}</span><h3>{article.title}</h3><p>{article.description}</p><a class="text-link" href={`/insights/${article.slug}/`}>Read article <span aria-hidden="true">→</span></a></article>)}</div></div></section>
+
+<BaseLayout
+  title="Technology Insights for Business | Overdott Technologies"
+  description="Practical articles on IT infrastructure, cybersecurity, cloud, business software and websites for organizations in Kenya."
+  breadcrumbs={[{ label: 'Insights' }]}
+>
+  <section class="page-hero page-hero-split page-hero-simple insights-hero">
+    <div class="page-width page-hero-inner">
+      <div class="page-hero-copy">
+        <p class="eyebrow">Insights</p>
+        <h1>Clear thinking for technology decisions.</h1>
+        <p>Practical context on infrastructure, security, software and digital services, written for organizations navigating their next step.</p>
+        <div class="hero-actions">
+          <a class="button" href="/services/">Explore services <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="/solutions/">Browse use cases <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="article-library" aria-labelledby="article-library-title">
+    <div class="page-width">
+      <div class="section-heading">
+        <p class="eyebrow">From the insights desk</p>
+        <h2 id="article-library-title">Read by the decision in front of you.</h2>
+        <p>Explore the full collection or narrow it by category and service pillar.</p>
+      </div>
+
+      <form class="insight-filters" data-insight-filters aria-label="Filter insights">
+        <div class="insight-filter">
+          <label for="insight-category">Category</label>
+          <select id="insight-category" name="category" aria-controls="insights-grid">
+            <option value="">All categories</option>
+            {categories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </div>
+        <div class="insight-filter">
+          <label for="insight-pillar">Service pillar</label>
+          <select id="insight-pillar" name="pillar" aria-controls="insights-grid">
+            <option value="">All service pillars</option>
+            {pillars.map((pillar) => <option value={pillar}>{pillarLabels[pillar]}</option>)}
+          </select>
+        </div>
+        <div class="insight-filter-actions">
+          <button class="button button-outline-dark" type="reset" data-insight-reset>Reset filters</button>
+        </div>
+      </form>
+
+      <p class="insight-results" id="insight-results" role="status" aria-live="polite" aria-atomic="true">
+        Showing all {articles.length} articles.
+      </p>
+
+      <div class="card-grid" id="insights-grid">
+        {featuredArticle && (
+          <article
+            class="insight-card insight-card-featured"
+            data-insight-card
+            data-category={featuredArticle.data.category}
+            data-pillar={featuredArticle.data.pillar}
+          >
+            <span class="insight-meta">Featured · {featuredArticle.data.category} · {featuredArticle.data.readTime}</span>
+            <h3>{featuredArticle.data.title}</h3>
+            <p>{featuredArticle.data.description}</p>
+            <a class="text-link" href={`/insights/${featuredArticle.id}/`} aria-label={`Read article: ${featuredArticle.data.title}`}>
+              Read article <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        )}
+        {remainingArticles.map((article) => (
+          <article
+            class="insight-card"
+            data-insight-card
+            data-category={article.data.category}
+            data-pillar={article.data.pillar}
+          >
+            <span class="insight-meta">{article.data.category} · {article.data.readTime}</span>
+            <h3>{article.data.title}</h3>
+            <p>{article.data.description}</p>
+            <a class="text-link" href={`/insights/${article.id}/`} aria-label={`Read article: ${article.data.title}`}>
+              Read article <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <p class="insight-empty" id="insights-empty" hidden>
+        No articles match both filters. Reset the filters to browse the full collection.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="insights-context-title">
+    <div class="page-width">
+      <div class="section-heading">
+        <p class="eyebrow">Connect the reading to the work</p>
+        <h2 id="insights-context-title">Explore related services and use cases.</h2>
+        <p>Use these starting points to connect an article to the service area or business scenario you want to understand.</p>
+      </div>
+      <div class="directory-grid">
+        {servicePillars.map((pillar) => {
+          const useCaseSlug = pillar.useCaseSlugs[0];
+          return (
+            <article class="directory-item">
+              <p class="eyebrow">{pillar.shortTitle}</p>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.summary}</p>
+              <div class="related-links">
+                <a href={pillar.href}>Explore service <span aria-hidden="true">→</span></a>
+                {useCaseSlug && <a href={`/solutions/${useCaseSlug}/`}>View {pillar.shortTitle} use case <span aria-hidden="true">→</span></a>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div class="insight-context-links">
+        <a class="text-link" href="/services/cloud-it-management/">Cloud and IT management <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/velldot/">Explore Velldot ERP <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/solutions/">Browse all use cases <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="page-width cta-inner">
+      <div>
+        <p class="eyebrow">Start a conversation</p>
+        <h2>Have a technology question for your organization?</h2>
+        <p>Share a little context and we’ll help identify a practical next step.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="/contact/">
+          Contact Overdott <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const filterForm = document.querySelector<HTMLFormElement>('[data-insight-filters]');
+      const categoryFilter = document.querySelector<HTMLSelectElement>('#insight-category');
+      const pillarFilter = document.querySelector<HTMLSelectElement>('#insight-pillar');
+      const status = document.querySelector<HTMLElement>('#insight-results');
+      const emptyState = document.querySelector<HTMLElement>('#insights-empty');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-insight-card]'));
+
+      if (!filterForm || !categoryFilter || !pillarFilter || !status || !emptyState) return;
+
+      const applyFilters = () => {
+        let visibleCount = 0;
+        const isFiltered = Boolean(categoryFilter.value || pillarFilter.value);
+
+        cards.forEach((card) => {
+          const matchesCategory = !categoryFilter.value || card.dataset.category === categoryFilter.value;
+          const matchesPillar = !pillarFilter.value || card.dataset.pillar === pillarFilter.value;
+          const isVisible = matchesCategory && matchesPillar;
+          card.hidden = !isVisible;
+          if (isVisible) visibleCount += 1;
+        });
+
+        const articleLabel = cards.length === 1 ? 'article' : 'articles';
+        status.textContent = isFiltered
+          ? `Showing ${visibleCount} of ${cards.length} ${articleLabel}.`
+          : `Showing all ${cards.length} ${articleLabel}.`;
+        emptyState.hidden = visibleCount !== 0;
+      };
+
+      categoryFilter.addEventListener('change', applyFilters);
+      pillarFilter.addEventListener('change', applyFilters);
+      filterForm.addEventListener('submit', (event) => event.preventDefault());
+      filterForm.addEventListener('reset', (event) => {
+        event.preventDefault();
+        categoryFilter.value = '';
+        pillarFilter.value = '';
+        applyFilters();
+      });
+      applyFilters();
+    })();
+  </script>
 </BaseLayout>
+
+<style>
+  .insight-filters {
+    display: flex;
+    margin: 26px 0 18px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: var(--mist-blue);
+  }
+
+  .insight-filter {
+    display: grid;
+    min-width: 220px;
+    flex: 1 1 220px;
+    gap: 7px;
+  }
+
+  .insight-filter label {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .insight-filter select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 38px 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    color: var(--ink);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .insight-filter-actions {
+    display: flex;
+  }
+
+  .insight-results,
+  .insight-empty {
+    margin: 0 0 18px;
+    color: var(--body);
+    font-size: 13px;
+  }
+
+  .insight-card[hidden],
+  .insight-empty[hidden] {
+    display: none;
+  }
+
+  .insight-context-links {
+    display: flex;
+    margin-top: 26px;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  @media (max-width: 600px) {
+    .insight-filters {
+      align-items: stretch;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .insight-filter {
+      min-width: 0;
+    }
+
+    .insight-filter-actions,
+    .insight-filter-actions .button {
+      width: 100%;
+    }
+  }
+</style>

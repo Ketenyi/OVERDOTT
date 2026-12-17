@@ -1,0 +1,42 @@
+---
+interface Props {
+  variant: 'hero' | 'software' | 'automation' | 'cybersecurity' | 'itsm' | 'web' | 'erp';
+  label?: string;
+  decorative?: boolean;
+  priority?: boolean;
+  class?: string;
+}
+
+const { variant, label, decorative = false, priority = variant === 'hero', class: className = '' } = Astro.props;
+
+const labels = {
+  hero: 'A dimensional Overdott technology ecosystem connecting software, automation, cybersecurity and IT support.',
+  software: 'A dimensional illustration of modular software and web application components.',
+  automation: 'A dimensional illustration of a connected business workflow.',
+  cybersecurity: 'A dimensional illustration of layered cybersecurity protection.',
+  itsm: 'A dimensional illustration of connected IT service management.',
+  web: 'A dimensional illustration of a professional website and digital experience.',
+  erp: 'A dimensional illustration of connected modular business software.',
+};
+---
+
+<img
+  class={`tech-artwork tech-artwork-${variant} ${className}`}
+  src={`/images/tech/${variant}-v2.svg`}
+  alt={decorative ? '' : label || labels[variant]}
+  aria-hidden={decorative ? 'true' : undefined}
+  width="720"
+  height="600"
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding="async"
+/>
+
+<style>
+  .tech-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+</style>

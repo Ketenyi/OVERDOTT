@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import ServicePillarPage from '../../../components/ServicePillarPage.astro';
+import { findPillar } from '../../../data/services';
+
+const pillar = findPillar('itsm')!;
+const useCases = (await getCollection('useCases'))
+  .filter((entry) => entry.data.pillar === pillar.id)
+  .sort((first, second) => first.data.title.localeCompare(second.data.title));
+---
+
+<ServicePillarPage pillar={pillar} useCases={useCases} />

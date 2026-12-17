@@ -1,0 +1,412 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PillarVisual from './PillarVisual.astro';
+import SoftwarePlanner from './SoftwarePlanner.astro';
+import AutomationEstimator from './AutomationEstimator.astro';
+import MaturityAssessment from './MaturityAssessment.astro';
+import { servicePillars, type ServicePillar } from '../data/services';
+import { findProblem } from '../data/journeys';
+import { buildEnquiryUrl, typeForInterest } from '../data/enquiries';
+import { companyName, siteUrl, whatsappNumber } from '../config';
+
+interface Props {
+  pillar: ServicePillar;
+  useCases: CollectionEntry<'useCases'>[];
+}
+
+const { pillar, useCases } = Astro.props;
+const pageUrl = new URL(pillar.href, siteUrl).toString();
+const enquiryUrl = buildEnquiryUrl({
+  interest: pillar.interest,
+  pillar: pillar.id,
+  source: 'service-pillar',
+  enquiryType: typeForInterest(pillar.interest),
+});
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+const pillarProblems = pillar.problemIds
+  .map(findProblem)
+  .filter((problem) => problem !== undefined);
+const relatedPillars = servicePillars.filter((item) => item.id !== pillar.id);
+const structuredData: Record<string, unknown> = {
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: pillar.title,
+  serviceType: pillar.title,
+  description: pillar.description,
+  url: pageUrl,
+  provider: {
+    '@type': 'Organization',
+    name: companyName,
+    url: siteUrl,
+  },
+  areaServed: { '@type': 'Country', name: 'Kenya' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: `${pillar.title} engagement areas`,
+    itemListElement: pillar.startingPoints.map((item) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: item },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={`${pillar.title} | Overdott Technologies`}
+  description={pillar.summary}
+  breadcrumbs={[
+    { label: 'Services', href: '/services/' },
+    { label: pillar.title },
+  ]}
+  structuredData={structuredData}
+>
+  <section class="page-hero page-hero-split pillar-page-hero">
+    <div class="page-width page-hero-inner">
+      <div class="page-hero-copy">
+        <p class="eyebrow">Service {pillar.number} · Kenya</p>
+        <h1>{pillar.title}</h1>
+        <p>{pillar.description}</p>
+        <div class="hero-actions">
+          <a class="button" href={enquiryUrl}>{pillar.cta} <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#business-problems">Start with your challenge <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <aside class="page-hero-aside pillar-hero-aside" aria-label={`${pillar.title} overview`}>
+        <PillarVisual type={pillar.visual} title={pillar.shortTitle} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section page-width" id="business-problems">
+    <div class="section-topline">
+      <div class="section-heading">
+        <p class="eyebrow">Start with the business problem</p>
+        <h2>What needs to work better?</h2>
+        <p>Choose the situation closest to yours. Each scenario explains the challenge, a possible approach and a practical next step.</p>
+      </div>
+      <a class="text-link" href="/solutions/">Browse all scenarios <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="pillar-problem-grid">
+      {pillarProblems.map((problem, index) => (
+        <article class="pillar-problem-card">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <h3>{problem.shortLabel}</h3>
+          <p>{problem.label}</p>
+          <a class="text-link" href={`/solutions/${problem.useCaseSlug}/`}>{problem.cta} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="page-width">
+      <div class="section-heading">
+        <p class="eyebrow">Capabilities</p>
+        <h2>{pillar.title}, scoped around your requirements.</h2>
+        <p>We start with the outcome, existing environment and constraints. Specific technologies, deliverables and responsibilities are agreed before implementation.</p>
+      </div>
+      <div class="service-offering-grid pillar-offering-grid">
+        {pillar.services.map((service, index) => (
+          <article class="service-offering">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </article>
+        ))}
+      </div>
+      <div class="service-outcomes">
+        <div>
+          <p class="eyebrow">Business outcomes</p>
+          <h3>What this can support</h3>
+        </div>
+        <ul class="check-list">
+          {pillar.outcomes.map((outcome) => <li>{outcome}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {useCases.length > 0 && (
+    <section class="section page-width">
+      <div class="section-topline">
+        <div class="section-heading">
+          <p class="eyebrow">Illustrative use cases</p>
+          <h2>See how the work could change.</h2>
+          <p>These scenarios are starting points, not client case studies or fixed packages. The final workflow depends on your process, systems and controls.</p>
+        </div>
+        <a class="text-link" href={`/solutions/?pillar=${pillar.id}#scenario-library`}>View all {pillar.shortTitle} scenarios <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pillar-use-case-grid">
+        {useCases.map((useCase) => (
+          <article class="pillar-use-case-card">
+            <p class="pillar-card-label">Problem-led scenario</p>
+            <h3><a href={`/solutions/${useCase.id}/`}>{useCase.data.title}</a></h3>
+            <p>{useCase.data.description}</p>
+            <a class="text-link" href={`/solutions/${useCase.id}/`}>Compare the workflow <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {pillar.tool && (
+    <section class="section section-tint">
+      <div class="page-width">
+        {pillar.id === 'software' && <SoftwarePlanner />}
+        {pillar.id === 'automation' && <AutomationEstimator />}
+        {pillar.id === 'cybersecurity' && <MaturityAssessment mode="security" />}
+        {pillar.id === 'itsm' && <MaturityAssessment mode="itsm" />}
+      </div>
+    </section>
+  )}
+
+  <section class="section page-width" id="starting-points">
+    <div class="section-heading">
+      <p class="eyebrow">{pillar.startingPointsLabel}</p>
+      <h2>A focused place to begin.</h2>
+      <p>You do not need a fully defined specification. Share the current situation, desired outcome and constraints so the right scope can be discussed.</p>
+    </div>
+    <div class="pillar-starting-grid">
+      {pillar.startingPoints.map((item, index) => (
+        <article>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <h3>{item}</h3>
+          <a href={buildEnquiryUrl({
+            interest: pillar.interest,
+            pillar: pillar.id,
+            source: 'service-pillar',
+            summary: `${pillar.title}: ${item}`,
+            enquiryType: typeForInterest(pillar.interest),
+          })}>Discuss this starting point <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+    {pillar.technologies && (
+      <div class="technology-note">
+        <strong>Relevant technologies may include</strong>
+        <span>{pillar.technologies.join(' · ')}</span>
+        <small>These are delivery areas to assess, not a claim that a product is required, installed or licensed in your environment.</small>
+      </div>
+    )}
+  </section>
+
+  <section class="section section-dark">
+    <div class="page-width">
+      <div class="section-heading">
+        <p class="eyebrow">Connected capabilities</p>
+        <h2>Technology works better when the pieces fit together.</h2>
+        <p>Explore the other service areas that may support the same business requirement.</p>
+      </div>
+      <div class="pillar-related-grid">
+        {relatedPillars.map((related) => (
+          <a class="pillar-related-card" href={related.href}>
+            <span>Service {related.number}</span>
+            <strong>{related.title}</strong>
+            <p>{related.summary}</p>
+            <b>Explore {related.shortTitle} <span aria-hidden="true">→</span></b>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="page-width cta-inner">
+      <div>
+        <p class="eyebrow">Discuss your requirements</p>
+        <h2>Let’s identify a practical next step for {pillar.shortTitle}.</h2>
+        <p>Share the challenge, current setup and outcome you need. Scope and delivery arrangements are confirmed after discovery.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href={enquiryUrl}>{pillar.cta} <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp Overdott <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pillar-hero-aside .pillar-visual figcaption {
+    color: #9fb2c8;
+  }
+
+  .pillar-problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pillar-problem-card {
+    display: flex;
+    min-width: 0;
+    min-height: 250px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    flex-direction: column;
+    background: #fff;
+  }
+
+  .pillar-problem-card > span,
+  .pillar-card-label,
+  .pillar-starting-grid article > span {
+    display: block;
+    margin-bottom: 24px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pillar-problem-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+  }
+
+  .pillar-problem-card p {
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+
+  .pillar-problem-card .text-link {
+    margin-top: auto;
+    font-size: 12px;
+  }
+
+  .pillar-use-case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pillar-use-case-card {
+    display: flex;
+    min-width: 0;
+    padding: 27px;
+    border: 1px solid var(--line);
+    flex-direction: column;
+    background: var(--paper);
+  }
+
+  .pillar-use-case-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.35rem;
+  }
+
+  .pillar-use-case-card h3 a:hover {
+    color: var(--blue-dark);
+  }
+
+  .pillar-use-case-card p:not(.pillar-card-label) {
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+
+  .pillar-use-case-card .text-link {
+    margin-top: auto;
+  }
+
+  .pillar-starting-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+
+  .pillar-starting-grid article {
+    min-width: 0;
+    padding: 23px;
+    background: #fff;
+  }
+
+  .pillar-starting-grid article > span {
+    margin-bottom: 18px;
+  }
+
+  .pillar-starting-grid h3 {
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+  }
+
+  .pillar-starting-grid a {
+    color: var(--blue-dark);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .pillar-starting-grid a span {
+    margin-left: 6px;
+  }
+
+  .pillar-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pillar-related-card {
+    display: flex;
+    min-width: 0;
+    min-height: 245px;
+    padding: 25px;
+    border: 1px solid rgba(169, 201, 238, 0.2);
+    flex-direction: column;
+    background: #142842;
+  }
+
+  .pillar-related-card > span {
+    margin-bottom: 28px;
+    color: var(--blue-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pillar-related-card strong {
+    color: #fff;
+    font-family: var(--heading);
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .pillar-related-card p {
+    margin: 12px 0 22px;
+    color: #b7c6d9;
+    font-size: 12px;
+  }
+
+  .pillar-related-card b {
+    margin-top: auto;
+    color: #fff;
+    font-size: 11px;
+  }
+
+  @media (max-width: 900px) {
+    .pillar-problem-grid,
+    .pillar-starting-grid,
+    .pillar-related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .pillar-problem-grid,
+    .pillar-use-case-grid,
+    .pillar-starting-grid,
+    .pillar-related-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pillar-problem-card,
+    .pillar-use-case-card,
+    .pillar-starting-grid article,
+    .pillar-related-card {
+      min-height: 0;
+      padding: 22px;
+    }
+  }
+</style>

@@ -1,16 +1,1497 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { coreServices, digitalServices } from '../data/services';
-import { insights } from '../data/insights';
+import TechVisual from '../components/TechVisual.astro';
+import TechArtwork from '../components/TechArtwork.astro';
+import ProblemExplorer from '../components/ProblemExplorer.astro';
+import { servicePillars } from '../data/services';
+import { buildEnquiryUrl } from '../data/enquiries';
+
+const articles = (await getCollection('articles')).slice(0, 3);
+const websiteEnquiryUrl = buildEnquiryUrl({
+  interest: 'website-development',
+  pillar: 'software',
+  source: 'homepage',
+});
+const velldotEnquiryUrl = buildEnquiryUrl({
+  interest: 'velldot-early-access',
+  pillar: 'velldot',
+  source: 'homepage',
+});
+
+const steps = [
+  ['Understand', 'We start by understanding your business, your challenges and what you want to achieve.'],
+  ['Design', 'We identify the right approach and develop a solution aligned with your requirements.'],
+  ['Deliver', 'We implement, configure and test the solution with attention to functionality and usability.'],
+  ['Support', 'We help you maintain, improve and get continued value from your technology.'],
+];
+
+const principles = [
+  ['Practical Approach', 'We focus on understanding the business problem before recommending technology.'],
+  ['Connected Thinking', 'We consider how your applications, processes, people and infrastructure work together.'],
+  ['Solutions That Fit', 'We believe effective technology should fit the needs and scale of your business.'],
+  ['Long-Term Perspective', 'We aim to build lasting relationships by helping businesses continuously improve their technology.'],
+];
 ---
-<BaseLayout title="Overdott Technologies | Integrated IT & Digital Solutions in Kenya" description="Overdott helps businesses in Kenya source, integrate and manage IT infrastructure, cybersecurity, cloud services, business software and digital experiences.">
-  <section class="hero"><div class="hero-inner page-width"><div class="hero-copy"><p class="eyebrow">Technology solutions and systems integration · Kenya</p><h1>Technology that works together. <span>Security that works for you.</span></h1><p>Overdott Technologies Limited helps businesses source, integrate, secure and manage technology, from IT infrastructure and cybersecurity to cloud services, business software and digital experiences.</p><div class="hero-actions"><a class="button" href="/solutions/">Explore our solutions <span aria-hidden="true">→</span></a><a class="button button-outline" href="/contact/">Discuss your project <span aria-hidden="true">↗</span></a></div><div class="hero-proof">Technology sourcing · Integration · Digital development · Support</div></div></div></section>
-  <section class="section page-width"><div class="image-copy"><div><p class="eyebrow">A coordinated approach</p><h2>Technology decisions should solve business problems.</h2><p>When systems are bought, configured and managed in isolation, gaps can appear between them. We bring technology sourcing, implementation, integration and digital development into a coordinated conversation.</p><p>Start with the outcome you need. Together, we can clarify requirements, consider practical options and agree on a scope that fits your organization.</p><a class="text-link" href="/about/">Get to know Overdott <span aria-hidden="true">→</span></a></div><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85" alt="Printed circuit board with connected electronic components" loading="lazy" width="1200" height="900" /></div></section>
-  <section class="section section-tint"><div class="page-width"><div class="section-topline"><div class="section-heading"><p class="eyebrow">Technology solutions</p><h2>Build a stronger foundation for the work you do.</h2><p>Explore infrastructure, security and IT services scoped around your environment and priorities.</p></div><a class="text-link" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div><div class="card-grid">{coreServices.slice(0,3).map((service,index)=><article class="service-card"><span class="service-index">0{index+1} / SOLUTION</span><h3>{service.title}</h3><p>{service.summary}</p><a class="text-link" href={`/services/${service.slug}/`}>Explore this solution <span aria-hidden="true">→</span></a></article>)}</div></div></section>
-  <section class="section page-width"><div class="section-heading"><p class="eyebrow">Digital services</p><h2>Useful digital experiences, built with the bigger picture in mind.</h2><p>Websites, software and digital visibility can complement your technology environment and help customers engage with your business.</p></div><div class="card-grid">{digitalServices.map((service,index)=><article class="service-card"><span class="service-index">0{index+1} / DIGITAL</span><h3>{service.title}</h3><p>{service.summary}</p><a class="text-link" href={`/services/${service.slug}/`}>Explore this service <span aria-hidden="true">→</span></a></article>)}</div><p style="margin-top:22px"><a class="text-link" href="/digital-services/">See all digital services <span aria-hidden="true">→</span></a></p></section>
-  <section class="section section-dark"><div class="page-width image-copy"><div><p class="eyebrow">Why Overdott</p><h2>Good technology starts with a clear conversation.</h2><p>Recommendations should make sense for your organization, your existing systems and the people who depend on them.</p><ul class="check-list"><li>Business-focused recommendations and clear project scope</li><li>Integrated solutions rather than isolated products</li><li>Security-conscious implementation and handover</li><li>Practical, budget-aware options</li><li>Support according to the agreed engagement</li></ul><a class="button button-light" href="/contact/">Talk through your requirements <span aria-hidden="true">↗</span></a></div><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85" alt="Connected digital network representing integrated technology systems" loading="lazy" width="1200" height="900" /></div></section>
-  <section class="section section-tint"><div class="page-width"><div class="section-heading"><p class="eyebrow">How we work</p><h2>Clear steps. Shared understanding.</h2><p>Every engagement begins with a conversation and moves forward through an agreed scope.</p></div><div class="process-grid"><div class="process-step"><h3>Understand</h3><p>Discuss objectives, requirements and your existing environment.</p></div><div class="process-step"><h3>Design</h3><p>Explore suitable options and define a practical project scope.</p></div><div class="process-step"><h3>Implement</h3><p>Coordinate sourcing, configuration, integration and testing as agreed.</p></div><div class="process-step"><h3>Support and improve</h3><p>Consider ongoing support and optimization according to the engagement.</p></div></div></div></section>
-  <section class="section page-width"><div class="section-heading"><p class="eyebrow">Who we work with</p><h2>Technology support for organizations at different stages.</h2><p>Tell us what your team needs to achieve, whether you are modernizing systems or starting with a specific project.</p></div><ul class="audience-list"><li>Small and medium-sized businesses</li><li>Growing businesses</li><li>Corporate IT teams</li><li>Professional services</li><li>Institutions</li><li>Startups</li></ul></section>
-  <section class="section section-tint"><div class="page-width"><div class="section-topline"><div class="section-heading"><p class="eyebrow">From the insights desk</p><h2>Practical ideas for better technology decisions.</h2></div><a class="text-link" href="/insights/">All insights <span aria-hidden="true">→</span></a></div><div class="card-grid">{insights.slice(0,3).map(article=><article class="insight-card"><span class="insight-meta">{article.category} · {article.readTime}</span><h3>{article.title}</h3><p>{article.description}</p><a class="text-link" href={`/insights/${article.slug}/`}>Read article <span aria-hidden="true">→</span></a></article>)}</div></div></section>
-  <section class="cta-band"><div class="page-width cta-inner"><div><p class="eyebrow" style="color:#d5e6ff">Start a conversation</p><h2>Let's find the right technology solution for your business.</h2><p>Tell us what you need to achieve. We'll help you explore options, define scope and identify practical next steps.</p></div><div class="cta-actions"><a class="button button-light" href="/contact/">Request a consultation <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/contact/">Contact Overdott</a></div></div></section>
+
+<BaseLayout
+  title="Overdott Technologies | Digital Solutions, Software & IT Services"
+  description="Overdott Technologies helps businesses with website development, custom software, business automation and IT infrastructure solutions."
+>
+  <section class="hero">
+    <div class="hero-inner page-width">
+      <div class="hero-copy">
+        <p class="eyebrow">Software · Systems · Security</p>
+        <h1>Technology.<br /><span class="editorial-accent">Built for Business.</span></h1>
+        <p>We design and deliver digital solutions that help businesses simplify operations, improve productivity and grow with confidence.</p>
+        <div class="hero-actions">
+          <a class="button" href="/contact/">Let’s Discuss Your Project</a>
+          <a class="button button-outline" href="/services/">Explore Our Services</a>
+        </div>
+        <p class="hero-signoff"><span aria-hidden="true"></span>Practical thinking. Thoughtful delivery. Continued support.</p>
+      </div>
+      <TechVisual />
+    </div>
+
+    <div class="hero-capabilities page-width" role="group" aria-label="Our core capabilities">
+      {servicePillars.map((pillar) => (
+        <a class="hero-capability" href={pillar.href}>
+          <span class="hero-capability-number">{pillar.number}</span>
+          <span>
+            <strong>{pillar.shortTitle}</strong>
+            <small>{pillar.id === 'software' ? 'Websites & applications' : pillar.id === 'automation' ? 'Workflows & integrations' : pillar.id === 'cybersecurity' ? 'Risk & protection' : 'Support & visibility'}</small>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-compact page-width home-intro">
+    <div class="home-intro-copy">
+      <p class="eyebrow">Discover Overdott</p>
+      <h2>Better business starts with <span class="accent-text">better technology.</span></h2>
+      <p>Technology should make running a business easier, not more complicated. We help turn operational challenges into practical digital solutions, from a professional website to the systems and infrastructure behind it.</p>
+      <a class="text-link" href="/about/">Discover Overdott</a>
+    </div>
+    <aside class="home-intro-panel" aria-label="Our connected approach">
+      <p class="home-intro-label">One practical perspective</p>
+      <div><span>01</span><strong>Digital experience</strong><small>Websites, applications and integrations</small></div>
+      <div><span>02</span><strong>Business systems</strong><small>Workflows, data and automation</small></div>
+      <div><span>03</span><strong>Technology foundation</strong><small>Infrastructure, security and support</small></div>
+    </aside>
+  </section>
+
+  <section class="section section-dark capabilities-section" aria-labelledby="capabilities-title">
+    <div class="page-width">
+      <div class="section-topline">
+        <div class="section-heading">
+          <p class="eyebrow">What we do</p>
+          <h2 id="capabilities-title">Four capabilities. One connected view.</h2>
+          <p>Practical technology designed around the way your business works.</p>
+        </div>
+        <a class="text-link" href="/services/">Explore all services</a>
+      </div>
+
+      <div class="pillar-mosaic">
+        {servicePillars.map((pillar) => (
+          <a class={`pillar-tile pillar-${pillar.id}`} href={pillar.href}>
+            <div class="pillar-tile-head">
+              <span>Service {pillar.number}</span>
+              <span>{pillar.id === 'software' ? 'Create' : pillar.id === 'automation' ? 'Connect' : pillar.id === 'cybersecurity' ? 'Protect' : 'Support'}</span>
+            </div>
+            <div class="pillar-tile-body">
+              <div class="pillar-tile-copy">
+                <h3>{pillar.title}</h3>
+                <p>{pillar.summary}</p>
+                <span class="tile-link">Explore capability</span>
+              </div>
+
+              <div class="pillar-artwork">
+                <TechArtwork variant={pillar.id} decorative />
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="section-compact section-tint problem-band">
+    <div class="page-width">
+      <ProblemExplorer compact />
+    </div>
+  </div>
+
+  <section class="section section-dark web-showcase">
+    <div class="page-width web-showcase-grid">
+      <div class="web-showcase-copy">
+        <p class="eyebrow">Corporate web development</p>
+        <h2>Your website should work as hard as your team.</h2>
+        <p>Your website is often the first interaction customers have with your business. We design and develop professional digital platforms that communicate your offer, support enquiries and create useful experiences.</p>
+        <ul class="feature-ledger">
+          <li><span>01</span><p>Corporate websites, e-commerce and campaign pages</p></li>
+          <li><span>02</span><p>Custom web applications and system integrations</p></li>
+          <li><span>03</span><p>Responsive, accessible and maintainable by design</p></li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button" href={websiteEnquiryUrl}>Discuss a Website Project</a>
+          <a class="text-link web-text-link" href="/services/website-development/">Explore web development</a>
+        </div>
+      </div>
+
+      <figure class="web-poster">
+        <div class="web-product-stage" role="img" aria-label="An illustrative professional website shown as a dimensional digital product surface.">
+          <div class="web-stage-meta"><span>Digital experience / 01</span><span>Designed around your business</span></div>
+          <TechArtwork variant="web" decorative />
+          <div class="web-stage-footer"><span>Responsive</span><span>Accessible</span><span>Maintainable</span></div>
+        </div>
+        <figcaption>Illustrative art direction · not a client website</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-dark velldot-spotlight">
+    <div class="page-width product-spotlight">
+      <div class="product-spotlight-copy">
+        <p class="eyebrow">A product initiative by Overdott</p>
+        <h2>Introducing Velldot.<br /><span class="accent-text">Business software, simplified.</span></h2>
+        <p>Velldot is our software product initiative focused on developing practical business applications that help organizations manage operations, people and projects more effectively.</p>
+        <ul class="feature-ledger product-facts">
+          <li><span>01</span><p>Velldot ERP with verified business modules and capabilities</p></li>
+          <li><span>02</span><p>Velldot HR and Velldot Projects in development</p></li>
+          <li><span>03</span><p>Early-access, deployment and licensing discussions by enquiry</p></li>
+        </ul>
+        <p class="product-status-note">Product availability and deployment arrangements are confirmed by enquiry.</p>
+        <div class="hero-actions">
+          <a class="button" href="/velldot/">Explore Velldot</a>
+          <a class="button button-outline" href={velldotEnquiryUrl}>Register Interest</a>
+        </div>
+      </div>
+
+      <figure class="velldot-composition">
+        <div class="velldot-product-stage" role="img" aria-label="An illustrative Velldot product ecosystem connecting finance, projects and people modules.">
+          <div class="velldot-stage-meta">
+            <span><img src="/velldot-mark.svg" alt="" width="22" height="22" /> Velldot product initiative</span>
+            <span>Modular by design</span>
+          </div>
+          <TechArtwork variant="erp" decorative />
+          <div class="velldot-stage-footer"><span>Finance</span><i>·</i><span>Projects</span><i>·</i><span>People</span></div>
+        </div>
+        <figcaption>Illustrative product composition</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section process-section">
+    <div class="page-width">
+      <div class="section-topline">
+        <div class="section-heading">
+          <p class="eyebrow">Our approach</p>
+          <h2>Simple thinking. <span class="accent-text">Practical solutions.</span></h2>
+          <p>Good delivery starts with the right questions and a clear understanding of the outcome you need.</p>
+        </div>
+        <a class="text-link" href="/about/">How we work</a>
+      </div>
+      <div class="process-grid">
+        {steps.map(([title, description], index) => (
+          <article class="process-step">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-width why-section">
+    <div class="why-layout">
+      <div class="why-copy">
+        <p class="eyebrow">Why Overdott</p>
+        <h2>Technology with a <span class="accent-text">practical perspective.</span></h2>
+        <p>We care about how the solution fits your work, not just how it looks on a screen.</p>
+        <div class="why-signoff" aria-hidden="true"><span></span><span></span><span></span><b>Built around real work.</b></div>
+      </div>
+      <div class="why-ledger">
+        {principles.map(([title, description], index) => (
+          <article class="why-item">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{title}</h3><p>{description}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint insights-section">
+    <div class="page-width">
+      <div class="section-topline">
+        <div class="section-heading">
+          <p class="eyebrow">From the insights desk</p>
+          <h2>Useful context for better technology decisions.</h2>
+        </div>
+        <a class="text-link" href="/insights/">All insights</a>
+      </div>
+      <div class="insights-ledger">
+        {articles.map((article, index) => (
+          <a class="insight-row" href={`/insights/${article.id}/`}>
+            <span class="insight-number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="insight-meta">{article.data.category} · {article.data.readTime}</span>
+            <h3>{article.data.title}</h3>
+            <p>{article.data.description}</p>
+            <span class="insight-read">Read article</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band home-cta">
+    <div class="page-width cta-inner">
+      <div class="home-cta-copy">
+        <p class="eyebrow">Start a conversation</p>
+        <h2>Have a business challenge<br />we can <span class="accent-text">help solve?</span></h2>
+        <p>Let’s explore how the right technology can make your business work better.</p>
+      </div>
+      <div class="home-cta-side">
+        <div class="cta-glyph" aria-hidden="true"><span></span><span></span><i></i></div>
+        <a class="button button-light" href="/contact/">Start a Conversation</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero-signoff {
+    display: flex;
+    margin: 22px 0 0;
+    align-items: center;
+    gap: 9px;
+    color: #9fb0c5;
+    font-size: 11px;
+  }
+
+  .hero-signoff > span {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px rgba(220, 237, 122, 0.5);
+  }
+
+  .hero-capabilities {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 1px solid rgba(158, 197, 255, 0.16);
+    border-radius: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: rgba(18, 35, 63, 0.54);
+    box-shadow: 0 20px 44px rgba(2, 8, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+  }
+
+  .hero-capability {
+    display: grid;
+    min-width: 0;
+    min-height: 84px;
+    padding: 14px 20px;
+    border-right: 1px solid rgba(158, 197, 255, 0.13);
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    color: #eef4fc;
+    transition: background 180ms ease;
+  }
+
+  .hero-capability:last-child {
+    border-right: 0;
+  }
+
+  .hero-capability:hover {
+    background: rgba(92, 141, 255, 0.09);
+  }
+
+  .hero-capability-number {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid rgba(158, 197, 255, 0.24);
+    border-radius: 8px;
+    color: #cfe0ff;
+    background: rgba(92, 141, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  .hero-capability:nth-child(2) .hero-capability-number { border-color: rgba(220, 237, 122, 0.24); color: var(--lime); background: rgba(220, 237, 122, 0.08); }
+  .hero-capability:nth-child(3) .hero-capability-number { border-color: rgba(240, 123, 79, 0.3); color: #ffc4a9; background: rgba(240, 123, 79, 0.08); }
+  .hero-capability:nth-child(4) .hero-capability-number { border-color: rgba(139, 114, 232, 0.34); color: #d8cdff; background: rgba(139, 114, 232, 0.12); }
+
+  .hero-capability > span:last-child {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .hero-capability strong {
+    font-family: var(--heading);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .hero-capability small {
+    overflow: hidden;
+    color: #93a9c2;
+    font-size: 9px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    align-items: start;
+    gap: clamp(38px, 6vw, 76px);
+  }
+
+  .home-intro-copy h2 {
+    max-width: 690px;
+    margin-bottom: 15px;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+  }
+
+  .accent-text {
+    color: var(--cobalt);
+    font-family: var(--heading);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .section-dark .accent-text,
+  .home-cta .accent-text {
+    color: #bcd7ff;
+  }
+
+  .home-intro-copy > p:not(.eyebrow) {
+    max-width: 680px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .home-intro-panel {
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+
+  .home-intro-label {
+    margin-bottom: 7px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .home-intro-panel > div {
+    display: grid;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 2px 10px;
+  }
+
+  .home-intro-panel > div:last-child {
+    padding-bottom: 0;
+  }
+
+  .home-intro-panel > div > span {
+    padding-top: 2px;
+    grid-row: 1 / span 2;
+    color: var(--cobalt);
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  .home-intro-panel strong {
+    color: var(--ink);
+    font-family: var(--heading);
+    font-size: 13px;
+  }
+
+  .home-intro-panel small {
+    color: var(--body);
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .pillar-mosaic {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 16px;
+  }
+
+  .pillar-tile {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 22px;
+    border: 1px solid rgba(158, 197, 255, 0.16);
+    border-radius: 16px;
+    flex-direction: column;
+    color: #eef4fc;
+    background:
+      radial-gradient(circle at 96% 0%, rgba(92, 141, 255, 0.1), transparent 38%),
+      linear-gradient(145deg, rgba(18, 39, 68, 0.92), rgba(8, 23, 43, 0.96));
+    box-shadow: 0 18px 40px rgba(2, 8, 20, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .pillar-tile::after {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 22px;
+    left: 22px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(158, 197, 255, 0.36), transparent);
+    content: '';
+  }
+
+  .pillar-tile:hover {
+    border-color: rgba(92, 141, 255, 0.42);
+    box-shadow: 0 24px 50px rgba(2, 8, 20, 0.3), 0 0 30px rgba(36, 84, 214, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .pillar-tile:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .pillar-software {
+    min-height: 500px;
+    grid-row: span 2;
+    grid-column: span 7;
+    background:
+      radial-gradient(circle at 85% 18%, rgba(36, 84, 214, 0.2), transparent 40%),
+      linear-gradient(145deg, rgba(18, 39, 68, 0.96), rgba(8, 23, 43, 0.98));
+  }
+
+  .pillar-automation {
+    min-height: 242px;
+    grid-column: span 5;
+    background:
+      radial-gradient(circle at 92% 4%, rgba(220, 237, 122, 0.08), transparent 36%),
+      linear-gradient(145deg, rgba(18, 39, 68, 0.92), rgba(8, 23, 43, 0.96));
+  }
+
+  .pillar-cybersecurity {
+    min-height: 242px;
+    grid-column: span 5;
+    background:
+      radial-gradient(circle at 92% 4%, rgba(240, 123, 79, 0.1), transparent 36%),
+      linear-gradient(145deg, rgba(18, 39, 68, 0.92), rgba(8, 23, 43, 0.96));
+  }
+
+  .pillar-itsm {
+    min-height: 278px;
+    grid-column: span 12;
+    color: #fff;
+    border-color: rgba(139, 114, 232, 0.3);
+    background:
+      radial-gradient(circle at 78% 12%, rgba(139, 114, 232, 0.2), transparent 34%),
+      radial-gradient(circle at 96% 90%, rgba(36, 84, 214, 0.2), transparent 32%),
+      linear-gradient(125deg, #101f39, #0a1930);
+  }
+
+  .pillar-tile-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #8fa6c2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .pillar-tile-head > span:last-child {
+    padding: 4px 8px;
+    border: 1px solid rgba(158, 197, 255, 0.2);
+    border-radius: 999px;
+    color: #bcd7ff;
+    background: rgba(92, 141, 255, 0.05);
+  }
+
+  .pillar-itsm .pillar-tile-head {
+    color: #c6d4e8;
+  }
+
+  .pillar-tile-body {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    padding-top: 18px;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: center;
+    gap: 18px;
+  }
+
+  .pillar-software .pillar-tile-body {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 22px;
+  }
+
+  .pillar-itsm .pillar-tile-body {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+    gap: 40px;
+  }
+
+  .pillar-tile-copy {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  .pillar-tile h3 {
+    max-width: 390px;
+    margin-bottom: 11px;
+    color: inherit;
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+    line-height: 1.16;
+  }
+
+  .pillar-tile p {
+    max-width: 430px;
+    margin-bottom: 0;
+    color: inherit;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .pillar-itsm h3,
+  .pillar-itsm p {
+    max-width: 560px;
+  }
+
+  .pillar-itsm p {
+    color: #b8c8dc;
+  }
+
+  .tile-link {
+    display: inline-flex;
+    min-height: 32px;
+    padding: 7px 11px;
+    border: 1px solid rgba(158, 197, 255, 0.24);
+    border-radius: 6px;
+    margin-top: 18px;
+    align-items: center;
+    color: #cfe0ff;
+    background: rgba(92, 141, 255, 0.06);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .pillar-tile:hover .tile-link {
+    border-color: rgba(158, 197, 255, 0.46);
+    color: #fff;
+  }
+
+  .pillar-automation h3,
+  .pillar-cybersecurity h3 {
+    font-size: 1.28rem;
+  }
+
+  .pillar-automation p,
+  .pillar-cybersecurity p {
+    font-size: 11.5px;
+  }
+
+  .pillar-artwork {
+    min-width: 0;
+    overflow: hidden;
+    width: 100%;
+    border: 1px solid rgba(158, 197, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(5, 16, 32, 0.5);
+    box-shadow: 0 18px 34px rgba(2, 8, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    transform: scale(1.02);
+    transition: transform 300ms ease, border-color 220ms ease;
+  }
+
+  .pillar-tile:hover .pillar-artwork {
+    border-color: rgba(158, 197, 255, 0.26);
+  }
+
+  .pillar-tile:hover .pillar-artwork {
+    transform: scale(1.07) translateY(-2px);
+  }
+
+  .feature-ledger {
+    display: grid;
+    padding: 0;
+    margin: 20px 0 22px;
+    list-style: none;
+  }
+
+  .feature-ledger li {
+    display: grid;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: start;
+    gap: 9px;
+  }
+
+  .feature-ledger li:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .feature-ledger span {
+    padding-top: 2px;
+    color: var(--sky);
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  .feature-ledger p {
+    margin: 0;
+    color: #d4dce7;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .web-showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(470px, 1.18fr);
+    align-items: center;
+    gap: clamp(36px, 5vw, 68px);
+  }
+
+  .web-showcase-copy h2 {
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+  }
+
+  .web-showcase-copy > p:not(.eyebrow) {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .web-poster,
+  .velldot-composition {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .web-poster figcaption,
+  .velldot-composition figcaption {
+    margin-top: 8px;
+    color: #9fb0c5;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .web-product-stage {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 420px;
+    padding: 22px;
+    border: 1px solid rgba(158, 197, 255, 0.22);
+    border-radius: 16px;
+    flex-direction: column;
+    color: #fff;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(36, 84, 214, 0.34), transparent 38%),
+      radial-gradient(circle at 10% 88%, rgba(139, 114, 232, 0.16), transparent 34%),
+      linear-gradient(140deg, #10213c, #071426);
+    box-shadow: 0 26px 56px rgba(3, 12, 27, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .web-product-stage::before,
+  .velldot-product-stage::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127, 167, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127, 167, 255, 0.035) 1px, transparent 1px);
+    background-size: 38px 38px;
+    content: '';
+    pointer-events: none;
+  }
+
+  .web-stage-meta,
+  .web-stage-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .web-stage-meta {
+    color: #b9c9db;
+  }
+
+  .web-product-stage .tech-artwork {
+    width: 100%;
+    margin-block: auto;
+  }
+
+  .web-stage-footer {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #d8e5f6;
+  }
+
+  .web-stage-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .web-stage-footer span::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--lime);
+    content: '';
+  }
+
+  .product-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(440px, 1.08fr);
+    align-items: center;
+    gap: clamp(36px, 5vw, 64px);
+  }
+
+  .product-spotlight-copy h2 {
+    margin-bottom: 15px;
+    font-size: clamp(2rem, 3.3vw, 3rem);
+  }
+
+  .product-spotlight-copy > p:not(.eyebrow):not(.product-status-note) {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .product-facts li {
+    border-color: rgba(158, 197, 255, 0.14);
+  }
+
+  .product-facts li:last-child {
+    border-bottom-color: rgba(158, 197, 255, 0.14);
+  }
+
+  .product-facts span {
+    color: #9cc2ff;
+  }
+
+  .product-facts p {
+    color: #c2d1e3;
+  }
+
+  .product-status-note {
+    margin: -7px 0 18px;
+    color: #93a9c2;
+    font-size: 10px;
+  }
+
+  .velldot-product-stage {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 420px;
+    padding: 22px;
+    border: 1px solid rgba(139, 114, 232, 0.3);
+    border-radius: 16px;
+    flex-direction: column;
+    color: #fff;
+    background:
+      radial-gradient(circle at 76% 18%, rgba(139, 114, 232, 0.3), transparent 38%),
+      radial-gradient(circle at 12% 86%, rgba(36, 84, 214, 0.3), transparent 36%),
+      linear-gradient(140deg, #142440, #08162a);
+    box-shadow: 0 26px 56px rgba(2, 8, 20, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .velldot-stage-meta,
+  .velldot-stage-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .velldot-stage-meta {
+    color: #c6d4e8;
+  }
+
+  .velldot-stage-meta > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .velldot-stage-meta img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .velldot-product-stage .tech-artwork {
+    width: 100%;
+    margin-block: auto;
+  }
+
+  .velldot-stage-footer {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #d8e5f6;
+  }
+
+  .velldot-stage-footer i {
+    color: var(--orange);
+    font-style: normal;
+  }
+
+  .velldot-composition figcaption {
+    color: #93a9c2;
+  }
+
+  .process-section {
+    border-block: 1px solid #dce1e7;
+    background:
+      radial-gradient(circle at 94% 8%, rgba(169, 201, 238, 0.18), transparent 24%),
+      var(--paper);
+  }
+
+  .process-grid {
+    display: grid;
+    border-top: 1px solid #ccd5df;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-step {
+    min-width: 0;
+    padding: 18px 22px 0 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .process-step + .process-step {
+    padding-left: 22px;
+    border-left: 1px solid #ccd5df;
+  }
+
+  .process-step::before,
+  .process-step::after {
+    display: none;
+  }
+
+  .process-step > span {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--cobalt);
+    font-family: var(--heading);
+    font-size: 2.4rem;
+    line-height: 0.9;
+  }
+
+  .process-step h3 {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  .process-step p {
+    margin-bottom: 0;
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(40px, 6vw, 76px);
+  }
+
+  .why-copy h2 {
+    max-width: 490px;
+    margin-bottom: 15px;
+    font-size: clamp(2rem, 3.2vw, 2.9rem);
+  }
+
+  .why-copy > p:not(.eyebrow) {
+    max-width: 440px;
+    font-size: 14px;
+  }
+
+  .why-signoff {
+    position: relative;
+    display: flex;
+    margin-top: 25px;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .why-signoff::before {
+    position: absolute;
+    left: 4px;
+    width: 68px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cobalt), var(--orange), var(--lime));
+    content: '';
+  }
+
+  .why-signoff > span {
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--cobalt);
+    box-shadow: 0 0 0 1px rgba(36, 84, 214, 0.2);
+  }
+
+  .why-signoff > span:nth-child(2) { background: var(--orange); box-shadow: 0 0 0 1px rgba(240, 123, 79, 0.25); }
+  .why-signoff > span:nth-child(3) { background: var(--lime); box-shadow: 0 0 0 1px rgba(188, 205, 91, 0.3); }
+
+  .why-signoff b {
+    margin-left: 5px;
+    font-family: var(--heading);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .why-ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-item {
+    display: grid;
+    min-width: 0;
+    padding: 16px 18px 18px 0;
+    border-top: 1px solid var(--line);
+    grid-template-columns: 27px minmax(0, 1fr);
+    align-content: start;
+    gap: 9px;
+  }
+
+  .why-item:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  .why-item:nth-child(n+3) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .why-item > span {
+    padding-top: 3px;
+    color: var(--cobalt);
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  .why-item h3 {
+    margin-bottom: 7px;
+    font-size: 1rem;
+  }
+
+  .why-item p {
+    margin-bottom: 0;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .insights-ledger {
+    border-top: 1px solid #cfd3cd;
+  }
+
+  .insight-row {
+    display: grid;
+    min-width: 0;
+    padding: 17px 10px;
+    border-bottom: 1px solid #cfd3cd;
+    grid-template-columns: 38px 140px minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
+    align-items: center;
+    gap: 18px;
+    transition: background 180ms ease;
+  }
+
+  .insight-row:hover {
+    background: #fff;
+  }
+
+  .insight-number {
+    color: var(--cobalt);
+    font-family: var(--heading);
+    font-size: 24px;
+  }
+
+  .insight-meta {
+    color: #52657a;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .insight-row h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .insight-row p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .insight-read {
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+    color: var(--blue-dark);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .home-cta .cta-inner {
+    align-items: center;
+  }
+
+  .home-cta-copy h2 {
+    max-width: 760px;
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+  }
+
+  .home-cta-copy p:not(.eyebrow) {
+    max-width: 620px;
+    font-size: 13px;
+  }
+
+  .home-cta-side {
+    display: grid;
+    min-width: 220px;
+    justify-items: end;
+    gap: 18px;
+  }
+
+  .cta-glyph {
+    position: relative;
+    width: 132px;
+    height: 72px;
+  }
+
+  .cta-glyph::before,
+  .cta-glyph::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 108px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    content: '';
+    transform: translate(-50%, -50%) rotate(-16deg);
+  }
+
+  .cta-glyph::after {
+    width: 72px;
+    height: 64px;
+    transform: translate(-50%, -50%) rotate(42deg);
+  }
+
+  .cta-glyph > span {
+    position: absolute;
+    z-index: 2;
+    top: 27px;
+    left: 13px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 16px rgba(220, 237, 122, 0.5);
+  }
+
+  .cta-glyph > span:nth-child(2) {
+    top: 15px;
+    left: 105px;
+    background: var(--orange);
+    box-shadow: 0 0 16px rgba(240, 123, 79, 0.5);
+  }
+
+  .cta-glyph i {
+    position: absolute;
+    z-index: 2;
+    top: 30px;
+    left: 59px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    background: var(--cobalt);
+    box-shadow: 0 0 16px rgba(92, 141, 255, 0.6);
+  }
+
+  @media (min-width: 821px) and (max-width: 1100px) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(350px, 0.85fr);
+      gap: 32px;
+    }
+
+    .hero-capability {
+      padding-inline: 12px;
+      grid-template-columns: 26px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .hero-capability-number {
+      width: 25px;
+      height: 25px;
+    }
+
+    .pillar-software .pillar-tile-body {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 16px;
+    }
+
+    .web-showcase-grid,
+    .product-spotlight {
+      grid-template-columns: minmax(0, 0.9fr) minmax(400px, 1.1fr);
+      gap: 38px;
+    }
+
+    .insight-row {
+      grid-template-columns: 34px 110px minmax(0, 1.2fr) minmax(0, 0.8fr) auto;
+      gap: 13px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .home-intro,
+    .web-showcase-grid,
+    .product-spotlight,
+    .why-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .home-intro-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 18px;
+    }
+
+    .home-intro-label {
+      grid-column: 1 / -1;
+    }
+
+    .home-intro-panel > div {
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 2px 6px;
+    }
+
+    .home-intro-panel > div + div {
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
+    }
+
+    .pillar-software {
+      min-height: 450px;
+      grid-row: auto;
+      grid-column: span 12;
+    }
+
+    .pillar-automation,
+    .pillar-cybersecurity {
+      grid-column: span 6;
+    }
+
+    .web-showcase-copy,
+    .product-spotlight-copy {
+      max-width: 700px;
+    }
+
+    .web-poster,
+    .velldot-composition {
+      width: min(100%, 650px);
+      margin-inline: auto;
+    }
+
+    .web-product-stage {
+      min-height: 390px;
+    }
+
+    .why-copy {
+      max-width: 680px;
+    }
+
+    .insight-row {
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 8px 14px;
+    }
+
+    .insight-number {
+      grid-row: 1 / span 3;
+    }
+
+    .insight-meta,
+    .insight-row h3,
+    .insight-row p {
+      grid-column: 2;
+    }
+
+    .insight-read {
+      grid-row: 1;
+      grid-column: 3;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero-capabilities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-capability:nth-child(2) {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .hero-capability:nth-child(3),
+    .hero-capability:nth-child(4) {
+      border-top: 1px solid rgba(158, 197, 255, 0.13);
+    }
+
+    .hero-capability:nth-child(3) {
+      padding-left: 0;
+    }
+
+    .pillar-automation,
+    .pillar-cybersecurity {
+      grid-column: span 12;
+    }
+
+    .pillar-itsm .pillar-tile-body {
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+      gap: 26px;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .process-step:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .process-step:nth-child(n+3) {
+      padding-top: 20px;
+      border-top: 1px solid #ccd5df;
+    }
+
+    .why-ledger {
+      grid-template-columns: 1fr;
+    }
+
+    .why-item:nth-child(even) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .why-item:nth-child(n+3) {
+      border-bottom: 0;
+    }
+
+    .why-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-signoff {
+      align-items: flex-start;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .hero-signoff > span {
+      margin-top: 4px;
+    }
+
+    .home-intro-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .home-intro-panel > div + div {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .pillar-tile {
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .pillar-tile-body,
+    .pillar-software .pillar-tile-body,
+    .pillar-automation .pillar-tile-body,
+    .pillar-cybersecurity .pillar-tile-body,
+    .pillar-itsm .pillar-tile-body {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .pillar-artwork {
+      grid-row: 1;
+      width: min(100%, 340px);
+      margin-inline: auto;
+      transform: none;
+    }
+
+    .pillar-tile-copy {
+      padding: 0 4px 6px;
+    }
+
+    .pillar-itsm .pillar-artwork {
+      border-radius: 18px;
+    }
+
+    .web-product-stage {
+      min-height: 335px;
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .web-stage-meta span:last-child {
+      display: none;
+    }
+
+    .velldot-product-stage {
+      min-height: 350px;
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .velldot-stage-meta > span:last-child {
+      display: none;
+    }
+
+    .home-cta-side {
+      width: 100%;
+      min-width: 0;
+      justify-items: start;
+    }
+
+    .cta-glyph {
+      display: none;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .hero-capability {
+      min-height: 70px;
+      padding: 11px 9px;
+      grid-template-columns: 23px minmax(0, 1fr);
+      gap: 7px;
+    }
+
+    .hero-capability-number {
+      width: 23px;
+      height: 23px;
+      font-size: 8px;
+    }
+
+    .hero-capability strong {
+      font-size: 10px;
+    }
+
+    .hero-capability small {
+      font-size: 8px;
+    }
+
+    .pillar-tile {
+      padding: 18px;
+    }
+
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .process-step,
+    .process-step + .process-step,
+    .process-step:nth-child(3) {
+      padding: 17px 0 0;
+      border-left: 0;
+    }
+
+    .process-step + .process-step {
+      margin-top: 17px;
+      border-top: 1px solid #ccd5df;
+    }
+
+    .insight-row {
+      padding-inline: 0;
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .insight-read {
+      display: none;
+    }
+
+    .web-stage-footer,
+    .velldot-stage-footer {
+      font-size: 7px;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pillar-tile:hover,
+    .pillar-tile:hover .pillar-artwork {
+      transform: none;
+    }
+  }
+</style>

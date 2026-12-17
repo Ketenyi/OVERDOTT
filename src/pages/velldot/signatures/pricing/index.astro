@@ -1,0 +1,9 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+import { buildEnquiryUrl } from '../../../../data/enquiries';
+const pricingUrl = buildEnquiryUrl({ interest: 'velldot-sales', source: 'velldot-signatures-pricing', summary: 'Request approved Velldot Signatures pricing and licensing details.' });
+---
+<VelldotProductLayout productSlug="signatures" title="Velldot Signatures Pricing" description="Request approved Velldot Signatures licensing and pricing information." breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'Signatures', href: '/velldot/signatures/' }, { label: 'Pricing' }]}>
+  <section class="signatures-pricing-page"><div class="page-width signatures-pricing-inner"><div><p class="eyebrow">Pricing and licensing</p><h1>Commercial terms confirmed for your scope.</h1><p>Receive an approved commercial proposal with the editions, capabilities and deployment arrangement appropriate for your organization.</p></div><aside><span>Request pricing</span><h2>Discuss the right scope.</h2><p>Include organization size, users, mailbox environment and intended capabilities.</p><a class="button" href={pricingUrl}>Request Pricing</a></aside></div></section>
+</VelldotProductLayout>
+<style>.signatures-pricing-page{min-height:590px;display:grid;align-items:center;background:#f4f7f8}.signatures-pricing-inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:70px}.signatures-pricing-inner aside{padding:32px;color:#fff;background:#082536}.signatures-pricing-inner aside span{color:#a9d5e3;font-size:10px;font-weight:800;text-transform:uppercase}.signatures-pricing-inner aside h2{color:#fff}@media(max-width:760px){.signatures-pricing-inner{grid-template-columns:1fr;padding-block:54px;gap:28px}}</style>

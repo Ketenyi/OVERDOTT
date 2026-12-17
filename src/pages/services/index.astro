@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { servicePillars, services } from '../../data/services';
+import { buildEnquiryUrl, typeForInterest } from '../../data/enquiries';
+import { companyName, siteUrl, whatsappNumber } from '../../config';
+
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+const sectionIds: Record<string, string> = {
+  software: 'software-web-development',
+  automation: 'business-process-automation',
+  cybersecurity: 'cybersecurity',
+  itsm: 'it-service-management',
+};
+const supportingServices = services.filter((service) => service.supporting);
+const pageUrl = new URL('/services/', siteUrl).toString();
+const structuredData: Record<string, unknown> = {
+  '@type': 'CollectionPage',
+  '@id': pageUrl,
+  name: 'Technology Services | Overdott Technologies',
+  description: 'Four connected service areas: software and web development, business process automation, cybersecurity and IT service management.',
+  url: pageUrl,
+  isPartOf: { '@type': 'WebSite', name: companyName, url: siteUrl },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: servicePillars.length,
+    itemListElement: servicePillars.map((pillar, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: pillar.title,
+      url: new URL(pillar.href, siteUrl).toString(),
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Technology Services | Overdott Technologies"
+  description="Explore software and web development, business process automation, cybersecurity and IT service management from Overdott Technologies in Kenya."
+  breadcrumbs={[{ label: 'Services' }]}
+  structuredData={structuredData}
+>
+  <section class="page-hero page-hero-split">
+    <div class="page-width page-hero-inner">
+      <div class="page-hero-copy">
+        <p class="eyebrow">Our services</p>
+        <h1>Technology solutions designed around your business.</h1>
+        <p>Four connected service areas help organizations build better digital tools, simplify work, strengthen security and manage IT services with clearer ownership.</p>
+        <div class="hero-actions">
+          <a class="button" href="/contact/">Talk to Overdott <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="/solutions/">Start with a business problem <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <aside class="page-hero-aside" aria-label="Four primary service areas">
+        <div class="hero-panel">
+          <p class="hero-panel-label">Four connected service areas</p>
+          <div class="hero-panel-list">
+            {servicePillars.map((pillar) => (
+              <a class="hero-panel-row" href={`#${sectionIds[pillar.id]}`}>
+                <strong>{pillar.number} / {pillar.shortTitle}</strong>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {servicePillars.map((pillar, pillarIndex) => {
+    const enquiryUrl = buildEnquiryUrl({
+      interest: pillar.interest,
+      pillar: pillar.id,
+      source: 'services-index',
+      enquiryType: typeForInterest(pillar.interest),
+    });
+    return (
+      <section class={`section ${pillarIndex % 2 === 1 ? 'section-tint' : ''}`} id={sectionIds[pillar.id]}>
+        <div class="page-width">
+          <div class="section-topline service-pillar-topline">
+            <div class="section-heading">
+              <p class="eyebrow">Service {pillar.number}</p>
+              <h2>{pillar.title}</h2>
+              <p>{pillar.description}</p>
+            </div>
+            <a class="text-link" href={pillar.href}>Explore {pillar.shortTitle} <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="service-offering-grid">
+            {pillar.services.map((service, index) => (
+              <article class="service-offering">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="service-outcomes">
+            <div>
+              <p class="eyebrow">Business outcomes</p>
+              <h3>What this can help you achieve</h3>
+            </div>
+            <ul class="check-list">
+              {pillar.outcomes.map((outcome) => <li>{outcome}</li>)}
+            </ul>
+          </div>
+
+          <div class="service-starting-points">
+            <div>
+              <span>{pillar.startingPointsLabel}</span>
+              <p>Specific scope, technologies, availability and delivery arrangements are confirmed after understanding your requirements.</p>
+            </div>
+            <div class="package-list">
+              {pillar.startingPoints.map((item) => <span>{item}</span>)}
+            </div>
+            <a class="button button-small" href={enquiryUrl}>{pillar.cta} <span aria-hidden="true">↗</span></a>
+          </div>
+
+          {pillar.technologies && (
+            <div class="technology-note">
+              <strong>Relevant technologies may include</strong>
+              <span>{pillar.technologies.join(' · ')}</span>
+              <small>Relevant technologies are listed as delivery areas. Final capability and delivery arrangements are confirmed against the agreed scope.</small>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="section section-dark">
+    <div class="page-width">
+      <div class="section-heading">
+        <p class="eyebrow">Supporting capabilities</p>
+        <h2>The technical foundations around the main service areas.</h2>
+        <p>Infrastructure, cloud operations, technology sourcing and digital visibility can support a wider requirement without becoming the starting point for every project.</p>
+      </div>
+      <div class="supporting-service-grid">
+        {supportingServices.map((service) => (
+          <a href={`/services/${service.slug}/`}>
+            <span>{service.category}</span>
+            <strong>{service.title}</strong>
+            <p>{service.summary}</p>
+            <b>Explore capability <span aria-hidden="true">→</span></b>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-width">
+    <div class="solution-principle">
+      <div>
+        <p class="eyebrow">A practical starting point</p>
+        <h2>Custom work, existing products and product initiatives are not the same thing.</h2>
+      </div>
+      <div>
+        <p>We distinguish between bespoke development, suitable existing products and Overdott product initiatives. The right option depends on your process, requirements, ownership and existing environment.</p>
+        <a class="text-link" href="/solutions/">See common solution scenarios <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="page-width cta-inner">
+      <div>
+        <p class="eyebrow">Start a conversation</p>
+        <h2>Not sure which service is right for your business?</h2>
+        <p>Tell us about the challenge. We can help identify an appropriate technology next step.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="/contact/">Talk to Overdott <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .supporting-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .supporting-service-grid > a {
+    display: flex;
+    min-width: 0;
+    min-height: 250px;
+    padding: 23px;
+    border: 1px solid rgba(169, 201, 238, 0.18);
+    flex-direction: column;
+    background: #142842;
+  }
+
+  .supporting-service-grid span {
+    margin-bottom: 26px;
+    color: var(--blue-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .supporting-service-grid strong {
+    color: #fff;
+    font-family: var(--heading);
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .supporting-service-grid p {
+    margin: 12px 0 20px;
+    color: #b7c6d9;
+    font-size: 12px;
+  }
+
+  .supporting-service-grid b {
+    margin-top: auto;
+    color: #fff;
+    font-size: 11px;
+  }
+
+  @media (max-width: 900px) {
+    .supporting-service-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .supporting-service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .supporting-service-grid > a {
+      min-height: 0;
+    }
+  }
+</style>

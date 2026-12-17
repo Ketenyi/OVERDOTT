@@ -1,0 +1,9 @@
+---
+import VelldotProductLayout from '../../../../layouts/VelldotProductLayout.astro';
+import { buildEnquiryUrl } from '../../../../data/enquiries';
+const enquiryUrl = buildEnquiryUrl({ interest: 'velldot-documentation', source: 'velldot-signatures-resources', summary: 'Request verified Velldot Signatures documentation or resources.' });
+---
+<VelldotProductLayout productSlug="signatures" title="Velldot Signatures Resources" description="Request verified documentation and resource information for Velldot Signatures." breadcrumbs={[{ label: 'Velldot', href: '/velldot/' }, { label: 'Signatures', href: '/velldot/signatures/' }, { label: 'Resources' }]}>
+  <section class="signatures-simple-page"><div class="page-width"><p class="eyebrow">Resources</p><h1>Guidance for your Velldot Signatures rollout.</h1><p>Request implementation guidance, product documentation and the resources relevant to your organization.</p><a class="button" href={enquiryUrl}>Request Information</a></div></section>
+</VelldotProductLayout>
+<style>.signatures-simple-page{min-height:520px;display:grid;align-items:center;background:#f4f7f8}.signatures-simple-page .page-width{max-width:760px}</style>

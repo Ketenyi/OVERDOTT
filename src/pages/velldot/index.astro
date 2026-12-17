@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { standaloneVelldotProducts, velldotProducts } from '../../data/velldot';
+
+const discoveryLinks = [
+  { label: 'Operational teams', description: 'Projects, finance, procurement, inventory and service workflows.', href: '/velldot/erp/' },
+  { label: 'People and administration', description: 'Human resources and organization administration initiatives.', href: '/velldot/erp/' },
+  { label: 'Document workflows', description: 'Request information about Velldot Signatures and its verified use cases.', href: '/velldot/signatures/' },
+];
+---
+
+<BaseLayout
+  title="Velldot Product Family | Software by Overdott"
+  description="Explore the Velldot product family by Overdott Technologies, including verified and in-development software initiatives."
+  breadcrumbs={[{ label: 'Products', href: '/products/' }, { label: 'Velldot' }]}
+>
+  <section class="family-hero">
+    <div class="page-width family-hero-inner">
+      <div>
+        <p class="eyebrow">Velldot · A product family by Overdott</p>
+        <h1>Business software with a clear identity.</h1>
+        <p>Velldot brings Overdott's software products together under one family, with distinct product experiences and honest availability status.</p>
+      </div>
+      <aside aria-label="Velldot relationship">
+        <img src="/velldot-wordmark-white.svg" alt="Velldot" width="190" height="46" />
+        <p>Developed and commercially offered by <strong>Overdott Technologies Limited</strong>.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section page-width" aria-labelledby="family-catalog-title">
+    <div class="section-heading">
+      <p class="eyebrow">Product catalogue</p>
+      <h2 id="family-catalog-title">Choose the product relevant to your work.</h2>
+    </div>
+    <div class="family-grid">
+      <article class="family-card family-card-suite" style="--product-accent:#5b43b8">
+        <span class="family-status">Verified business suite</span>
+        <div class="family-card-heading"><img src="/velldot-mark.svg" alt="" width="44" height="44" /><h3>Velldot ERP</h3></div>
+        <p>The modular organization suite connecting verified ERP modules, reporting and business workflows.</p>
+        <a class="button" href="/velldot/erp/">Explore ERP</a>
+      </article>
+      {standaloneVelldotProducts.map((product) => (
+        <article class="family-card" style={`--product-accent:${product.accent}`}>
+          <span class="family-status">{product.statusLabel}</span>
+          <div class="family-card-heading">
+            <img src="/velldot-mark.svg" alt="" width="44" height="44" />
+            <h3>{product.name}</h3>
+          </div>
+          <p>{product.description}</p>
+          <a class="button" href={`/velldot/${product.slug}/`}>Explore {product.shortName}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="page-width">
+      <div class="section-heading">
+        <p class="eyebrow">Find the right starting point</p>
+        <h2>Discover by business need.</h2>
+      </div>
+      <div class="discovery-grid">
+        {discoveryLinks.map((item, index) => (
+          <a href={item.href}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{item.label}</strong>
+            <p>{item.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="page-width cta-inner">
+      <div>
+        <p class="eyebrow">Product enquiries</p>
+        <h2>Discuss availability and requirements with Overdott.</h2>
+      </div>
+      <a class="button button-light" href="/contact/?interest=velldot-sales#enquiry">Contact the product team</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .family-hero { color: #fff; background: linear-gradient(135deg, #071426, #172746); }
+  .family-hero-inner { display: grid; min-height: 390px; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 60px; }
+  .family-hero h1 { max-width: 720px; color: #fff; }
+  .family-hero-inner > div > p:last-child { max-width: 650px; color: #b8c5d7; font-size: 18px; }
+  .family-hero aside { padding: 28px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
+  .family-hero aside p { color: #b8c5d7; }
+  .family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .family-card { min-height: 300px; padding: 28px; border: 1px solid #dce2e8; border-top: 4px solid var(--product-accent); background: #fff; }
+  .family-status { display: inline-block; margin-bottom: 28px; color: var(--product-accent); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .family-card-heading { display: flex; align-items: center; gap: 14px; }
+  .family-card-heading img { padding: 5px; border: 1px solid #dde3e8; }
+  .family-card-heading h3 { margin: 0; }
+  .family-card > p { min-height: 96px; }
+  .discovery-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #d9dfdf; }
+  .discovery-grid a { display: grid; min-height: 210px; padding: 24px; border-right: 1px solid #d9dfdf; border-bottom: 1px solid #d9dfdf; align-content: start; gap: 12px; color: #101827; }
+  .discovery-grid a:first-child { border-left: 1px solid #d9dfdf; }
+  .discovery-grid span { color: #7a68a6; font-size: 11px; font-weight: 800; }
+  @media (max-width: 760px) { .family-hero-inner { grid-template-columns: 1fr; min-height: 0; padding-block: 54px; gap: 28px; } .family-grid, .discovery-grid { grid-template-columns: 1fr; } .discovery-grid a, .discovery-grid a:first-child { border-left: 1px solid #d9dfdf; } }
+</style>

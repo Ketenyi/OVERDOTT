@@ -1,0 +1,119 @@
+---
+import TechArtwork from './TechArtwork.astro';
+---
+
+<div class="tech-visual">
+  <div class="tech-visual-top" aria-hidden="true">
+    <span>Overdott / Technology</span>
+    <small>Illustrative ecosystem</small>
+  </div>
+  <TechArtwork variant="hero" />
+  <div class="tech-visual-stamp" aria-hidden="true">
+    <span>Connected by design</span>
+    <small>Software · Systems · Security</small>
+  </div>
+</div>
+
+<style>
+  .tech-visual {
+    position: relative;
+    width: 100%;
+    max-width: 590px;
+    min-width: 0;
+    margin-inline: auto;
+    border: 1px solid rgba(158, 197, 255, 0.14);
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 50% 38%, rgba(36, 84, 214, 0.13), transparent 55%),
+      rgba(8, 22, 42, 0.34);
+    box-shadow: 0 28px 64px rgba(2, 8, 20, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  .tech-visual::after {
+    position: absolute;
+    top: 0;
+    right: 18px;
+    left: 18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(158, 197, 255, 0.4), transparent);
+    content: '';
+    pointer-events: none;
+  }
+
+  .tech-visual-top {
+    position: absolute;
+    z-index: 2;
+    top: 17px;
+    right: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #a9c9ee;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tech-visual-top small {
+    color: #7188a5;
+    font-size: inherit;
+    font-weight: 700;
+  }
+
+  .tech-visual-stamp {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    display: grid;
+    min-width: 166px;
+    padding: 12px 14px;
+    border: 1px solid rgba(158, 197, 255, 0.25);
+    border-radius: 9px;
+    gap: 4px;
+    color: #eef4fc;
+    background: rgba(10, 26, 48, 0.78);
+    box-shadow: 0 16px 34px rgba(2, 8, 20, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px);
+  }
+
+  .tech-visual-stamp span {
+    font-family: var(--heading);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .tech-visual-stamp small {
+    color: #93a9c2;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .tech-visual {
+      max-width: 430px;
+    }
+
+    .tech-visual-stamp {
+      right: 12px;
+      bottom: 12px;
+      min-width: 132px;
+      padding: 9px 11px;
+    }
+
+    .tech-visual-stamp span {
+      font-size: 16px;
+    }
+
+    .tech-visual-stamp small {
+      font-size: 6px;
+    }
+  }
+</style>
